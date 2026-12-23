@@ -1,0 +1,3243 @@
+{
+"keterangan": "Referensi kode & nama kab/kota (514) dan provinsi (38) Kemendagri, Kepmendagri No 300.2.2-2138 Tahun 2025 (via github.com/cahyadsn/wilayah, lisensi MIT). Dipakai pencocok nama wilayah.",
+"provinsi": [
+[
+"11",
+"Aceh"
+],
+[
+"12",
+"Sumatera Utara"
+],
+[
+"13",
+"Sumatera Barat"
+],
+[
+"14",
+"Riau"
+],
+[
+"15",
+"Jambi"
+],
+[
+"16",
+"Sumatera Selatan"
+],
+[
+"17",
+"Bengkulu"
+],
+[
+"18",
+"Lampung"
+],
+[
+"19",
+"Kepulauan Bangka Belitung"
+],
+[
+"21",
+"Kepulauan Riau"
+],
+[
+"31",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"32",
+"Jawa Barat"
+],
+[
+"33",
+"Jawa Tengah"
+],
+[
+"34",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"35",
+"Jawa Timur"
+],
+[
+"36",
+"Banten"
+],
+[
+"51",
+"Bali"
+],
+[
+"52",
+"Nusa Tenggara Barat"
+],
+[
+"53",
+"Nusa Tenggara Timur"
+],
+[
+"61",
+"Kalimantan Barat"
+],
+[
+"62",
+"Kalimantan Tengah"
+],
+[
+"63",
+"Kalimantan Selatan"
+],
+[
+"64",
+"Kalimantan Timur"
+],
+[
+"65",
+"Kalimantan Utara"
+],
+[
+"71",
+"Sulawesi Utara"
+],
+[
+"72",
+"Sulawesi Tengah"
+],
+[
+"73",
+"Sulawesi Selatan"
+],
+[
+"74",
+"Sulawesi Tenggara"
+],
+[
+"75",
+"Gorontalo"
+],
+[
+"76",
+"Sulawesi Barat"
+],
+[
+"81",
+"Maluku"
+],
+[
+"82",
+"Maluku Utara"
+],
+[
+"91",
+"Papua"
+],
+[
+"92",
+"Papua Barat"
+],
+[
+"93",
+"Papua Selatan"
+],
+[
+"94",
+"Papua Tengah"
+],
+[
+"95",
+"Papua Pegunungan"
+],
+[
+"96",
+"Papua Barat Daya"
+]
+],
+"wilayah": [
+[
+"1101",
+"Aceh Selatan",
+"Kabupaten",
+"Aceh"
+],
+[
+"1102",
+"Aceh Tenggara",
+"Kabupaten",
+"Aceh"
+],
+[
+"1103",
+"Aceh Timur",
+"Kabupaten",
+"Aceh"
+],
+[
+"1104",
+"Aceh Tengah",
+"Kabupaten",
+"Aceh"
+],
+[
+"1105",
+"Aceh Barat",
+"Kabupaten",
+"Aceh"
+],
+[
+"1106",
+"Aceh Besar",
+"Kabupaten",
+"Aceh"
+],
+[
+"1107",
+"Pidie",
+"Kabupaten",
+"Aceh"
+],
+[
+"1108",
+"Aceh Utara",
+"Kabupaten",
+"Aceh"
+],
+[
+"1109",
+"Simeulue",
+"Kabupaten",
+"Aceh"
+],
+[
+"1110",
+"Aceh Singkil",
+"Kabupaten",
+"Aceh"
+],
+[
+"1111",
+"Bireuen",
+"Kabupaten",
+"Aceh"
+],
+[
+"1112",
+"Aceh Barat Daya",
+"Kabupaten",
+"Aceh"
+],
+[
+"1113",
+"Gayo Lues",
+"Kabupaten",
+"Aceh"
+],
+[
+"1114",
+"Aceh Jaya",
+"Kabupaten",
+"Aceh"
+],
+[
+"1115",
+"Nagan Raya",
+"Kabupaten",
+"Aceh"
+],
+[
+"1116",
+"Aceh Tamiang",
+"Kabupaten",
+"Aceh"
+],
+[
+"1117",
+"Bener Meriah",
+"Kabupaten",
+"Aceh"
+],
+[
+"1118",
+"Pidie Jaya",
+"Kabupaten",
+"Aceh"
+],
+[
+"1171",
+"Banda Aceh",
+"Kota",
+"Aceh"
+],
+[
+"1172",
+"Sabang",
+"Kota",
+"Aceh"
+],
+[
+"1173",
+"Lhokseumawe",
+"Kota",
+"Aceh"
+],
+[
+"1174",
+"Langsa",
+"Kota",
+"Aceh"
+],
+[
+"1175",
+"Subulussalam",
+"Kota",
+"Aceh"
+],
+[
+"1201",
+"Tapanuli Tengah",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1202",
+"Tapanuli Utara",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1203",
+"Tapanuli Selatan",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1204",
+"Nias",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1205",
+"Langkat",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1206",
+"Karo",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1207",
+"Deli Serdang",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1208",
+"Simalungun",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1209",
+"Asahan",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1210",
+"Labuhanbatu",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1211",
+"Dairi",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1212",
+"Toba",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1213",
+"Mandailing Natal",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1214",
+"Nias Selatan",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1215",
+"Pakpak Bharat",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1216",
+"Humbang Hasundutan",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1217",
+"Samosir",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1218",
+"Serdang Bedagai",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1219",
+"Batu Bara",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1220",
+"Padang Lawas Utara",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1221",
+"Padang Lawas",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1222",
+"Labuhanbatu Selatan",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1223",
+"Labuhanbatu Utara",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1224",
+"Nias Utara",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1225",
+"Nias Barat",
+"Kabupaten",
+"Sumatera Utara"
+],
+[
+"1271",
+"Medan",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1272",
+"Pematangsiantar",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1273",
+"Sibolga",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1274",
+"Tanjungbalai",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1275",
+"Binjai",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1276",
+"Tebing Tinggi",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1277",
+"Padangsidimpuan",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1278",
+"Gunungsitoli",
+"Kota",
+"Sumatera Utara"
+],
+[
+"1301",
+"Pesisir Selatan",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1302",
+"Solok",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1303",
+"Sijunjung",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1304",
+"Tanah Datar",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1305",
+"Padang Pariaman",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1306",
+"Agam",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1307",
+"Lima Puluh Kota",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1308",
+"Pasaman",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1309",
+"Kepulauan Mentawai",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1310",
+"Dharmasraya",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1311",
+"Solok Selatan",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1312",
+"Pasaman Barat",
+"Kabupaten",
+"Sumatera Barat"
+],
+[
+"1371",
+"Padang",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1372",
+"Solok",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1373",
+"Sawahlunto",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1374",
+"Padang Panjang",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1375",
+"Bukittinggi",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1376",
+"Payakumbuh",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1377",
+"Pariaman",
+"Kota",
+"Sumatera Barat"
+],
+[
+"1401",
+"Kampar",
+"Kabupaten",
+"Riau"
+],
+[
+"1402",
+"Indragiri Hulu",
+"Kabupaten",
+"Riau"
+],
+[
+"1403",
+"Bengkalis",
+"Kabupaten",
+"Riau"
+],
+[
+"1404",
+"Indragiri Hilir",
+"Kabupaten",
+"Riau"
+],
+[
+"1405",
+"Pelalawan",
+"Kabupaten",
+"Riau"
+],
+[
+"1406",
+"Rokan Hulu",
+"Kabupaten",
+"Riau"
+],
+[
+"1407",
+"Rokan Hilir",
+"Kabupaten",
+"Riau"
+],
+[
+"1408",
+"Siak",
+"Kabupaten",
+"Riau"
+],
+[
+"1409",
+"Kuantan Singingi",
+"Kabupaten",
+"Riau"
+],
+[
+"1410",
+"Kepulauan Meranti",
+"Kabupaten",
+"Riau"
+],
+[
+"1471",
+"Pekanbaru",
+"Kota",
+"Riau"
+],
+[
+"1472",
+"Dumai",
+"Kota",
+"Riau"
+],
+[
+"1501",
+"Kerinci",
+"Kabupaten",
+"Jambi"
+],
+[
+"1502",
+"Merangin",
+"Kabupaten",
+"Jambi"
+],
+[
+"1503",
+"Sarolangun",
+"Kabupaten",
+"Jambi"
+],
+[
+"1504",
+"Batanghari",
+"Kabupaten",
+"Jambi"
+],
+[
+"1505",
+"Muaro Jambi",
+"Kabupaten",
+"Jambi"
+],
+[
+"1506",
+"Tanjung Jabung Barat",
+"Kabupaten",
+"Jambi"
+],
+[
+"1507",
+"Tanjung Jabung Timur",
+"Kabupaten",
+"Jambi"
+],
+[
+"1508",
+"Bungo",
+"Kabupaten",
+"Jambi"
+],
+[
+"1509",
+"Tebo",
+"Kabupaten",
+"Jambi"
+],
+[
+"1571",
+"Jambi",
+"Kota",
+"Jambi"
+],
+[
+"1572",
+"Sungai Penuh",
+"Kota",
+"Jambi"
+],
+[
+"1601",
+"Ogan Komering Ulu",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1602",
+"Ogan Komering Ilir",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1603",
+"Muara Enim",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1604",
+"Lahat",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1605",
+"Musi Rawas",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1606",
+"Musi Banyuasin",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1607",
+"Banyuasin",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1608",
+"Ogan Komering Ulu Timur",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1609",
+"Ogan Komering Ulu Selatan",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1610",
+"Ogan Ilir",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1611",
+"Empat Lawang",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1612",
+"Penukal Abab Lematang Ilir",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1613",
+"Musi Rawas Utara",
+"Kabupaten",
+"Sumatera Selatan"
+],
+[
+"1671",
+"Palembang",
+"Kota",
+"Sumatera Selatan"
+],
+[
+"1672",
+"Pagar Alam",
+"Kota",
+"Sumatera Selatan"
+],
+[
+"1673",
+"Lubuk Linggau",
+"Kota",
+"Sumatera Selatan"
+],
+[
+"1674",
+"Prabumulih",
+"Kota",
+"Sumatera Selatan"
+],
+[
+"1701",
+"Bengkulu Selatan",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1702",
+"Rejang Lebong",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1703",
+"Bengkulu Utara",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1704",
+"Kaur",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1705",
+"Seluma",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1706",
+"Mukomuko",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1707",
+"Lebong",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1708",
+"Kepahiang",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1709",
+"Bengkulu Tengah",
+"Kabupaten",
+"Bengkulu"
+],
+[
+"1771",
+"Bengkulu",
+"Kota",
+"Bengkulu"
+],
+[
+"1801",
+"Lampung Selatan",
+"Kabupaten",
+"Lampung"
+],
+[
+"1802",
+"Lampung Tengah",
+"Kabupaten",
+"Lampung"
+],
+[
+"1803",
+"Lampung Utara",
+"Kabupaten",
+"Lampung"
+],
+[
+"1804",
+"Lampung Barat",
+"Kabupaten",
+"Lampung"
+],
+[
+"1805",
+"Tulang Bawang",
+"Kabupaten",
+"Lampung"
+],
+[
+"1806",
+"Tanggamus",
+"Kabupaten",
+"Lampung"
+],
+[
+"1807",
+"Lampung Timur",
+"Kabupaten",
+"Lampung"
+],
+[
+"1808",
+"Way Kanan",
+"Kabupaten",
+"Lampung"
+],
+[
+"1809",
+"Pesawaran",
+"Kabupaten",
+"Lampung"
+],
+[
+"1810",
+"Pringsewu",
+"Kabupaten",
+"Lampung"
+],
+[
+"1811",
+"Mesuji",
+"Kabupaten",
+"Lampung"
+],
+[
+"1812",
+"Tulang Bawang Barat",
+"Kabupaten",
+"Lampung"
+],
+[
+"1813",
+"Pesisir Barat",
+"Kabupaten",
+"Lampung"
+],
+[
+"1871",
+"Bandar Lampung",
+"Kota",
+"Lampung"
+],
+[
+"1872",
+"Metro",
+"Kota",
+"Lampung"
+],
+[
+"1901",
+"Bangka",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1902",
+"Belitung",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1903",
+"Bangka Selatan",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1904",
+"Bangka Tengah",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1905",
+"Bangka Barat",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1906",
+"Belitung Timur",
+"Kabupaten",
+"Kepulauan Bangka Belitung"
+],
+[
+"1971",
+"Pangkal Pinang",
+"Kota",
+"Kepulauan Bangka Belitung"
+],
+[
+"2101",
+"Bintan",
+"Kabupaten",
+"Kepulauan Riau"
+],
+[
+"2102",
+"Karimun",
+"Kabupaten",
+"Kepulauan Riau"
+],
+[
+"2103",
+"Natuna",
+"Kabupaten",
+"Kepulauan Riau"
+],
+[
+"2104",
+"Lingga",
+"Kabupaten",
+"Kepulauan Riau"
+],
+[
+"2105",
+"Kepulauan Anambas",
+"Kabupaten",
+"Kepulauan Riau"
+],
+[
+"2171",
+"Batam",
+"Kota",
+"Kepulauan Riau"
+],
+[
+"2172",
+"Tanjung Pinang",
+"Kota",
+"Kepulauan Riau"
+],
+[
+"3101",
+"Kepulauan Seribu",
+"Kabupaten",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3171",
+"Jakarta Pusat",
+"Kota",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3172",
+"Jakarta Utara",
+"Kota",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3173",
+"Jakarta Barat",
+"Kota",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3174",
+"Jakarta Selatan",
+"Kota",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3175",
+"Jakarta Timur",
+"Kota",
+"Daerah Khusus Ibukota Jakarta"
+],
+[
+"3201",
+"Bogor",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3202",
+"Sukabumi",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3203",
+"Cianjur",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3204",
+"Bandung",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3205",
+"Garut",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3206",
+"Tasikmalaya",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3207",
+"Ciamis",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3208",
+"Kuningan",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3209",
+"Cirebon",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3210",
+"Majalengka",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3211",
+"Sumedang",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3212",
+"Indramayu",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3213",
+"Subang",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3214",
+"Purwakarta",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3215",
+"Karawang",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3216",
+"Bekasi",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3217",
+"Bandung Barat",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3218",
+"Pangandaran",
+"Kabupaten",
+"Jawa Barat"
+],
+[
+"3271",
+"Bogor",
+"Kota",
+"Jawa Barat"
+],
+[
+"3272",
+"Sukabumi",
+"Kota",
+"Jawa Barat"
+],
+[
+"3273",
+"Bandung",
+"Kota",
+"Jawa Barat"
+],
+[
+"3274",
+"Cirebon",
+"Kota",
+"Jawa Barat"
+],
+[
+"3275",
+"Bekasi",
+"Kota",
+"Jawa Barat"
+],
+[
+"3276",
+"Depok",
+"Kota",
+"Jawa Barat"
+],
+[
+"3277",
+"Cimahi",
+"Kota",
+"Jawa Barat"
+],
+[
+"3278",
+"Tasikmalaya",
+"Kota",
+"Jawa Barat"
+],
+[
+"3279",
+"Banjar",
+"Kota",
+"Jawa Barat"
+],
+[
+"3301",
+"Cilacap",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3302",
+"Banyumas",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3303",
+"Purbalingga",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3304",
+"Banjarnegara",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3305",
+"Kebumen",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3306",
+"Purworejo",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3307",
+"Wonosobo",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3308",
+"Magelang",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3309",
+"Boyolali",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3310",
+"Klaten",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3311",
+"Sukoharjo",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3312",
+"Wonogiri",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3313",
+"Karanganyar",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3314",
+"Sragen",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3315",
+"Grobogan",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3316",
+"Blora",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3317",
+"Rembang",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3318",
+"Pati",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3319",
+"Kudus",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3320",
+"Jepara",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3321",
+"Demak",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3322",
+"Semarang",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3323",
+"Temanggung",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3324",
+"Kendal",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3325",
+"Batang",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3326",
+"Pekalongan",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3327",
+"Pemalang",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3328",
+"Tegal",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3329",
+"Brebes",
+"Kabupaten",
+"Jawa Tengah"
+],
+[
+"3371",
+"Magelang",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3372",
+"Surakarta",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3373",
+"Salatiga",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3374",
+"Semarang",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3375",
+"Pekalongan",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3376",
+"Tegal",
+"Kota",
+"Jawa Tengah"
+],
+[
+"3401",
+"Kulon Progo",
+"Kabupaten",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"3402",
+"Bantul",
+"Kabupaten",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"3403",
+"Gunungkidul",
+"Kabupaten",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"3404",
+"Sleman",
+"Kabupaten",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"3471",
+"Yogyakarta",
+"Kota",
+"Daerah Istimewa Yogyakarta"
+],
+[
+"3501",
+"Pacitan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3502",
+"Ponorogo",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3503",
+"Trenggalek",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3504",
+"Tulungagung",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3505",
+"Blitar",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3506",
+"Kediri",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3507",
+"Malang",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3508",
+"Lumajang",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3509",
+"Jember",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3510",
+"Banyuwangi",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3511",
+"Bondowoso",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3512",
+"Situbondo",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3513",
+"Probolinggo",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3514",
+"Pasuruan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3515",
+"Sidoarjo",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3516",
+"Mojokerto",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3517",
+"Jombang",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3518",
+"Nganjuk",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3519",
+"Madiun",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3520",
+"Magetan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3521",
+"Ngawi",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3522",
+"Bojonegoro",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3523",
+"Tuban",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3524",
+"Lamongan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3525",
+"Gresik",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3526",
+"Bangkalan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3527",
+"Sampang",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3528",
+"Pamekasan",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3529",
+"Sumenep",
+"Kabupaten",
+"Jawa Timur"
+],
+[
+"3571",
+"Kediri",
+"Kota",
+"Jawa Timur"
+],
+[
+"3572",
+"Blitar",
+"Kota",
+"Jawa Timur"
+],
+[
+"3573",
+"Malang",
+"Kota",
+"Jawa Timur"
+],
+[
+"3574",
+"Probolinggo",
+"Kota",
+"Jawa Timur"
+],
+[
+"3575",
+"Pasuruan",
+"Kota",
+"Jawa Timur"
+],
+[
+"3576",
+"Mojokerto",
+"Kota",
+"Jawa Timur"
+],
+[
+"3577",
+"Madiun",
+"Kota",
+"Jawa Timur"
+],
+[
+"3578",
+"Surabaya",
+"Kota",
+"Jawa Timur"
+],
+[
+"3579",
+"Batu",
+"Kota",
+"Jawa Timur"
+],
+[
+"3601",
+"Pandeglang",
+"Kabupaten",
+"Banten"
+],
+[
+"3602",
+"Lebak",
+"Kabupaten",
+"Banten"
+],
+[
+"3603",
+"Tangerang",
+"Kabupaten",
+"Banten"
+],
+[
+"3604",
+"Serang",
+"Kabupaten",
+"Banten"
+],
+[
+"3671",
+"Tangerang",
+"Kota",
+"Banten"
+],
+[
+"3672",
+"Cilegon",
+"Kota",
+"Banten"
+],
+[
+"3673",
+"Serang",
+"Kota",
+"Banten"
+],
+[
+"3674",
+"Tangerang Selatan",
+"Kota",
+"Banten"
+],
+[
+"5101",
+"Jembrana",
+"Kabupaten",
+"Bali"
+],
+[
+"5102",
+"Tabanan",
+"Kabupaten",
+"Bali"
+],
+[
+"5103",
+"Badung",
+"Kabupaten",
+"Bali"
+],
+[
+"5104",
+"Gianyar",
+"Kabupaten",
+"Bali"
+],
+[
+"5105",
+"Klungkung",
+"Kabupaten",
+"Bali"
+],
+[
+"5106",
+"Bangli",
+"Kabupaten",
+"Bali"
+],
+[
+"5107",
+"Karangasem",
+"Kabupaten",
+"Bali"
+],
+[
+"5108",
+"Buleleng",
+"Kabupaten",
+"Bali"
+],
+[
+"5171",
+"Denpasar",
+"Kota",
+"Bali"
+],
+[
+"5201",
+"Lombok Barat",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5202",
+"Lombok Tengah",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5203",
+"Lombok Timur",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5204",
+"Sumbawa",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5205",
+"Dompu",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5206",
+"Bima",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5207",
+"Sumbawa Barat",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5208",
+"Lombok Utara",
+"Kabupaten",
+"Nusa Tenggara Barat"
+],
+[
+"5271",
+"Mataram",
+"Kota",
+"Nusa Tenggara Barat"
+],
+[
+"5272",
+"Bima",
+"Kota",
+"Nusa Tenggara Barat"
+],
+[
+"5301",
+"Kupang",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5302",
+"Timor Tengah Selatan",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5303",
+"Timor Tengah Utara",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5304",
+"Belu",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5305",
+"Alor",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5306",
+"Flores Timur",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5307",
+"Sikka",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5308",
+"Ende",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5309",
+"Ngada",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5310",
+"Manggarai",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5311",
+"Sumba Timur",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5312",
+"Sumba Barat",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5313",
+"Lembata",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5314",
+"Rote Ndao",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5315",
+"Manggarai Barat",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5316",
+"Nagekeo",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5317",
+"Sumba Tengah",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5318",
+"Sumba Barat Daya",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5319",
+"Manggarai Timur",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5320",
+"Sabu Raijua",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5321",
+"Malaka",
+"Kabupaten",
+"Nusa Tenggara Timur"
+],
+[
+"5371",
+"Kupang",
+"Kota",
+"Nusa Tenggara Timur"
+],
+[
+"6101",
+"Sambas",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6102",
+"Mempawah",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6103",
+"Sanggau",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6104",
+"Ketapang",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6105",
+"Sintang",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6106",
+"Kapuas Hulu",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6107",
+"Bengkayang",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6108",
+"Landak",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6109",
+"Sekadau",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6110",
+"Melawi",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6111",
+"Kayong Utara",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6112",
+"Kubu Raya",
+"Kabupaten",
+"Kalimantan Barat"
+],
+[
+"6171",
+"Pontianak",
+"Kota",
+"Kalimantan Barat"
+],
+[
+"6172",
+"Singkawang",
+"Kota",
+"Kalimantan Barat"
+],
+[
+"6201",
+"Kotawaringin Barat",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6202",
+"Kotawaringin Timur",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6203",
+"Kapuas",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6204",
+"Barito Selatan",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6205",
+"Barito Utara",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6206",
+"Katingan",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6207",
+"Seruyan",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6208",
+"Sukamara",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6209",
+"Lamandau",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6210",
+"Gunung Mas",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6211",
+"Pulang Pisau",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6212",
+"Murung Raya",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6213",
+"Barito Timur",
+"Kabupaten",
+"Kalimantan Tengah"
+],
+[
+"6271",
+"Palangkaraya",
+"Kota",
+"Kalimantan Tengah"
+],
+[
+"6301",
+"Tanah Laut",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6302",
+"Kotabaru",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6303",
+"Banjar",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6304",
+"Barito Kuala",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6305",
+"Tapin",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6306",
+"Hulu Sungai Selatan",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6307",
+"Hulu Sungai Tengah",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6308",
+"Hulu Sungai Utara",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6309",
+"Tabalong",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6310",
+"Tanah Bumbu",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6311",
+"Balangan",
+"Kabupaten",
+"Kalimantan Selatan"
+],
+[
+"6371",
+"Banjarmasin",
+"Kota",
+"Kalimantan Selatan"
+],
+[
+"6372",
+"Banjarbaru",
+"Kota",
+"Kalimantan Selatan"
+],
+[
+"6401",
+"Paser",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6402",
+"Kutai Kartanegara",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6403",
+"Berau",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6407",
+"Kutai Barat",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6408",
+"Kutai Timur",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6409",
+"Penajam Paser Utara",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6411",
+"Mahakam Ulu",
+"Kabupaten",
+"Kalimantan Timur"
+],
+[
+"6471",
+"Balikpapan",
+"Kota",
+"Kalimantan Timur"
+],
+[
+"6472",
+"Samarinda",
+"Kota",
+"Kalimantan Timur"
+],
+[
+"6474",
+"Bontang",
+"Kota",
+"Kalimantan Timur"
+],
+[
+"6501",
+"Bulungan",
+"Kabupaten",
+"Kalimantan Utara"
+],
+[
+"6502",
+"Malinau",
+"Kabupaten",
+"Kalimantan Utara"
+],
+[
+"6503",
+"Nunukan",
+"Kabupaten",
+"Kalimantan Utara"
+],
+[
+"6504",
+"Tana Tidung",
+"Kabupaten",
+"Kalimantan Utara"
+],
+[
+"6571",
+"Tarakan",
+"Kota",
+"Kalimantan Utara"
+],
+[
+"7101",
+"Bolaang Mongondow",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7102",
+"Minahasa",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7103",
+"Kepulauan Sangihe",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7104",
+"Kepulauan Talaud",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7105",
+"Minahasa Selatan",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7106",
+"Minahasa Utara",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7107",
+"Minahasa Tenggara",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7108",
+"Bolaang Mongondow Utara",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7109",
+"Kep. Siau Tagulandang Biaro",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7110",
+"Bolaang Mongondow Timur",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7111",
+"Bolaang Mongondow Selatan",
+"Kabupaten",
+"Sulawesi Utara"
+],
+[
+"7171",
+"Manado",
+"Kota",
+"Sulawesi Utara"
+],
+[
+"7172",
+"Bitung",
+"Kota",
+"Sulawesi Utara"
+],
+[
+"7173",
+"Tomohon",
+"Kota",
+"Sulawesi Utara"
+],
+[
+"7174",
+"Kotamobagu",
+"Kota",
+"Sulawesi Utara"
+],
+[
+"7201",
+"Banggai",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7202",
+"Poso",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7203",
+"Donggala",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7204",
+"Toli-Toli",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7205",
+"Buol",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7206",
+"Morowali",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7207",
+"Banggai Kepulauan",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7208",
+"Parigi Moutong",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7209",
+"Tojo Una Una",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7210",
+"Sigi",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7211",
+"Banggai Laut",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7212",
+"Morowali Utara",
+"Kabupaten",
+"Sulawesi Tengah"
+],
+[
+"7271",
+"Palu",
+"Kota",
+"Sulawesi Tengah"
+],
+[
+"7301",
+"Kepulauan Selayar",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7302",
+"Bulukumba",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7303",
+"Bantaeng",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7304",
+"Jeneponto",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7305",
+"Takalar",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7306",
+"Gowa",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7307",
+"Sinjai",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7308",
+"Bone",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7309",
+"Maros",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7310",
+"Pangkajene dan Kepulauan",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7311",
+"Barru",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7312",
+"Soppeng",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7313",
+"Wajo",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7314",
+"Sidenreng Rappang",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7315",
+"Pinrang",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7316",
+"Enrekang",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7317",
+"Luwu",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7318",
+"Tana Toraja",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7322",
+"Luwu Utara",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7324",
+"Luwu Timur",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7326",
+"Toraja Utara",
+"Kabupaten",
+"Sulawesi Selatan"
+],
+[
+"7371",
+"Makassar",
+"Kota",
+"Sulawesi Selatan"
+],
+[
+"7372",
+"Parepare",
+"Kota",
+"Sulawesi Selatan"
+],
+[
+"7373",
+"Palopo",
+"Kota",
+"Sulawesi Selatan"
+],
+[
+"7401",
+"Kolaka",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7402",
+"Konawe",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7403",
+"Muna",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7404",
+"Buton",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7405",
+"Konawe Selatan",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7406",
+"Bombana",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7407",
+"Wakatobi",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7408",
+"Kolaka Utara",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7409",
+"Konawe Utara",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7410",
+"Buton Utara",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7411",
+"Kolaka Timur",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7412",
+"Konawe Kepulauan",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7413",
+"Muna Barat",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7414",
+"Buton Tengah",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7415",
+"Buton Selatan",
+"Kabupaten",
+"Sulawesi Tenggara"
+],
+[
+"7471",
+"Kendari",
+"Kota",
+"Sulawesi Tenggara"
+],
+[
+"7472",
+"Bau Bau",
+"Kota",
+"Sulawesi Tenggara"
+],
+[
+"7501",
+"Gorontalo",
+"Kabupaten",
+"Gorontalo"
+],
+[
+"7502",
+"Boalemo",
+"Kabupaten",
+"Gorontalo"
+],
+[
+"7503",
+"Bone Bolango",
+"Kabupaten",
+"Gorontalo"
+],
+[
+"7504",
+"Pohuwato",
+"Kabupaten",
+"Gorontalo"
+],
+[
+"7505",
+"Gorontalo Utara",
+"Kabupaten",
+"Gorontalo"
+],
+[
+"7571",
+"Gorontalo",
+"Kota",
+"Gorontalo"
+],
+[
+"7601",
+"Pasangkayu",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"7602",
+"Mamuju",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"7603",
+"Mamasa",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"7604",
+"Polewali Mandar",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"7605",
+"Majene",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"7606",
+"Mamuju Tengah",
+"Kabupaten",
+"Sulawesi Barat"
+],
+[
+"8101",
+"Maluku Tengah",
+"Kabupaten",
+"Maluku"
+],
+[
+"8102",
+"Maluku Tenggara",
+"Kabupaten",
+"Maluku"
+],
+[
+"8103",
+"Kepulauan Tanimbar",
+"Kabupaten",
+"Maluku"
+],
+[
+"8104",
+"Buru",
+"Kabupaten",
+"Maluku"
+],
+[
+"8105",
+"Seram Bagian Timur",
+"Kabupaten",
+"Maluku"
+],
+[
+"8106",
+"Seram Bagian Barat",
+"Kabupaten",
+"Maluku"
+],
+[
+"8107",
+"Kepulauan Aru",
+"Kabupaten",
+"Maluku"
+],
+[
+"8108",
+"Maluku Barat Daya",
+"Kabupaten",
+"Maluku"
+],
+[
+"8109",
+"Buru Selatan",
+"Kabupaten",
+"Maluku"
+],
+[
+"8171",
+"Ambon",
+"Kota",
+"Maluku"
+],
+[
+"8172",
+"Tual",
+"Kota",
+"Maluku"
+],
+[
+"8201",
+"Halmahera Barat",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8202",
+"Halmahera Tengah",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8203",
+"Halmahera Utara",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8204",
+"Halmahera Selatan",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8205",
+"Kepulauan Sula",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8206",
+"Halmahera Timur",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8207",
+"Pulau Morotai",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8208",
+"Pulau Taliabu",
+"Kabupaten",
+"Maluku Utara"
+],
+[
+"8271",
+"Ternate",
+"Kota",
+"Maluku Utara"
+],
+[
+"8272",
+"Tidore Kepulauan",
+"Kota",
+"Maluku Utara"
+],
+[
+"9103",
+"Jayapura",
+"Kabupaten",
+"Papua"
+],
+[
+"9105",
+"Kepulauan Yapen",
+"Kabupaten",
+"Papua"
+],
+[
+"9106",
+"Biak Numfor",
+"Kabupaten",
+"Papua"
+],
+[
+"9110",
+"Sarmi",
+"Kabupaten",
+"Papua"
+],
+[
+"9111",
+"Keerom",
+"Kabupaten",
+"Papua"
+],
+[
+"9115",
+"Waropen",
+"Kabupaten",
+"Papua"
+],
+[
+"9119",
+"Supiori",
+"Kabupaten",
+"Papua"
+],
+[
+"9120",
+"Mamberamo Raya",
+"Kabupaten",
+"Papua"
+],
+[
+"9171",
+"Jayapura",
+"Kota",
+"Papua"
+],
+[
+"9202",
+"Manokwari",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9203",
+"Fak Fak",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9206",
+"Teluk Bintuni",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9207",
+"Teluk Wondama",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9208",
+"Kaimana",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9211",
+"Manokwari Selatan",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9212",
+"Pegunungan Arfak",
+"Kabupaten",
+"Papua Barat"
+],
+[
+"9301",
+"Merauke",
+"Kabupaten",
+"Papua Selatan"
+],
+[
+"9302",
+"Boven Digoel",
+"Kabupaten",
+"Papua Selatan"
+],
+[
+"9303",
+"Mappi",
+"Kabupaten",
+"Papua Selatan"
+],
+[
+"9304",
+"Asmat",
+"Kabupaten",
+"Papua Selatan"
+],
+[
+"9401",
+"Nabire",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9402",
+"Puncak Jaya",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9403",
+"Paniai",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9404",
+"Mimika",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9405",
+"Puncak",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9406",
+"Dogiyai",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9407",
+"Intan Jaya",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9408",
+"Deiyai",
+"Kabupaten",
+"Papua Tengah"
+],
+[
+"9501",
+"Jayawijaya",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9502",
+"Pegunungan Bintang",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9503",
+"Yahukimo",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9504",
+"Tolikara",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9505",
+"Mamberamo Tengah",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9506",
+"Yalimo",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9507",
+"Lanny Jaya",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9508",
+"Nduga",
+"Kabupaten",
+"Papua Pegunungan"
+],
+[
+"9601",
+"Sorong",
+"Kabupaten",
+"Papua Barat Daya"
+],
+[
+"9602",
+"Sorong Selatan",
+"Kabupaten",
+"Papua Barat Daya"
+],
+[
+"9603",
+"Raja Ampat",
+"Kabupaten",
+"Papua Barat Daya"
+],
+[
+"9604",
+"Tambrauw",
+"Kabupaten",
+"Papua Barat Daya"
+],
+[
+"9605",
+"Maybrat",
+"Kabupaten",
+"Papua Barat Daya"
+],
+[
+"9671",
+"Sorong",
+"Kota",
+"Papua Barat Daya"
+]
+]
+}

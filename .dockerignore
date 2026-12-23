@@ -3,6 +3,13 @@
 .vscode/
 python/
 data/
+!app/data/
+app/data/*
+!app/data/wilayah_nasional.geojson
+!app/data/referensi_kemendagri_nasional.json
+!app/data/referensi_kemendagri_jabar_banten.json
+!app/data/catatan_batas_wilayah.md
+!app/data/saran_tindak_lanjut.json
 **/node_modules/
 **/.next/
 **/__pycache__/

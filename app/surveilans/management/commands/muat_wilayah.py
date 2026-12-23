@@ -14,8 +14,11 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--file", default=str(settings.BASE_DIR / "data" / "wilayah_nasional.geojson"))
+        parser.add_argument("--if-empty", action="store_true", help="Skip when district boundaries already exist")
 
     def handle(self, *args, **opts):
+        if opts["if_empty"] and Wilayah.objects.exists():
+            return
         fc = json.load(open(opts["file"], encoding="utf-8"))
         for f in fc["features"]:
             p = f["properties"]

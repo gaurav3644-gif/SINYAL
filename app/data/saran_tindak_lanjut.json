@@ -1,0 +1,28 @@
+{
+  "disahkan": false,
+  "status": "DUMMY - langkah proses umum untuk latihan/demo. BUKAN SOP. Untuk data nyata: ganti isi berkas ini dengan teks SOP resmi (Kemenkes/Kementan/daerah), lalu set disahkan ke true.",
+  "umum": [
+    "Periksa kualitas data sumber: apakah minggu ini masih sementara, berapa kab/kota yang sudah melapor, adakah baris ditolak.",
+    "Buka detail wilayah untuk melihat tren beberapa minggu terakhir, bukan hanya satu minggu.",
+    "Catat keputusan dan alasannya pada kolom catatan analis agar dapat ditelusuri."
+  ],
+  "lapisan": {
+    "manusia": [
+      "Konfirmasi ke fasilitas sentinel atau dinas kesehatan setempat bahwa lonjakan nyata (bukan salah isi atau perubahan jumlah lokasi pelapor)."
+    ],
+    "hewan": [
+      "Konfirmasi laporan ke dinas yang membidangi kesehatan hewan setempat; perhatikan bahwa kejadian bulanan tidak punya tanggal pasti."
+    ],
+    "lingkungan": [
+      "Anomali iklim bersifat penyerta: bandingkan dengan sumber hujan atau suhu kedua (CHIRPS dan NASA POWER) sebelum menafsirkan."
+    ]
+  },
+  "kombinasi": {
+    "manusia+hewan": [
+      "Dua sektor aktif bersamaan: pertimbangkan koordinasi lintas sektor kesehatan-peternakan sesuai prosedur yang berlaku di daerah."
+    ],
+    "manusia+hewan+lingkungan": [
+      "Tiga lapisan aktif: tinjau segera dan teruskan sesuai jalur eskalasi resmi; keputusan akhir ada pada pihak berwenang."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{"keterangan": "Referensi kode & nama kab/kota Kemendagri untuk Jawa Barat (32) dan Banten (36). Dipakai untuk pencocokan nama wilayah. Wilayah yang tidak ada di master peta tetap dikenali kodenya, lalu ditolak saat validasi bila belum ada di master.",
+ "wilayah": [
+  ["3201","Bogor","Kabupaten","Jawa Barat"],["3202","Sukabumi","Kabupaten","Jawa Barat"],["3203","Cianjur","Kabupaten","Jawa Barat"],
+  ["3204","Bandung","Kabupaten","Jawa Barat"],["3205","Garut","Kabupaten","Jawa Barat"],["3206","Tasikmalaya","Kabupaten","Jawa Barat"],
+  ["3207","Ciamis","Kabupaten","Jawa Barat"],["3208","Kuningan","Kabupaten","Jawa Barat"],["3209","Cirebon","Kabupaten","Jawa Barat"],
+  ["3210","Majalengka","Kabupaten","Jawa Barat"],["3211","Sumedang","Kabupaten","Jawa Barat"],["3212","Indramayu","Kabupaten","Jawa Barat"],
+  ["3213","Subang","Kabupaten","Jawa Barat"],["3214","Purwakarta","Kabupaten","Jawa Barat"],["3215","Karawang","Kabupaten","Jawa Barat"],
+  ["3216","Bekasi","Kabupaten","Jawa Barat"],["3217","Bandung Barat","Kabupaten","Jawa Barat"],["3218","Pangandaran","Kabupaten","Jawa Barat"],
+  ["3271","Bogor","Kota","Jawa Barat"],["3272","Sukabumi","Kota","Jawa Barat"],["3273","Bandung","Kota","Jawa Barat"],
+  ["3274","Cirebon","Kota","Jawa Barat"],["3275","Bekasi","Kota","Jawa Barat"],["3276","Depok","Kota","Jawa Barat"],
+  ["3277","Cimahi","Kota","Jawa Barat"],["3278","Tasikmalaya","Kota","Jawa Barat"],["3279","Banjar","Kota","Jawa Barat"],
+  ["3601","Pandeglang","Kabupaten","Banten"],["3602","Lebak","Kabupaten","Banten"],["3603","Tangerang","Kabupaten","Banten"],
+  ["3604","Serang","Kabupaten","Banten"],["3671","Tangerang","Kota","Banten"],["3672","Cilegon","Kota","Banten"],
+  ["3673","Serang","Kota","Banten"],["3674","Tangerang Selatan","Kota","Banten"]
+ ]}
