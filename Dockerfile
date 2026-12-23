@@ -15,6 +15,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DJANGO_DEBUG=false \
     DJANGO_SSL_REDIRECT=false \
     DJANGO_ORIGIN=http://127.0.0.1:18000 \
+    SQLITE_PATH=/srv/data/DATA_CONTOH_SINTETIS_demo.sqlite3 \
     HOSTNAME=0.0.0.0 \
     PORT=3000
 
@@ -34,8 +35,8 @@ COPY --from=frontend-build --chown=app:app /build/frontend/.next/static/ /srv/fr
 COPY --chown=app:app deploy/supervisord.conf /srv/supervisord.conf
 COPY --chown=app:app deploy/start.sh /srv/start.sh
 RUN chmod +x /srv/start.sh \
-    && mkdir -p /srv/app/media_privat /srv/app/staticfiles \
-    && chown -R app:app /srv/app/media_privat /srv/app/staticfiles
+    && mkdir -p /srv/app/media_privat /srv/app/staticfiles /srv/data \
+    && chown -R app:app /srv/app/media_privat /srv/app/staticfiles /srv/data
 
 USER app
 RUN DJANGO_SECRET_KEY=build-only DJANGO_DEBUG=true python manage.py collectstatic --noinput -v0
