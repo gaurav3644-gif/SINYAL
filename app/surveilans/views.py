@@ -46,11 +46,6 @@ def _parse_minggu(request, default=None):
 
 
 # ---------------------------------------------------------------- Peta
-def beranda(request):
-    """Beranda publik: tanpa data surveilans, dapat dibuka siapa saja (juga oleh pengguna yang sudah masuk)."""
-    return render(request, "surveilans/beranda.html", {"aktif": "beranda"})
-
-
 def frontend_auth(request):
     """Lightweight session status for the public React homepage."""
     response = JsonResponse({
@@ -94,9 +89,9 @@ def frontend_state(request):
 
 
 def peta(request):
-    # Pengunjung yang belum masuk melihat beranda publik; semua halaman dan endpoint data tetap wajib login.
+    # Next.js owns the public homepage. Django's root is the legacy authenticated map.
     if not request.user.is_authenticated:
-        return beranda(request)
+        return redirect("login")
     mode = mode_aktif(request)
     minggu = _minggu_tersedia(mode)
     t, m = _parse_minggu(request)

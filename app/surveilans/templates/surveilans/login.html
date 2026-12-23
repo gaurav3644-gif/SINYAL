@@ -10,7 +10,7 @@
 {% static 'vendor/lucide-home.svg' as icons %}
 <div class="account">
   <aside class="account-art">
-    <a href="{% url 'beranda' %}" class="account-brand"><svg aria-hidden="true"><use href="#logo"/></svg>SINYAL</a>
+    <a href="/" class="account-brand"><svg aria-hidden="true"><use href="#logo"/></svg>SINYAL</a>
     <div class="account-caption">
       <span><svg aria-hidden="true"><use href="{{ icons }}#activity"/></svg> {% translate "Sistem Kewaspadaan Dini One Health" %}</span>
       <p>{% translate "Deteksi dini." %}<br><strong>{% translate "Respons terpadu." %}</strong></p>
@@ -22,7 +22,7 @@
     </div>
   </aside>
   <section class="account-panel">
-    <div class="account-tools"><a class="back-home" href="{% url 'beranda' %}"><svg aria-hidden="true"><use href="{{ icons }}#arrow-left"/></svg> {% translate "Kembali ke beranda" %}</a>{% include "surveilans/_language.html" %}</div>
+    <div class="account-tools"><a class="back-home" href="/"><svg aria-hidden="true"><use href="{{ icons }}#arrow-left"/></svg> {% translate "Kembali ke beranda" %}</a>{% include "surveilans/_language.html" %}</div>
     <div class="account-box">
       <h1>{% if signup %}{% translate "Buat akun SINYAL" %}{% else %}{% translate "Selamat datang kembali" %}{% endif %}</h1>
       <p class="account-lead">{% if signup %}{% translate "Administrator perlu mengaktifkan akun Anda sebelum Anda dapat masuk." %}{% else %}{% translate "Masuk ke SINYAL untuk membuka dasbor." %}{% endif %}</p>

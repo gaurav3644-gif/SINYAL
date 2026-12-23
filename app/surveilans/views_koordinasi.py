@@ -22,7 +22,7 @@ def setelah_masuk(request):
     """Halaman awal setelah login: pengguna sektor ke kotak masuk, selainnya ke beranda."""
     if KO.profil(request.user) and not bisa_analisis(request.user):
         return redirect("koordinasi")
-    return redirect("beranda")
+    return redirect("/peta/")
 
 
 @login_required

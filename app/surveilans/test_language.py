@@ -6,17 +6,16 @@ from .language import COOKIE
 
 
 class LanguageTests(TestCase):
-    def choose(self, language, target="/beranda/"):
+    def choose(self, language, target="/"):
         return self.client.post(reverse("switch_language"), {"language": language, "next": target})
 
     def test_language_follows_navigation_and_sign_out(self):
-        self.assertContains(self.client.get("/"), "Deteksi dini.")
+        self.assertRedirects(self.client.get("/"), "/masuk/", fetch_redirect_response=False)
         r = self.choose("en", "/masuk/?next=/ekspor/")
         self.assertRedirects(r, "/masuk/?next=/ekspor/")
         self.assertEqual(r.cookies[COOKIE]["path"], "/")
         self.assertGreater(r.cookies[COOKIE]["max-age"], 0)
-        for path, label in [("/", "Early detection."), ("/beranda/", "Sign in to dashboard"),
-                            ("/masuk/", "Welcome back"), ("/daftar/", "Confirm password"),
+        for path, label in [("/masuk/", "Welcome back"), ("/daftar/", "Confirm password"),
                             ("/admin/login/", "Username")]:
             response = self.client.get(path)
             self.assertContains(response, label)
@@ -30,7 +29,7 @@ class LanguageTests(TestCase):
             self.assertContains(response, label)
             self.assertContains(response, '<html lang="en" translate="no">')
         self.assertContains(self.client.post("/keluar/", follow=True), "Welcome back")
-        self.assertContains(Client().get("/"), "Deteksi dini.")
+        self.assertRedirects(Client().get("/"), "/masuk/", fetch_redirect_response=False)
         self.choose("id")
         self.assertContains(self.client.get("/masuk/"), "Nama pengguna")
         self.assertContains(self.client.get("/admin/login/"), "Sandi")

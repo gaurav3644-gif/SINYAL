@@ -58,7 +58,7 @@ class AccountPage:
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
-            return redirect("beranda")
+            return redirect("/peta/")
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -96,7 +96,7 @@ class Daftar(AccountPage, RedirectURLMixin, FormView):
 @never_cache
 def google_start(request):
     if request.user.is_authenticated:
-        return redirect("beranda")
+        return redirect("/peta/")
     if not google_enabled():
         messages.error(request, "Pendaftaran dan akses Google belum diaktifkan.")
         return redirect("login")
@@ -134,7 +134,7 @@ def google_user(sub, email):
 @never_cache
 def google_callback(request):
     if request.user.is_authenticated:
-        return redirect("beranda")
+        return redirect("/peta/")
     flow = request.session.get("google_flow")
     if (not google_enabled() or not flow or request.GET.get("state") != flow["state"]
             or flow["expires"] < time.time()):

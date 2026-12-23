@@ -101,20 +101,20 @@ class TampilanTest(TestCase):
 
     def test_spanduk_muncul_saat_ada_yang_perlu_perhatian(self):
         tarikan("who_fluid", hari_lalu=20)
-        r = self.client.get("/beranda/")
+        r = self.client.get("/")
         self.assertContains(r, "Data perlu perhatian")
         self.assertContains(r, "Lihat Sumber publik")
 
     def test_tanpa_masalah_tidak_ada_spanduk(self):
         for k in ("who_fluid",):
             tarikan(k, hari_lalu=2)
-        r = self.client.get("/beranda/")
+        r = self.client.get("/")
         self.assertNotContains(r, "Data perlu perhatian")      # sumber lain 'belum pernah' hanya catatan
 
     @override_settings(DB_PERAN="sintetis")
     def test_basis_data_sintetis_tidak_menampilkan_spanduk(self):
         tarikan("who_fluid", hari_lalu=20)
-        self.assertNotContains(self.client.get("/beranda/"), "Data perlu perhatian")
+        self.assertNotContains(self.client.get("/"), "Data perlu perhatian")
 
     def test_halaman_sumber_publik_memuat_kolom_kesehatan(self):
         tarikan("who_fluid", hari_lalu=20)

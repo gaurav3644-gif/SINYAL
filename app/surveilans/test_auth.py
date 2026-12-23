@@ -19,7 +19,7 @@ class AccountTests(TestCase):
     def test_public_pages_and_disabled_google(self):
         for page in ("login", "daftar"):
             response = self.client.get(reverse(page))
-            self.assertContains(response, 'href="/beranda/"')
+            self.assertContains(response, 'href="/"')
             self.assertContains(response, 'disabled aria-describedby="google-info"')
         self.assertRedirects(self.client.post(reverse("google_start")), reverse("login"))
         self.assertEqual(self.client.get(reverse("google_start")).status_code, 405)
@@ -47,7 +47,7 @@ class AccountTests(TestCase):
         self.assertRedirects(self.client.post(reverse("login"), {**credentials, "next": "https://external.invalid/"}),
                              reverse("setelah_masuk"), fetch_redirect_response=False)
         self.assertEqual(self.client.session["_auth_user_id"], str(user.pk))
-        self.assertRedirects(self.client.get(reverse("daftar")), reverse("beranda"), fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(reverse("daftar")), "/peta/", fetch_redirect_response=False)
 
     def test_validation(self):
         self.assertEqual(self.signup("short").status_code, 200)
@@ -61,7 +61,7 @@ class AccountTests(TestCase):
 class GoogleTests(TestCase):
     claims = {"sub": "google-01", "email": "pemantau@example.com", "email_verified": True}
 
-    def start(self, target="/beranda/"):
+    def start(self, target="/peta/"):
         client = google_client()
         with patch("surveilans.views_auth.google_client", return_value=client), patch.object(
             client, "load_server_metadata", return_value={"authorization_endpoint": "https://example.com/oauth"}
@@ -80,7 +80,7 @@ class GoogleTests(TestCase):
 
     def test_google_signup_approval_login_and_revocation(self):
         state = self.start()
-        self.assertRedirects(self.callback(state, self.claims), "/masuk/?next=%2Fberanda%2F")
+        self.assertRedirects(self.callback(state, self.claims), "/masuk/?next=%2Fpeta%2F")
         user = IdentitasGoogle.objects.get(sub=self.claims["sub"]).user
         self.assertFalse(user.has_usable_password() or user.is_active or user.is_staff)
         self.assertNotIn("_auth_user_id", self.client.session)
@@ -88,7 +88,7 @@ class GoogleTests(TestCase):
         user.save()
         self.callback(state, self.claims)
         self.assertNotIn("_auth_user_id", self.client.session)
-        self.assertRedirects(self.callback(self.start(), self.claims), "/beranda/", fetch_redirect_response=False)
+        self.assertRedirects(self.callback(self.start(), self.claims), "/peta/", fetch_redirect_response=False)
         self.assertEqual(self.client.session["_auth_user_id"], str(user.pk))
         self.client.logout()
         user.is_active = False

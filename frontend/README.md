@@ -22,4 +22,6 @@ npm.cmd run dev
 
 Set `DJANGO_ORIGIN` for a backend at another URL. The public-facing host should route all traffic through Next.js. Configure `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` for that host when deploying. Google OAuth's authorized callback URL should use the public-facing host and `/masuk/google/callback/`.
 
+On Railway, deploy `frontend/` and `app/` as separate services. Give only the Next.js service a public domain. Set its `DJANGO_ORIGIN` to the Django service's private Railway address, including port 8000, before building. The frontend Dockerfile passes that address into the Next.js build and uses it for server-side session checks. See the root README for the full setup.
+
 The remaining Django pages are reachable through Next.js' fallback proxy while they are migrated. Keep Django accessible only through the trusted proxy in a production deployment.

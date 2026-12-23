@@ -134,7 +134,7 @@ class KosakataTest(TestCase):
     def test_halaman_utama_memakai_kosakata_seragam(self):
         u = User.objects.create_user("kv", password="x-Uji-12345", is_superuser=True)
         self.client.force_login(u)
-        for url in ("/", "/beranda/", "/tinjauan/", "/sinyal/", "/kelengkapan/", "/sumber-publik/", "/tentang/", "/kinerja/", "/ekspor/",
+        for url in ("/", "/tinjauan/", "/sinyal/", "/kelengkapan/", "/sumber-publik/", "/tentang/", "/kinerja/", "/ekspor/",
                     "/koordinasi/", "/prakiraan/", "/akses/"):
             r = self.client.get(url, follow=True)
             for kata in self.DILARANG:

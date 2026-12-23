@@ -230,25 +230,19 @@ class PeranTest(SetupMixin, TestCase):
         self.s = Sinyal.objects.create(wilayah=self.a, tahun=2026, minggu=38, mode="publik")
 
     def test_harus_login(self):
-        # "/" adalah beranda publik tanpa data; semua halaman dan endpoint data tetap wajib login
+        # Next.js owns the public homepage; Django requires login for its legacy map.
         r = self.client.get("/")
-        self.assertEqual(r.status_code, 200)
-        self.assertTemplateUsed(r, "surveilans/beranda.html")
-        self.assertNotContains(r, "Kab. A")
-        r2 = self.client.get("/beranda/")                       # beranda juga publik dan tanpa data
-        self.assertEqual(r2.status_code, 200)
-        self.assertTemplateUsed(r2, "surveilans/beranda.html")
-        self.assertContains(r2, "Masuk ke dasbor")
+        self.assertRedirects(r, "/masuk/", fetch_redirect_response=False)
+        r2 = self.client.get("/beranda/")
+        self.assertEqual(r2.status_code, 404)
         for url in ("/peta/data/", "/peta/geo/", "/sinyal/", "/kelengkapan/", "/sumber-publik/", "/tentang/"):
             self.assertEqual(self.client.get(url).status_code, 302, url)
         self.assertEqual(self.client.get("/api/v1/sel/").status_code, 403)
 
-    def test_beranda_untuk_pengguna_masuk_menampilkan_tombol_dashboard(self):
+    def test_no_legacy_homepage_for_signed_in_user(self):
         self.client.force_login(self.viewer)
         r = self.client.get("/beranda/")
-        self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "Buka dasbor")
-        self.assertNotContains(r, "Masuk ke dasbor")
+        self.assertEqual(r.status_code, 404)
         self.assertContains(self.client.get("/"), "Peta sinyal")      # "/" tetap peta untuk yang sudah masuk
 
     def test_viewer_baca_saja(self):

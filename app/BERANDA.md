@@ -1,6 +1,6 @@
 # SINYAL homepage
 
-The public homepage lives in `surveilans/templates/surveilans/beranda.html` and `surveilans/static/surveilans/beranda.css`. The sector markers illustrate the three inputs and their positions are unrelated to observations. The mobile menu and sector shortcuts use Alpine.js 3.14.9. The local SVG sprite uses Lucide Static 0.468.0. Both are served from `surveilans/static/vendor` with their licenses.
+The public homepage lives in the Next.js frontend at `frontend/app/page.tsx`, with styles in `frontend/app/styles.css`. The sector content describes SINYAL's three monitoring inputs. Django does not render a public homepage. The Django service is private; its `/` route remains the legacy authenticated signal map, and `/beranda/` no longer exists.
 
 ## Hero artwork
 

@@ -87,7 +87,7 @@ class TenggatSelesaiTest(TestCase):
         self.client.force_login(self.hewan)
         self.assertRedirects(self.client.get(reverse("setelah_masuk")), reverse("koordinasi"), fetch_redirect_response=False)
         self.client.force_login(self.analis)
-        self.assertRedirects(self.client.get(reverse("setelah_masuk")), reverse("beranda"), fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(reverse("setelah_masuk")), "/peta/", fetch_redirect_response=False)
 
     def test_notifikasi_otomatis_memiliki_tenggat(self):
         from .models import SelSkor

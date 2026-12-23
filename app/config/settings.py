@@ -41,6 +41,7 @@ if not SECRET_KEY:
     raise RuntimeError("DJANGO_SECRET_KEY wajib diisi bila DJANGO_DEBUG=false")
 
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+USE_X_FORWARDED_HOST = not DEBUG  # Next.js proxies public requests to the private Django service.
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 if DEBUG:
     CSRF_TRUSTED_ORIGINS.extend(["http://localhost:3000", "http://127.0.0.1:3000"])

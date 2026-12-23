@@ -14,7 +14,6 @@ urlpatterns = [
     path("frontend/map-insights/", views_map_insights.map_insights, name="frontend_map_insights"),
     path("frontend/map-layers/", views_map_layers.map_layers, name="frontend_map_layers"),
     path("", views.peta, name="peta"),
-    path("beranda/", views.beranda, name="beranda"),
     path("peta/data/", views.api_peta, name="api_peta"),
     path("peta/geo/", views.api_geo, name="api_geo"),
     path("mode/", views.ganti_mode, name="ganti_mode"),
