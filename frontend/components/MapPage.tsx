@@ -8,6 +8,7 @@ import IndonesiaMap from "./IndonesiaMap";
 import TimeChart, { type ChartLine } from "./TimeChart";
 import MapInsights from "./MapInsights";
 import MapLayerPicker from "./MapLayerPicker";
+import { useAgentPageContext } from "./AgentContext";
 import type { FeatureCollection, FrontendState, MapData, MapInsights as Insights, MapLayers, MapOverlayKind } from "@/lib/types";
 import { formatWeek, formatWeeksInText } from "@/lib/week";
 
@@ -31,6 +32,7 @@ function isoWeek(value: string) {
 }
 
 function MapContent({ state }: { state: FrontendState }) {
+  const { setPageContext } = useAgentPageContext();
   const en = state.language === "en";
   const weeks = useMemo(() => state.weeks || [], [state.weeks]);
   const [index, setIndex] = useState(Math.max(0, weeks.length - 1));
@@ -43,6 +45,7 @@ function MapContent({ state }: { state: FrontendState }) {
   const [insightsLoading, setInsightsLoading] = useState(false);
   const [selected, setSelected] = useState<string>();
   const [error, setError] = useState("");
+  useEffect(() => { setPageContext({ page: "map", district: selected, week: weeks[index] }); }, [setPageContext, selected, weeks, index]);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const year = params.get("tahun"), week = Number(params.get("minggu"));

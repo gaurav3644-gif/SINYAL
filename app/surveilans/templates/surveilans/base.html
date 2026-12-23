@@ -8,6 +8,7 @@
 {% block head %}{% endblock %}
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'surveilans/agent.css' %}">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
 <body class="hal-{{ aktif }}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -62,6 +63,7 @@
     <span>Data:</span>{% for k, v in mode_pilihan %}<button name="mode" value="{{ k }}" class="{% if k == mode_data %}on{% endif %} m-{{ k }}">{% translate v %}</button>{% endfor %}
   </form>{% endif %}
   {% include "surveilans/_language.html" %}
+  <button type="button" class="sinyal-agent-open" data-agent-open aria-controls="sinyal-agent" aria-expanded="false">✦ <span>{% if language == 'en' %}Agent{% else %}Agen{% endif %}</span></button>
   <div class="user" title="{% translate "Peran:" %} {% translate nama_peran %}">
     <span class="avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span><span class="nama">{{ user.username }}</span>
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% translate "Keluar" %}</button></form></div>
@@ -111,4 +113,12 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
 </script>
+{% if user.is_authenticated %}<div id="sinyal-agent" class="sinyal-agent" hidden data-language="{{ language }}" data-page="{{ aktif }}" data-csrf="{{ csrf_token }}">
+  <div class="sinyal-agent-shade" data-agent-close></div>
+  <aside class="sinyal-agent-panel" aria-label="SINYAL Agent">
+    <div class="sinyal-agent-head"><div><strong>SINYAL Agent</strong><small>{% if language == 'en' %}Your dashboard guide{% else %}Panduan dasbor Anda{% endif %}</small></div><div><button type="button" data-agent-new aria-label="New chat">＋</button><button type="button" data-agent-close aria-label="Close">×</button></div></div>
+    <div class="sinyal-agent-chat" data-agent-chat role="log" aria-live="polite"></div>
+    <form class="sinyal-agent-form" data-agent-form><label for="sinyal-agent-question">{% if language == 'en' %}Ask a question{% else %}Ajukan pertanyaan{% endif %}</label><div><textarea id="sinyal-agent-question" data-agent-question rows="3" maxlength="2000" placeholder="{% if language == 'en' %}What would you like to know?{% else %}Apa yang ingin Anda ketahui?{% endif %}"></textarea><button type="submit" aria-label="Send">↑</button></div><small>{% if language == 'en' %}Your question and relevant dashboard data are sent to OpenAI. Check original records before making decisions.{% else %}Pertanyaan dan data dasbor terkait dikirim ke OpenAI. Periksa catatan asli sebelum mengambil keputusan.{% endif %}</small></form>
+  </aside>
+</div><script src="{% static 'surveilans/agent.js' %}" defer></script>{% endif %}
 </body></html>

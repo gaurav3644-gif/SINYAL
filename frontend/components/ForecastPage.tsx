@@ -6,6 +6,7 @@ import { Activity, MapPinned } from "lucide-react";
 import ProtectedPage from "./ProtectedPage";
 import IndonesiaMap from "./IndonesiaMap";
 import TimeChart, { type ChartBand, type ChartLine } from "./TimeChart";
+import { useAgentPageContext } from "./AgentContext";
 import type { FeatureCollection, FrontendState, NationalPanel } from "@/lib/types";
 import { formatWeek, formatWeeksInText } from "@/lib/week";
 
@@ -28,6 +29,7 @@ function nationalLines(panel: NationalPanel): { dates: string[]; lines: ChartLin
 }
 
 function ForecastContent({ state }: { state: FrontendState }) {
+  const { setPageContext } = useAgentPageContext();
   const en = state.language === "en";
   const [geo, setGeo] = useState<FeatureCollection | null>(null);
   const [selected, setSelected] = useState("");
@@ -37,6 +39,7 @@ function ForecastContent({ state }: { state: FrontendState }) {
   const [horizon, setHorizon] = useState(1);
   const [hindcast, setHindcast] = useState<HindcastData | null>(null);
   const [error, setError] = useState("");
+  useEffect(() => { setPageContext({ page: "forecast", province: selected }); }, [setPageContext, selected]);
   const provinces = useMemo(() => state.provinces || [], [state.provinces]);
   const available = useMemo(() => provinces.map(p => p.code), [provinces]);
   useEffect(() => {

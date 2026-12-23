@@ -5,6 +5,7 @@ import "./styles.css";
 import "./map-layers.css";
 import "./map-insights-status.css";
 import "./whatsapp-footer.css";
+import "./agent.css";
 
 export const metadata: Metadata = {
   title: "SINYAL · One Health Early Warning",

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Activity, ArrowUpRight, Database, Map, ShieldCheck } from "lucide-react";
 import LanguagePicker from "./LanguagePicker";
 import WhatsAppLinks from "./WhatsAppLinks";
+import AgentPanel from "./AgentPanel";
+import { AgentContextProvider } from "./AgentContext";
 import type { FrontendState, Language } from "@/lib/types";
 
 export default function Shell({ state, active, children }: {
@@ -11,11 +13,11 @@ export default function Shell({ state, active, children }: {
 }) {
   const language: Language = state.language;
   const en = language === "en";
-  return <div className="app-shell">
+  return <AgentContextProvider page={active}><div className="app-shell">
     <header className="dashboard-header">
       <div className="header-top">
         <Link href="/" className="brand"><span className="brand-icon"><Activity size={21} /></span><strong>SINYAL</strong><small>PROTOTYPE</small></Link>
-        <div className="header-actions"><LanguagePicker language={language} /><span className="user-pill">{state.username.slice(0, 1).toUpperCase()}</span><span className="user-name">{state.username}</span>
+        <div className="header-actions"><AgentPanel state={state}/><LanguagePicker language={language} /><span className="user-pill">{state.username.slice(0, 1).toUpperCase()}</span><span className="user-name">{state.username}</span>
           <form action="/keluar/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value={state.csrf_token}/><button className="logout" type="submit">{en ? "Sign out" : "Keluar"}</button></form></div>
       </div>
       <nav className="main-nav" aria-label={en ? "Main navigation" : "Navigasi utama"}>
@@ -32,5 +34,5 @@ export default function Shell({ state, active, children }: {
     </header>
     <main className="dashboard-main">{children}</main>
     <footer className="footer">SINYAL · {en ? "Aggregate weekly data only. No individual records." : "Hanya data agregat mingguan. Tanpa data individu."}<WhatsAppLinks /></footer>
-  </div>;
+  </div></AgentContextProvider>;
 }

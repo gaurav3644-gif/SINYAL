@@ -25,4 +25,10 @@ python manage.py tarik_data_publik --sumber who_fluid who_flunet
 python manage.py tarik_data_publik --sumber sentinel_pkm sentinel_rs pkh_sitrep nasa_power skdr_pdf
 ```
 
+## Dashboard agent
+
+Signed-in dashboard pages include a SINYAL Agent panel. On the Signal map and Forecast pages, it uses the selected week, district or province and read-only dashboard data. It can explain missing reports and the difference between observations, signals and experimental forecasts; it cannot edit records or send notifications.
+
+To enable it on Railway, add `OPENAI_API_KEY` as a private variable on the SINYAL service and redeploy. Keep the key out of Git and chat. `OPENAI_MODEL` is optional; the default is `gpt-4.1-mini`. The panel displays a setup message until the key is configured. Requests use the signed-in user's session and region access, and conversations are held in the browser rather than saved in the database.
+
 The first command supplies the national ILI/SARI series used by the trend and forecast pages. The second imports available district observations and recalculates signals. Some sources may report no recent observations or fail independently; review the Public sources page for their status. Historic private uploads and other local SQLite records require a separate migration if they are needed in production.
