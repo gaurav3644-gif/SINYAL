@@ -1,0 +1,25 @@
+#header #branding {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+#branding .admin-language { margin: 0; padding: 0 }
+.admin-language button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 12px;
+  color: var(--header-link-color);
+  background: transparent;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.admin-language button:hover { background: rgba(255,255,255,.14) }
+.admin-language button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+@media (max-width: 1050px) {
+  #header { flex-wrap: wrap; gap: 8px }
+}

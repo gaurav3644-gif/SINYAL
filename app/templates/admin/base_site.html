@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'surveilans/admin-language.css' %}">
+  <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=2">
+{% endblock %}
+{% block branding %}
+  {{ block.super }}
+  {% get_current_language as lang %}
+  <form method="post" action="{% url 'admin_language' %}" class="admin-language">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" name="language" value="{% if lang == 'en' %}id{% else %}en{% endif %}">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      {% if lang == 'en' %}<span lang="id">Bahasa Indonesia</span>{% else %}<span lang="en">English</span>{% endif %}
+    </button>
+  </form>
+{% endblock %}

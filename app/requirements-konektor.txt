@@ -1,0 +1,7 @@
+# OPSIONAL: hanya untuk konektor CHIRPS (raster GeoTIFF) dan SKDR PDF. Konektor lain dan dashboard tetap
+# berjalan tanpa paket ini (konektor yang bersangkutan berstatus "gagal" dengan pesan jelas).
+# Wheel Windows Python 3.14 tersedia (rasterio 1.5.x, numpy 2.x, pdfplumber + pypdfium2) per 22-10-2026.
+numpy>=1.26,<3
+rasterio>=1.4,<2        # wheel membawa GDAL; tidak perlu memasang GDAL terpisah
+pdfplumber>=0.11,<0.12  # diuji 0.11.10 (+ pdfminer.six 20260107) di Python 3.13 & 3.14
+pypdfium2>=4.30,<6      # teks halaman (pengganti pdftotext di Windows); diuji 5.14.0

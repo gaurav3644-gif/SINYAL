@@ -1,0 +1,35 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Kualitas data" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Kualitas data" %}</h1>
+{% include "surveilans/_tab_data.html" with tab="sumber" %}
+<p class="sub">{% translate "Aplikasi mengambil data publik asli (bukan sintetis) dari sumber di bawah, secara terjadwal atau manual. Kegagalan satu sumber tidak menghentikan yang lain." %}</p>
+<p class="muted">{% translate "Penyakit hewan yang mengaktifkan sektor hewan:" %} <b>{{ relevan|join:", " }}</b>.{% if provinsi %} {% translate "Data lingkungan dibatasi ke provinsi" %} {{ provinsi|join:", " }}.{% endif %}
+{% translate "Setiap berkas asli disimpan dengan sidik SHA-256 dan setiap pengambilan dicatat di log audit." %}</p>
+{% if bisa_tarik_data %}<form method="post" action="{% url 'tarik_sekarang' %}" style="margin-bottom:12px">{% csrf_token %}
+<button class="btn" name="konektor" value="semua" onclick="return confirm('Ambil semua sumber sekarang? CHIRPS bisa memakan waktu lama.')">{% translate "Ambil semua sekarang" %}</button></form>{% endif %}
+<div class="kartu gulir"><table style="width:100%">
+<tr><th>{% translate "Sumber" %}</th><th>{% translate "Pengambilan terakhir" %}</th><th>Status</th><th>{% translate "Kesehatan" %}</th><th>{% translate "Rentang data" %}</th><th>{% translate "Pesan" %}</th>{% if bisa_tarik_data %}<th></th>{% endif %}</tr>
+{% for b in baris %}{% with t=b.selesai %}<tr>
+<td><b>{{ b.k.nama }}</b>{% if b.k.eksperimental %} <span class="eksp">{% translate "Eksperimental, rapuh" %}</span>{% endif %}
+ <details class="rincian"><summary>{% translate "Rincian dan lisensi" %}</summary>
+  <div class="kecil"><a href="{{ b.k.url_info }}" target="_blank" rel="noopener">{{ b.k.url_info }}</a></div>
+  <div class="kecil muted">{{ b.k.lisensi }}</div>
+  {% if b.izin %}<div class="kecil"><b>{% translate "Izin penggunaan data:" %}</b> {{ b.izin.get_status_izin_display }}{% if b.izin.catatan_izin %} <span class="muted">({{ b.izin.catatan_izin }})</span>{% endif %}</div>{% endif %}
+  <div class="kecil">{% translate "Tingkat:" %} {{ b.k.tingkat }}{% translate ", resolusi" %} {{ b.k.resolusi }}</div>
+  <div class="kecil">{% translate "Baris:" %} {% if t %}{{ t.baris }} {% translate "diambil," %} {% endif %}{{ b.tersimpan }} {% translate "tersimpan di basis data. Berkas:" %} {% if t %}{{ t.unduhan }} {% translate "diunduh," %} {{ t.dari_cache }} {% translate "dari simpanan," %} {% endif %}{{ b.arsip }} {% translate "arsip." %}</div>
+  {% if t.detail.belum_tersedia %}<div class="kecil muted">{% translate "Belum terbit:" %} {{ t.detail.belum_tersedia }}</div>{% endif %}
+  {% if t.detail.pdf_terbaca is not None %}<div class="kecil muted">{% translate "PDF terbaca" %} {{ t.detail.pdf_terbaca }}{% translate ", gagal" %} {{ t.detail.pdf_gagal }}{% translate ", tidak terbit" %} {{ t.detail.tidak_terbit_404 }}{% translate "; selisih negatif" %} {{ t.detail.selisih_negatif }}</div>{% endif %}
+ </details></td>
+<td class="kecil">{% if b.terakhir %}{{ b.terakhir.mulai|date:"d M Y H:i" }} WIB<div class="muted">{{ b.terakhir.pemicu }}{% if b.terakhir.selesai %}, {{ b.terakhir.selesai|timeuntil:b.terakhir.mulai }}{% endif %}</div>{% else %}<span class="muted">{% translate "belum pernah" %}</span>{% endif %}</td>
+<td>{% if b.terakhir %}<span class="lencana st-{{ b.terakhir.status }}">{{ b.terakhir.get_status_display }}</span>{% endif %}
+ {% if b.berjalan and b.selesai %}<div class="muted kecil">{% translate "sebelumnya:" %} {{ b.selesai.get_status_display }}</div>{% endif %}</td>
+<td class="kecil"><span class="kes kes-{{ b.kesehatan.tingkat }}">{{ b.kesehatan.status|capfirst }}</span>{% for a in b.kesehatan.alasan %}<div class="muted">{{ a }}</div>{% endfor %}</td>
+<td class="kecil">{% if t %}{{ t.data_awal|default:"–" }} {% translate "sampai" %} <b>{{ t.data_akhir|default:"–" }}</b>{% else %}<span class="muted">–</span>{% endif %}</td>
+<td class="kecil">{% if t.galat %}<details><summary>{{ t.galat|length }} {% translate "pesan" %}</summary><ul class="alasan">{% for g in t.galat|slice:":40" %}<li>{{ g }}</li>{% endfor %}</ul></details>{% else %}<span class="muted">–</span>{% endif %}</td>
+{% if bisa_tarik_data %}<td><form method="post" action="{% url 'tarik_sekarang' %}">{% csrf_token %}<button class="btn-teks" name="konektor" value="{{ b.k.kode }}" {% if b.berjalan %}disabled title="{% translate "sedang berjalan" %}"{% endif %}>{% translate "Ambil sekarang" %}</button></form></td>{% endif %}
+</tr>{% endwith %}{% endfor %}
+</table></div>
+<details class="kartu"><summary><b>{% translate "Jadwal pengambilan otomatis" %}</b></summary>
+<p>{% translate "Disarankan mingguan (Senin pagi WIB, setelah data minggu lalu terbit):" %} <code>python manage.py tarik_data_publik</code>
+{% translate "(Windows portabel: jalankan" %} <code>JADWALKAN_PEMBARUAN.bat</code> {% translate "sekali; hasilnya dicatat di" %} <code>data\log_pembaruan.txt</code>{% translate ". Periksa kesehatan sumber kapan saja dengan" %} <code>python manage.py kesehatan_konektor</code>{% translate ") (semua sumber, lalu hitung ulang sinyal). Di Docker, layanan" %} <code>scheduler</code> {% translate "menjalankannya otomatis; di VPS tanpa Docker gunakan cron atau systemd timer (lihat README dan DEPLOY_VPS.md). Opsi:" %} <code>--sumber who_fluid pkh_sitrep</code>, <code>--sejak 2026-01</code>, <code>--offline</code> {% translate "(pakai arsip)." %}</p></details>
+{% endblock %}

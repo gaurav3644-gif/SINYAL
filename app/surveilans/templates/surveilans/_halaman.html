@@ -1,0 +1,8 @@
+{% load i18n %}{% if hal.jumlah > 1 %}<nav class="halaman" aria-label="{% translate "Halaman daftar" %}" {% if hx_halaman %}hx-boost="true" hx-target="#tabel" hx-swap="innerHTML" hx-push-url="true"{% endif %}>
+  <span class="muted">{% translate "Menampilkan" %} {{ hal.dari }} {% translate "sampai" %} {{ hal.sampai }} {% translate "dari" %} {{ hal.total }}</span>
+  <span class="halaman-tombol">
+    {% if hal.ada_sebelum %}<a class="btn sek" href="?{% if hal.qs %}{{ hal.qs }}&amp;{% endif %}hal={{ hal.sebelum }}">{% translate "&lsaquo; Sebelumnya" %}</a>{% endif %}
+    <span>{% translate "Halaman" %} {{ hal.hal }} {% translate "dari" %} {{ hal.jumlah }}</span>
+    {% if hal.ada_sesudah %}<a class="btn sek" href="?{% if hal.qs %}{{ hal.qs }}&amp;{% endif %}hal={{ hal.sesudah }}">{% translate "Berikutnya &rsaquo;" %}</a>{% endif %}
+  </span>
+</nav>{% endif %}

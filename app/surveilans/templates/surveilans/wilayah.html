@@ -1,0 +1,174 @@
+{% extends "surveilans/base.html" %}{% load i18n week_labels %}{% load static %}{% get_current_language as language %}
+{% block judul %}{{ w.nama }}{% endblock %}
+{% block head %}{% include "surveilans/_grafik.html" %}{% endblock %}
+{% block isi %}
+<p class="kecil"><a href="{% url 'peta' %}">{% translate "← Peta" %}</a></p>
+<h1>{{ w.nama }} <span class="muted">({{ w.kode }} · {{ w.provinsi }})</span> <span class="lencana-mode {{ mode_data }}">Data: {% translate label_mode %}</span></h1>
+<p class="sub">{% translate "Tetangga (untuk sinyal hewan):" %} {% for t in tetangga %}<a href="{% url 'wilayah' t.kode %}">{{ t.nama }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% translate ". Celah pada garis = minggu tanpa laporan (bukan nol)." %}
+{% if penduduk %}<br>{% if penduduk_bps %}{% translate "Penduduk" %}{% else %}{% translate "Perkiraan penduduk" %}{% endif %}: <b>{{ penduduk_teks }}</b> {% translate "jiwa (" %}{{ penduduk.tahun }}, {% if penduduk_bps %}BPS{% else %}WorldPop{% endif %}).{% endif %}
+{% if titik_panas %}<br>{% translate "Titik panas (NASA FIRMS):" %} <b>{{ titik_panas.jumlah }}</b> {% translate "titik dalam 4 minggu sampai" %} {{ titik_panas.akhir|week_display }}.{% endif %}</p>
+<div class="kartu">{% if not ada_ili %}<p class="catatan-sentinel"><b>{% translate "Bukan lokasi sentinel ILI/SARI." %}</b> {% translate "Tidak ada kasus ILI/SARI tingkat kab/kota untuk" %} {{ w.nama }} {% translate "pada mode data ini, jadi panelnya tidak ditampilkan." %}{% if sentinel_dekat %} {% translate "Lokasi sentinel di provinsi ini:" %} {% for s in sentinel_dekat %}<a href="{% url 'wilayah' s.kode %}">{{ s.nama }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.{% endif %}{% if pakai_prov %} {% translate "Panel ILI di grafik adalah SKDR provinsi" %} {{ tren.nama }} {% translate "(tingkat provinsi, bukan kab/kota)." %}{% endif %}</p>{% endif %}
+{% if ada_grafik %}<div class="panel-kontrol" id="panel-kontrol" aria-label="{% translate "Pilih panel grafik" %}"></div>
+<div class="lag-kontrol" id="lag-kontrol"><label><b>{% translate "Geser pendorong (lag)" %}</b>
+<select id="lag-pilih">{% for n in "0123456789ABC" %}<option value="{{ forloop.counter0 }}">{{ forloop.counter0 }} {% translate "minggu" %}</option>{% endfor %}</select></label>
+<span class="kecil muted" id="lag-ket">{% translate "Pendorong (hujan, suhu, titik panas, PM2.5) digeser maju: nilai minggu T tampil di minggu T+lag, sejajar dengan kasus yang mungkin dipengaruhinya. Sumbu waktu satu untuk semua panel; arahkan kursor untuk melihat tanggal data aslinya." %}</span>
+<div class="kecil" id="lag-korelasi" style="margin-top:4px"></div></div>
+<div id="grafik" style="height:{{ tinggi_grafik }}px"></div>{% else %}<p class="kosong-grafik">{% translate "Belum ada data ILI/SARI, hewan, atau lingkungan di tingkat kab/kota ini pada mode data yang dipilih. Konteks provinsi dan nasional ada di bagian bawah halaman." %}</p>{% endif %}
+{% if data.jendela %}<p class="muted kecil" style="margin:4px 0 0">{% translate "Pita ungu pada panel Hewan = bulan dengan kejadian terkonfirmasi (Sitrep PKH, resolusi bulanan; jendela = semua minggu ISO bulan itu)." %}</p>{% endif %}
+<ul class="sitasi">{% for s in sitasi %}<li><b>{{ s.sitasi }}</b>{% if s.data_terakhir %} {% translate "· data terakhir" %} {{ s.data_terakhir|week_display }}{% if s.lag is not None %} {% translate "(tertunda" %} {{ s.lag }} {% translate "minggu)" %}{% endif %}{% endif %}{% if s.diambil %} {% translate "· ditarik" %} {{ s.diambil|date:"d M Y H:i" }} WIB{% endif %}</li>{% empty %}<li>{% translate "Belum ada data kab/kota pada mode ini." %}</li>{% endfor %}</ul></div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Minggu dengan sektor aktif (15 terbaru)" %}</h2>
+<table><tr><th>{% translate "Minggu" %}</th><th>{% translate "Sektor bersinyal" %}</th><th>{% translate "Sektor" %}</th><th>{% translate "Alasan" %}</th><th>Status</th></tr>
+{% for s in terbaru %}<tr><td>{% week_label s.tahun s.minggu %}<div class="muted">{{ s.tanggal_minggu|date:"d M Y" }}</div></td>
+<td><span class="skor skor{{ s.skor }}">{{ s.skor }}</span></td>
+<td><span class="lap m {% if s.manusia_aktif %}on{% endif %}">M</span><span class="lap h {% if s.hewan_aktif %}on{% endif %}">H</span><span class="lap e {% if s.lingkungan_aktif %}on{% endif %}">L</span></td>
+<td>{% for k, v in s.alasan.items %}{% if v %}<b class="kecil">{{ k|capfirst }}</b><ul class="alasan">{% for x in v %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}{% endfor %}</td>
+<td>{% if s.sinyal %}{{ s.sinyal.get_status_display }}{% if s.sinyal.catatan %}<div class="muted">{{ s.sinyal.catatan }}</div>{% endif %}{% else %}–{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">{% translate "Belum ada sektor aktif." %}</td></tr>{% endfor %}</table></div>
+{% if titik_panas %}{{ titik_panas.seri|json_script:"titik-data" }}{% endif %}
+{% if pm25 %}
+<details class="kartu bagian-lipat"><summary><h2>{% translate "PM2.5, pembanding validasi" %} <span class="eksp">{% translate "Tidak memengaruhi sektor bersinyal" %}</span></h2></summary>
+{% if pm25.ada %}
+<p class="muted" style="margin-top:0">{% translate "Rerata mingguan (µg/m³, hari lokal WIB; minggu dengan kurang dari 5 hari lengkap tidak ditampilkan). Garis putus = nilai per jam tertinggi dalam minggu." %}
+{% for s in pm25.seri %}{% if s.sumber == "open_meteo_cams" %}<b>{% translate "Seri CAMS adalah keluaran model atmosfer (resolusi asal sekitar 0,4°), bukan pengukuran di wilayah ini;" %}</b> {% translate "pada kejadian asap ekstrem dapat menyimpang jauh dari pengukuran sensor." %}{% endif %}{% endfor %}</p>
+<p class="muted kecil">{% translate "Grafiknya ada pada panel PM2.5 di grafik utama di atas." %}</p>
+<ul class="sitasi">{% for l in pm25.lisensi %}<li>{{ l }}</li>{% endfor %}{% for s in pm25.seri %}<li><b>{{ s.nama }}</b> {% translate "· data terakhir" %} {{ s.terakhir|week_display }}</li>{% endfor %}</ul>
+{% else %}<p class="muted" style="margin:0">{% translate "Belum ada data PM2.5 untuk wilayah ini. Penarikan Open-Meteo CAMS dilakukan bertahap sesuai kuota harian; stasiun OpenAQ belum terdaftar." %}</p>{% endif %}
+</details>
+{% if pm25.ada %}{{ pm25|json_script:"pm25-data" }}{% endif %}
+{% endif %}
+{% if kejadian %}
+<details class="kartu bagian-lipat"><summary><h2>{% translate "Kejadian penyakit hewan terkonfirmasi, laporan situasi Ditjen PKH (bulanan)" %}</h2></summary>
+<p class="muted" style="margin-top:0">{% translate "Wilayah ini dan tetangganya. Penyakit yang menyalakan lapisan Hewan:" %} <b>{{ relevan|join:", " }}</b> {% translate "(dapat diatur); penyakit lain informasi saja. Baris gabungan = sel sumber memuat beberapa kab/kota sekaligus; angka tidak dapat dibagi." %}</p>
+<h3 style="margin:6px 0">{% translate "Penyakit relevan (" %}{{ relevan|join:", " }})</h3>
+<table class="rapat"><tr><th>{% translate "Bulan" %}</th><th>{% translate "Penyakit" %}</th><th>{% translate "Wilayah" %}</th><th>{% translate "Kejadian" %}</th><th>{% translate "Kasus" %}</th><th>{% translate "Desa" %}</th><th>{% translate "Catatan / teks sumber" %}</th></tr>
+{% for k in kejadian %}{% if k.penyakit in relevan %}<tr><td>{{ k.periode }}</td><td><b>{{ k.penyakit }}</b></td>
+<td>{% if k.wilayah_id == w.kode %}<b>{{ k.wilayah.nama }}</b>{% else %}<a href="{% url 'wilayah' k.wilayah_id %}">{{ k.wilayah.nama }}</a> <span class="muted">{% translate "(tetangga)" %}</span>{% endif %}</td>
+<td>{{ k.kejadian|default_if_none:"–" }}</td><td>{{ k.kasus|default_if_none:"–" }}</td><td>{{ k.desa|default_if_none:"–" }}</td>
+<td class="kecil">{% if k.bersama %}<span class="tag">{% translate "gabungan" %}</span> {% endif %}{{ k.catatan|truncatechars:180 }} <span class="muted">[{{ k.teks_asli|truncatechars:120 }}]</span></td></tr>{% endif %}{% endfor %}
+{% if not ada_relevan %}<tr><td colspan="7" class="muted">{% translate "Tidak ada kejadian penyakit relevan di wilayah ini maupun tetangganya sejak Sitrep tersedia (Mei 2025)." %}</td></tr>{% endif %}</table>
+<details style="margin-top:8px"><summary>{% translate "Penyakit hewan lain (informasi, tidak menghitung sektor bersinyal) —" %} {{ n_lain }} {% translate "baris" %}</summary>
+<table class="rapat"><tr><th>{% translate "Bulan" %}</th><th>{% translate "Penyakit" %}</th><th>{% translate "Wilayah" %}</th><th>{% translate "Kejadian" %}</th><th>{% translate "Kasus" %}</th><th>{% translate "Desa" %}</th><th>{% translate "Catatan / teks sumber" %}</th></tr>
+{% for k in kejadian %}{% if k.penyakit not in relevan %}<tr><td>{{ k.periode }}</td><td><b>{{ k.penyakit }}</b></td>
+<td>{% if k.wilayah_id == w.kode %}<b>{{ k.wilayah.nama }}</b>{% else %}<a href="{% url 'wilayah' k.wilayah_id %}">{{ k.wilayah.nama }}</a> <span class="muted">{% translate "(tetangga)" %}</span>{% endif %}</td>
+<td>{{ k.kejadian|default_if_none:"–" }}</td><td>{{ k.kasus|default_if_none:"–" }}</td><td>{{ k.desa|default_if_none:"–" }}</td>
+<td class="kecil">{% if k.bersama %}<span class="tag">{% translate "gabungan" %}</span> {% endif %}{{ k.catatan|truncatechars:180 }} <span class="muted">[{{ k.teks_asli|truncatechars:120 }}]</span></td></tr>{% endif %}{% endfor %}</table></details>
+<p class="sitasi">{% translate "Sumber: Sitrep Ditjen PKH Kementan (data iSIKHNAS, diagnosa definitif). Lisensi tidak dinyatakan; mohon izin tertulis sebelum publikasi." %}</p></details>
+{% endif %}
+{% if tren %}
+<details class="kartu bagian-lipat"><summary><h2>{% translate "Tren SKDR provinsi" %} {{ tren.nama }} <span class="eksp">{% translate "Eksperimental" %}</span></h2></summary>
+<p class="muted" style="margin-top:0">{% translate "Tingkat" %} <b>{% translate "provinsi" %}</b> {% translate "(tidak dipecah ke kab/kota). Mingguan = selisih angka kumulatif dua laporan PDF berurutan (kasus yang masuk ke SKDR antar-laporan, termasuk laporan terlambat). Titik kosong = celah laporan atau selisih negatif (koreksi)." %}</p>
+<div id="grafik-prov" style="height:260px"></div>
+{% if tren.catatan %}<p class="muted kecil">{% translate "Catatan:" %} {{ tren.catatan|slice:":6"|join:"; " }}{% if tren.catatan|length > 6 %} …{% endif %}</p>{% endif %}
+<ul class="sitasi">{% for s in tren.sumber %}<li><b>{{ s.sitasi }}</b> {% translate "· data terakhir" %} {{ s.data_terakhir|week_display }} {% translate "(tertunda" %} {{ s.lag }} {% translate "minggu)" %}</li>{% endfor %}</ul></details>
+{{ tren|json_script:"tren-data" }}
+{% endif %}
+{% if panel %}
+<details class="kartu bagian-lipat"><summary><h2>{% translate "Konteks nasional (Indonesia), WHO FluID dan FluNet" %}</h2></summary>
+<p class="muted" style="margin-top:0">{% translate "Tingkat" %} <b>{% translate "nasional" %}</b>{% translate "; bukan data wilayah ini." %}</p>
+<div id="grafik-nasional" style="height:260px"></div>
+<p class="muted kecil">{% if language == 'en' %}These lines show observed national data. <a href="{% url 'prakiraan' %}">Explore forecasts on the Forecast page</a>.{% else %}Garis ini menunjukkan data amatan nasional. <a href="{% url 'prakiraan' %}">Lihat prakiraan pada halaman Prakiraan</a>.{% endif %}</p>
+<ul class="sitasi">{% for s in panel.sumber %}<li><b>{{ s.sitasi }}</b> {% translate "· data terakhir" %} {{ s.data_terakhir|week_display }} {% translate "(tertunda" %} {{ s.lag }} {% translate "minggu)" %}</li>{% endfor %}</ul></details>
+{{ panel|json_script:"panel-data" }}
+{% endif %}
+{{ data|json_script:"data-wilayah" }}
+{% endblock %}
+{% block skrip %}<script>
+const D = JSON.parse(document.getElementById('data-wilayah').textContent);
+const elPM = document.getElementById('pm25-data'), Q = elPM ? JSON.parse(elPM.textContent) : null;   // PM2.5
+const elTP = document.getElementById('titik-data'), Z = elTP ? JSON.parse(elTP.textContent) : null;   // titik panas
+// Satu rentang X untuk semua grafik waktu di halaman ini (grafik provinsi dan nasional ikut)
+const RENTANG = D.fokus ? [D.fokus[0], D.fokus[1]]
+  : [new Date(Date.now()-400*864e5).toISOString().slice(0,10), new Date().toISOString().slice(0,10)];
+const tr = [];
+function add(panel,name,s,color,style={}){
+  tr.push({panel,name,x:s.x,y:s.y,color,...style});
+}
+for (const [nama,s] of Object.entries(D.seri)){
+  const era=nama.includes('ERA5');
+  if(nama.startsWith('ILI')||nama.startsWith('SARI')) add('y',nama,s,nama.startsWith('ILI')?'#2161ed':'#e34857',{dash:nama.includes('SKDR')?'dotted':'solid'});
+  else if(nama.startsWith('% positif')) add('y2',nama,s,'#008d83');
+  else if(nama.startsWith('Curah')) add('y4',nama,s,era?'#2161ed':'#61aaf7',era?{dash:'dotted'}:{type:'bar',stack:'{% translate "hujan" %}'});
+  else if(nama.startsWith('Suhu')) add('y5',nama,s,era?'#2161ed':'#db781e',{dash:era?'dotted':'solid'});
+}
+const wh={'Unggas':'#8e44ad','Babi':'#d35400','Satwa liar':'#27ae60','Lainnya':'#95a5a6'};
+for(const [sp,s] of Object.entries(D.hewan)) add('y3','{% translate "Mati mendadak" %} - '+sp,s,wh[sp.split(' [')[0]]||'#8755b2',{type:'bar',stack:'hewan'});
+add('y3','{% translate "Lab zoonosis positif" %}',D.lab,'#172d52',{type:'scatter'});
+if(Z) add('y7','{% translate "Titik panas (FIRMS)" %}',Z,'#e0562b',{type:'bar',frp:Z.frp});
+if(Q) Q.seri.forEach((s,i)=>{
+  const w=['#079a86','#8b5cf6','#d87e02'][i%3];
+  add('y8',s.nama+' {% translate "(rerata)" %}',s,w);
+  add('y8',s.nama+' {% translate "(maks jam)" %}',{x:s.x,y:s.maks},w,{dash:'dotted',width:1.6});
+});
+const elTren=document.getElementById('tren-data'), TREN=elTren?JSON.parse(elTren.textContent):null;
+const adaY=tr.some(t=>t.panel==='y'), adaY2=tr.some(t=>t.panel==='y2');
+const ILI_PROV=!adaY&&TREN&&TREN.seri.skdr_ili?.some(v=>v!==null);
+if(ILI_PROV) add('y','{% translate "ILI SKDR provinsi (bukan kab/kota)" %}',{x:TREN.x,y:TREN.seri.skdr_ili},'#2e75b6',{dash:'dotted'});
+add('y6','{% translate "Sektor bersinyal" %}',D.skor,'#e7a118',{type:'bar',colors:['#e9edf2','#f7dc6f','#f59e0b','#c0392b']});
+
+// Panel dari atas ke bawah; tinggi tiap panel menurut bobot b. Panel titik panas dan PM2.5 hanya ada bila datanya ada.
+const PANEL=[...(adaY||ILI_PROV?[{y:'y',b:adaY?3:1.6,t:adaY?'{% translate "Manusia: kasus" %}':'{% translate "ILI provinsi" %}'}]:[]),...(adaY2?[{y:'y2',b:1,t:'% flu +'}]:[]),{y:'y3',b:2,t:'{% translate "Hewan: mati mendadak" %}'},
+  {y:'y4',b:1.5,t:'{% translate "Hujan (mm)" %}'},{y:'y5',b:1.2,t:'{% translate "Suhu (°C)" %}'},
+  ...(Z?[{y:'y7',b:1.4,t:'{% translate "Titik panas" %}'}]:[]),...(Q?[{y:'y8',b:1.4,t:'PM2.5 (µg/m³)'}]:[]),{y:'y6',b:1,t:'{% translate "Sektor bersinyal" %}'}];
+
+(function(){
+  const gd=document.getElementById('grafik'), wadah=document.getElementById('panel-kontrol');
+  if(!gd||!wadah) return;
+  const sel=document.getElementById('lag-pilih');
+  const geserTgl=SinyalCharts.shift;
+  const petaSeri=s=>{const m={};s.x.forEach((d,i)=>{if(s.y[i]!=null)m[d]=s.y[i];});return m;};
+  const peringkat=a=>{const o=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),r=new Array(a.length);let i=0;
+    while(i<o.length){let j=i;while(j+1<o.length&&o[j+1][0]===o[i][0])j++;const rata=(i+j)/2+1;for(let k=i;k<=j;k++)r[o[k][1]]=rata;i=j+1;}return r;};
+  const pearson=(a,b)=>{const n=a.length,ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let sab=0,saa=0,sbb=0;
+    for(let i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)**2;sbb+=(b[i]-mb)**2;}return saa&&sbb?sab/Math.sqrt(saa*sbb):null;};
+  function korelasi(lag){
+    const kasus=Object.entries(D.seri).find(([n])=>n.startsWith('ILI')||n.startsWith('SARI'));
+    const el=document.getElementById('lag-korelasi'); if(!kasus){el.textContent='';return;}
+    const pk=petaSeri(kasus[1]), baris=[];
+    for(const [jenis,awal] of [['{% translate "hujan" %}','Curah'],['{% translate "suhu" %}','Suhu']]){
+      const dr=Object.entries(D.seri).find(([n])=>n.startsWith(awal)&&!n.includes('ERA5')); if(!dr) continue;
+      const pd=petaSeri(dr[1]), a=[], b=[];
+      for(const d in pk){const dd=geserTgl(d,-lag); if(pd[dd]!=null){a.push(pk[d]);b.push(pd[dd]);}}
+      if(a.length<12){baris.push(jenis+': {% translate "data tumpang-tindih terlalu sedikit" %} (n='+a.length+')');continue;}
+      const r=pearson(peringkat(a),peringkat(b));
+      baris.push(jenis+' {% translate "terhadap" %} '+kasus[0].split(' - ')[0]+': r = '+(r==null?'-':r.toFixed(2))+' (n = '+a.length+' {% translate "minggu" %})');
+    }
+    el.innerHTML=baris.length?('<b>{% translate "Korelasi peringkat (Spearman) pada lag" %} '+lag+' {% translate "minggu" %}:</b> '+baris.join('; ')+'. <span class="muted">{% translate "Korelasi bukan sebab. Data pendek dan satu kab/kota membuat angka ini tidak stabil; jangan memilih lag hanya karena nilainya paling tinggi." %}</span>'):'';
+  }
+
+  sel.addEventListener('change',()=>{atur();korelasi(+sel.value);});
+  korelasi(0);
+  const TINGGI={{ tinggi_grafik|default:640 }}, KUNCI='sinyal_panel_wilayah', semua=PANEL.map(p=>p.y), total=PANEL.reduce((a,p)=>a+p.b,0);
+  const NAMA={y:ILI_PROV?'{% translate "ILI provinsi" %}':'{% translate "Manusia" %}',y2:'{% translate "% flu positif" %}',y3:'{% translate "Hewan" %}',y4:'{% translate "Hujan" %}',y5:'{% translate "Suhu" %}',y6:'{% translate "Sektor bersinyal" %}',y7:'{% translate "Titik panas" %}',y8:'PM2.5'};
+  let terlihat=new Set(semua);
+  try{const s=JSON.parse(localStorage.getItem(KUNCI)||'null');if(Array.isArray(s)){const t=s.filter(y=>semua.includes(y));if(t.length)terlihat=new Set(t);}}catch(e){}
+  function atur(){
+    const urut=PANEL.filter(p=>terlihat.has(p.y)); if(!urut.length) return;
+    const items=tr.filter(t=>terlihat.has(t.panel)).map(t=>{
+      const lag=['y4','y5','y7','y8'].includes(t.panel)?+sel.value:0;
+      const x=lag?t.x.map(d=>geserTgl(d,lag)):t.x;
+      return SinyalCharts.series(t.name,t.color,x,t.y,{
+        panel:t.panel,type:t.type,stack:t.stack,colors:t.colors,dash:t.dash,width:t.width,lag,
+        power:t.frp?new Map(x.map((d,i)=>[d,t.frp[i]])):null
+      });
+    });
+    const panels=urut.map(p=>{
+      const lag=items.find(t=>t.panel===p.y)?.lag;
+      return {key:p.y,title:p.t+(lag?' (+'+lag+' {% translate "mgg" %})':''),height:Math.max(urut.length===1?200:86,Math.round(TINGGI*p.b/total))};
+    });
+    SinyalCharts.mount('grafik',{title:document.querySelector('main h1').textContent.trim(),
+      items,panels,range:RENTANG,focus:D.fokus?.[2],windows:D.jendela||[]});
+    wadah.querySelectorAll('input[data-panel]').forEach(c=>{c.checked=terlihat.has(c.dataset.panel);});
+    try{localStorage.setItem(KUNCI,JSON.stringify([...terlihat]));}catch(e){}
+  }
+  wadah.innerHTML='<span class="muted kecil">{% translate "Tampilkan:" %}</span> '+PANEL.map(p=>'<label class="chip-panel"><input type="checkbox" data-panel="'+p.y+'" checked><span>'+NAMA[p.y]+'</span></label>').join('')
+    +' <span class="pisah"></span><button type="button" class="btn-teks" data-pra="semua">{% translate "Semua" %}</button><button type="button" class="btn-teks" data-pra="ringkas">{% translate "Kasus dan sektor bersinyal" %}</button><button type="button" class="btn-teks" data-pra="iklim">{% translate "Kasus dan iklim" %}</button>';
+  wadah.addEventListener('change',e=>{const c=e.target.closest('input[data-panel]');if(!c)return;
+    const t=new Set(terlihat);c.checked?t.add(c.dataset.panel):t.delete(c.dataset.panel);if(!t.size){c.checked=true;return;}terlihat=t;atur();});
+  const pra={semua:()=>semua,ringkas:()=>semua.filter(y=>y==='y'||y==='y6'),iklim:()=>semua.filter(y=>['y','y4','y5','y6'].includes(y))};
+  wadah.addEventListener('click',e=>{const b=e.target.closest('[data-pra]');if(!b)return;const d=pra[b.dataset.pra]();terlihat=new Set(d.length?d:semua);atur();});
+  atur();
+})();
+if(TREN) SinyalCharts.province(TREN,RENTANG);
+const elP=document.getElementById('panel-data');
+if(elP) SinyalCharts.national('grafik-nasional',JSON.parse(elP.textContent),RENTANG,false);
+</script>{% endblock %}

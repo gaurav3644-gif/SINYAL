@@ -1,0 +1,64 @@
+{% extends "surveilans/base.html" %}{% load i18n week_labels %}{% block judul %}{% translate "Tinjauan temuan" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Tinjauan temuan" %}</h1>
+{% include "surveilans/_tab_tinjauan.html" with tab="minggu" %}
+{% if kosong %}<p class="sub">{% translate "Belum ada hasil perhitungan untuk ditinjau. Tarik data dan hitung ulang terlebih dulu." %}</p>{% else %}
+<p class="sub">{% translate "Tinjau bukti dan tindak lanjut untuk wilayah dan minggu yang dipilih. Temuan perlu diverifikasi." %} <a href="{% url 'tentang' %}#kamus">{% translate "Arti istilah" %}</a></p>
+<form method="get" class="kartu bar-peta" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<label>{% translate "Minggu" %} <select name="pilih" onchange="var v=this.value.split('-');this.form.tahun.value=v[0];this.form.minggu.value=v[1];this.form.submit()">
+{% for t, m, sem in minggu_pilihan %}<option value="{{ t }}-{{ m }}" {% if t == tahun and m == minggu %}selected{% endif %}>{% week_label t m %}{% if sem %} {% translate "(sementara)" %}{% endif %}</option>{% endfor %}</select></label>
+<input type="hidden" name="tahun" value="{{ tahun }}"><input type="hidden" name="minggu" value="{{ minggu }}">
+<label>{% translate "Wilayah" %} <select name="lingkup" onchange="this.form.submit()">{% for k, n in lingkup_pilihan %}<option value="{{ k }}" {% if k == lingkup %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+<a class="btn sek" href="?tahun={{ tahun }}&minggu={{ minggu }}&lingkup={{ lingkup }}&format=csv">{% translate "Unduh CSV" %}</a>
+<a class="btn sek" href="{% url 'buletin' %}?tahun={{ tahun }}&minggu={{ minggu }}&lingkup={{ lingkup }}" title="{% translate "Buletin surveilans mingguan dalam format Word" %}">{% translate "Unduh buletin (Word)" %}</a>
+</form>
+<div class="ringkas-baris">
+  <span class="rb r-biru"><b>{{ ringkas.n }}</b> {% translate "temuan" %}</span>
+  {% if ringkas.n_belum_diverifikasi %}<span class="rb r-oranye"><b>{{ ringkas.n_belum_diverifikasi }}</b> {% translate "belum diverifikasi" %}</span>{% endif %}
+  <span class="rb r-merah"><b>{{ ringkas.n_lewat }}</b> {% translate "notifikasi lewat tenggat" %}</span>
+</div>
+{% if keputusan or lewat or belum_ditinjau %}<section class="kartu fokus-rapat" aria-labelledby="judul-tindak-lanjut">
+<h2 id="judul-tindak-lanjut" style="margin-top:0">{% translate "Perlu tindak lanjut" %}</h2>
+{% if keputusan %}<ul>{% for k in keputusan %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
+{% if lewat %}<ul class="alasan">
+{% for n in lewat %}<li>{% if bisa_koordinasi %}<a href="{% url 'koordinasi' %}?wilayah={{ n.wilayah_id }}&amp;status=lewat#notif-{{ n.pk }}">{{ n.wilayah.nama }}</a>{% else %}{{ n.wilayah.nama }}{% endif %}
+{% if n.sinyal %} ({% week_label n.sinyal.tahun n.sinyal.minggu %}){% endif %}
+· {% if n.otomatis %}{% translate "notifikasi otomatis" %}{% else %}{% translate "pesan manual" %}{% endif %} {% translate "· sektor" %} {{ n.get_ke_domain_display }} {% translate "· tenggat" %} {{ n.tenggat|date:"d M H:i" }}</li>{% endfor %}
+</ul>{% endif %}
+{% if belum_ditinjau %}<details><summary>{% translate "Temuan minggu lain yang belum ditinjau (" %}{{ belum_ditinjau|length }})</summary><ul class="alasan">
+{% for s in belum_ditinjau %}<li><a href="{% url 'tinjauan' %}?tahun={{ s.tahun }}&amp;minggu={{ s.minggu }}&amp;lingkup={{ lingkup|urlencode }}#t-{{ s.wilayah_id }}">{{ s.wilayah.nama }} · {% week_label s.tahun s.minggu %}</a></li>{% endfor %}
+</ul></details>{% endif %}
+</section>{% endif %}
+<section class="kartu" aria-labelledby="judul-temuan">
+<h2 id="judul-temuan" style="margin-top:0">{% translate "Temuan" %} · {{ label|week_display }}</h2>
+{% if ringkas.n %}
+{% if baris_resmi %}<h3>{% translate "Temuan bersumber rujukan (" %}{{ ringkas.n_resmi }})</h3>
+{% include "surveilans/_temuan_daftar.html" with daftar=baris_resmi %}{% endif %}
+{% if baris_eksperimental %}<h3>{% translate "Temuan eksperimental, belum bersumber rujukan resmi (" %}{{ ringkas.n_eksperimental }})</h3>
+{% include "surveilans/_temuan_daftar.html" with daftar=baris_eksperimental %}{% endif %}
+{% else %}<p class="muted">{% translate "Belum ada temuan untuk" %} {{ lingkup_label }} {% translate "pada minggu ini." %}</p>{% endif %}
+<p class="muted kecil"><a href="{% url 'tentang' %}#kesenjangan-rujukan">{% translate "Kesenjangan rujukan per sektor" %}</a></p>
+</section>
+<details class="kartu bagian-lipat" id="rapat"><summary><h2>{% translate "Catatan, keputusan, dan ringkasan untuk dikirim" %}</h2></summary>
+<h3>{% translate "Catatan dan keputusan rapat" %}</h3>
+{% if bisa_catat %}<form method="post" action="{% url 'tinjauan_catat' %}">{% csrf_token %}<input type="hidden" name="tahun" value="{{ tahun }}"><input type="hidden" name="minggu" value="{{ minggu }}">
+<label class="kecil">{% translate "Peserta" %}<input name="peserta" style="width:100%" maxlength="300" value="{{ catatan_rapat.peserta }}"></label>
+<label class="kecil">{% translate "Catatan" %}<textarea name="catatan" rows="3" style="width:100%" maxlength="3000">{{ catatan_rapat.catatan }}</textarea></label>
+<label class="kecil">{% translate "Keputusan dan tindak lanjut (siapa, apa, kapan)" %}<textarea name="keputusan" rows="4" style="width:100%" maxlength="3000">{{ catatan_rapat.keputusan }}</textarea></label>
+<button class="btn">{% translate "Simpan" %}</button></form>
+{% elif catatan_rapat %}<p><b>{% translate "Peserta:" %}</b> {{ catatan_rapat.peserta }}</p><p>{{ catatan_rapat.catatan|linebreaksbr }}</p><p><b>{% translate "Keputusan:" %}</b> {{ catatan_rapat.keputusan|linebreaksbr }}</p>
+{% else %}<p class="muted">{% translate "Belum ada catatan untuk minggu ini." %}</p>{% endif %}
+{% if catatan_rapat and catatan_rapat.diperbarui_oleh %}<p class="muted kecil">{% translate "Terakhir diperbarui" %} {{ catatan_rapat.diperbarui|date:"d M Y H:i" }} {% translate "oleh" %} {{ catatan_rapat.diperbarui_oleh.username }}.</p>{% endif %}
+<h3>{% translate "Ringkasan siap kirim" %}</h3>
+<p class="muted" style="margin-top:0">{% translate "Salin ke email atau WhatsApp untuk sektor yang tidak memakai SINYAL. Hanya agregat, tanpa data individu." %}</p>
+<textarea id="teks-ringkasan" readonly rows="9" style="width:100%;font-family:inherit">{{ ringkasan_teks }}</textarea>
+<p style="margin:6px 0 0"><button class="btn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('teks-ringkasan').value).then(()=>{this.textContent='{% translate "Tersalin" %}'})">{% translate "Salin ringkasan" %}</button>
+<a class="btn sek" href="mailto:?subject=Ringkasan%20SINYAL%20{{ label|urlencode }}&body={{ ringkasan_teks|truncatechars:1800|urlencode }}">{% translate "Buka di email" %}</a>
+<a class="btn sek" target="_blank" rel="noopener" href="https://wa.me/?text={{ ringkasan_teks|truncatechars:1500|urlencode }}">{% translate "Kirim lewat WhatsApp" %}</a></p></details>
+{% endif %}
+<script>
+// Buka baris temuan yang dituju oleh alamat (#t-KODE), mis. setelah menyimpan tindak lanjut, lalu gulir ke sana
+(function(){const h=location.hash;if(h.indexOf('#t-')!==0)return;const e=document.getElementById(h.slice(1));
+ if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView({block:'start'});}})();
+</script>
+{% endblock %}

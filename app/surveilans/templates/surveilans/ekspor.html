@@ -1,0 +1,19 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Ekspor data" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Ekspor data" %} <span class="lencana-mode {{ mode_data }}">Data: {% translate label_mode %}</span></h1><p class="sub">{% translate "Unduh hasil penilaian sinyal untuk diskusi kelompok terarah (FGD) atau rapat lintas sektor. Setiap ekspor dicatat di log audit. Kolom" %} <code>data_sintetis</code> {% translate "menandai data contoh; setiap ekspor membawa sumber dan catatan lisensi (kolom" %} <code>sumber_dan_lisensi</code>/<code>lisensi</code>{% translate ", dan lembar \"Sumber dan lisensi\" pada Excel)." %}</p>
+<div class="kartu"><b>{% translate "Buletin surveilans mingguan (Word)" %}</b> <span class="muted kecil">{% translate "Ringkasan, situasi nasional, temuan, tindak lanjut, kualitas data, dan metode dalam satu dokumen A4 yang bisa disunting. Mengikuti cakupan wilayah Anda." %}</span><br>
+<a class="btn" style="margin-top:8px" href="{% url 'buletin' %}">{% translate "Unduh buletin minggu terbaru (.docx)" %}</a> <a class="btn sek" style="margin-top:8px" href="{% url 'tinjauan' %}">{% translate "Pilih minggu lain di Tinjauan" %}</a></div>
+<form class="kartu filter" method="get">
+<label>{% translate "Isi" %}<select name="jenis"><option value="sinyal">{% translate "Temuan (dua sektor bersinyal atau lebih) + status analis" %}</option><option value="semua">{% translate "Semua sel (kab/kota per minggu)" %}</option>
+<option value="konteks">{% translate "Seri konteks nasional/provinsi (WHO, SKDR PDF)" %}</option><option value="kejadian_hewan">{% translate "Kejadian hewan bulanan (Sitrep PKH)" %}</option></select></label>
+<label>{% translate "Tahun" %}<select name="tahun"><option value="">{% translate "Semua" %}</option>{% for t in tahun_pilihan %}<option>{{ t }}</option>{% endfor %}</select></label>
+<button class="btn" name="format" value="xlsx">{% translate "Unduh Excel (.xlsx)" %}</button>
+<button class="btn sek" name="format" value="csv">{% translate "Unduh CSV" %}</button></form>
+{% if lisensi %}<div class="kartu"><h2 style="margin-top:0">{% translate "Sumber dan lisensi pada mode ini" %}</h2>
+<table class="rapat"><tr><th>{% translate "Sumber" %}</th><th>{% translate "Sitasi" %}</th><th>{% translate "Lisensi / syarat" %}</th></tr>{% for a, b, c in lisensi %}<tr><td><code>{{ a }}</code></td><td class="kecil">{{ b }}</td><td class="kecil">{{ c }}</td></tr>{% endfor %}</table>
+<p class="muted kecil">{% translate "PKH dan SKDR: lisensi tidak dinyatakan — mohon izin tertulis sebelum publikasi. WHO: atribusi wajib, bukan endorsement WHO." %}</p></div>{% endif %}
+<div class="kartu"><h2 style="margin-top:0">{% translate "API (hanya baca, perlu masuk)" %}</h2>
+<ul><li><code>/api/v1/wilayah/</code> {% translate "— master wilayah + tetangga" %}</li>
+<li><code>/api/v1/sel/?tahun=2026&amp;minggu=38&amp;skor_min=2</code> {% translate "— sel kab/kota per minggu" %}</li>
+<li><code>/api/v1/sinyal/</code> {% translate "— status sinyal" %}</li></ul></div>
+{% endblock %}

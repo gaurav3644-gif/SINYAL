@@ -1,0 +1,22 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Tinjauan temuan" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Tinjauan temuan" %}</h1>
+{% include "surveilans/_tab_tinjauan.html" with tab="semua" %}
+<p class="sub">{% translate "Satu baris adalah satu" %} <b>{% translate "temuan lintas sektor" %}</b>{% translate ": satu kab/kota pada satu minggu dengan dua sektor bersinyal atau lebih. Sinyal hanya alat penyaring; analis memutuskan tindak lanjut." %}
+{% if not bisa_analisis %}<b>{% translate "Akun Anda hanya dapat membaca." %}</b>{% endif %}</p>
+<form class="filter kartu" hx-get="{% url 'sinyal' %}" hx-target="#tabel" hx-trigger="change, input from:#cari delay:300ms" hx-push-url="true">
+  <label class="cari">{% translate "Cari kota atau kabupaten" %}
+    <input type="search" id="cari" name="q" value="{{ f.q }}" list="daftar-wilayah" placeholder="{% translate "Ketik nama, provinsi, atau kode" %}" autocomplete="off" maxlength="60"></label>
+  <label>{% translate "Wilayah" %} <select name="lingkup">{% for k, n in lingkup_pilihan %}<option value="{{ k }}" {% if k == lingkup %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <datalist id="daftar-wilayah">{% for w in wilayah %}<option value="{{ w.nama }}">{{ w.provinsi }}</option>{% endfor %}</datalist>
+  <fieldset class="segmen" aria-label="{% translate "Sektor bersinyal" %}"><legend>{% translate "Sektor bersinyal" %}</legend>
+    <label><input type="radio" name="skor" value="" {% if not f.skor %}checked{% endif %}><span>{% translate "2 atau lebih" %}</span></label>
+    <label><input type="radio" name="skor" value="2" {% if f.skor == '2' %}checked{% endif %}><span>{% translate "2 (perlu ditinjau)" %}</span></label>
+    <label><input type="radio" name="skor" value="3" {% if f.skor == '3' %}checked{% endif %}><span>{% translate "3 (prioritas)" %}</span></label></fieldset>
+  <label>Status<select name="status"><option value="">{% translate "Semua" %}</option>{% for k, v in status_pilihan %}<option value="{{ k }}" {% if f.status == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}</select></label>
+  <label>{% translate "Tahun" %}<select name="tahun"><option value="">{% translate "Semua" %}</option>{% for t in tahun_pilihan %}<option value="{{ t }}" {% if f.tahun == t|stringformat:'d' %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+  {% if f.wilayah %}<input type="hidden" name="wilayah" value="{{ f.wilayah }}">{% endif %}
+  <a class="btn sek" href="{% url 'ekspor' %}">{% translate "Ekspor…" %}</a>
+</form>
+<div id="tabel">{% include "surveilans/_sinyal_tabel.html" %}</div>
+{% endblock %}

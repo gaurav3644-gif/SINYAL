@@ -1,0 +1,79 @@
+{% extends "surveilans/base.html" %}{% load i18n %}
+{% load static %}
+{% block judul %}{% if signup %}{% translate "Daftar" %}{% else %}{% translate "Masuk" %}{% endif %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'surveilans/akun.css' %}">
+<script defer src="{% static 'vendor/alpine-3.14.9.min.js' %}"></script>
+{% endblock %}
+{% block pemberitahuan %}{% endblock %}
+{% block isi %}
+{% static 'vendor/lucide-home.svg' as icons %}
+<div class="account">
+  <aside class="account-art">
+    <a href="{% url 'beranda' %}" class="account-brand"><svg aria-hidden="true"><use href="#logo"/></svg>SINYAL</a>
+    <div class="account-caption">
+      <span><svg aria-hidden="true"><use href="{{ icons }}#activity"/></svg> {% translate "Sistem Kewaspadaan Dini One Health" %}</span>
+      <p>{% translate "Deteksi dini." %}<br><strong>{% translate "Respons terpadu." %}</strong></p>
+      <div class="account-sectors">
+        <span><svg aria-hidden="true"><use href="{{ icons }}#heart-pulse"/></svg> {% translate "Manusia" %}</span>
+        <span><svg aria-hidden="true"><use href="{{ icons }}#paw-print"/></svg> {% translate "Hewan" %}</span>
+        <span><svg aria-hidden="true"><use href="{{ icons }}#leaf"/></svg> {% translate "Lingkungan" %}</span>
+      </div>
+    </div>
+  </aside>
+  <section class="account-panel">
+    <div class="account-tools"><a class="back-home" href="{% url 'beranda' %}"><svg aria-hidden="true"><use href="{{ icons }}#arrow-left"/></svg> {% translate "Kembali ke beranda" %}</a>{% include "surveilans/_language.html" %}</div>
+    <div class="account-box">
+      <h1>{% if signup %}{% translate "Buat akun SINYAL" %}{% else %}{% translate "Selamat datang kembali" %}{% endif %}</h1>
+      <p class="account-lead">{% if signup %}{% translate "Administrator perlu mengaktifkan akun Anda sebelum Anda dapat masuk." %}{% else %}{% translate "Masuk ke SINYAL untuk membuka dasbor." %}{% endif %}</p>
+      {% for message in messages %}<p class="notice {{ message.tags }}" role="status">{% translate message.message %}</p>{% endfor %}
+      {% if form.non_field_errors %}
+        <div class="notice error" role="alert">{% if signup %}{{ form.non_field_errors }}{% else %}{% translate "Nama pengguna atau kata sandi salah, atau akun belum aktif." %}{% endif %}</div>
+      {% endif %}
+      <form method="post" action="{% url 'google_start' %}">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+        <button class="google-action" {% if not google_enabled %}disabled aria-describedby="google-info"{% endif %}>
+          <svg aria-hidden="true" viewBox="0 0 48 48">
+            <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84a10.12 10.12 0 0 1-4.39 6.64v5.52h7.11C42.72 36.84 45.12 31.2 45.12 24.5Z"/>
+            <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52C29.48 36.47 26.96 37.25 24 37.25c-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7A22 22 0 0 0 24 46Z"/>
+            <path fill="#FBBC05" d="M11.69 28.18a13.24 13.24 0 0 1 0-8.36v-5.7H4.34a22 22 0 0 0 0 19.76Z"/>
+            <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2A22 22 0 0 0 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07Z"/>
+          </svg>
+          {% if signup %}{% translate "Daftar" %}{% else %}{% translate "Masuk" %}{% endif %} {% translate "dengan Google" %}
+        </button>
+        {% if not google_enabled %}<small id="google-info">{% translate "Akses Google belum diaktifkan oleh administrator." %}</small>{% endif %}
+      </form>
+      <div class="separator">{% translate "atau" %}</div>
+      <form method="post" class="credentials">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+        {% for field in form %}
+          <div class="account-field">
+            <label for="{{ field.id_for_label }}">{% if field.name == 'username' %}{% translate "Nama pengguna" %}{% elif field.name == 'password2' %}{% translate "Konfirmasi kata sandi" %}{% else %}{% translate "Kata sandi" %}{% endif %}</label>
+            <div class="input-wrap" {% if field.name != 'username' %}x-data="{ visible: false }"{% endif %}>
+              {% if field.name == 'username' %}
+                <svg aria-hidden="true"><use href="{{ icons }}#user"/></svg>
+                <input type="text" id="{{ field.id_for_label }}" name="username" value="{{ field.value|default_if_none:'' }}" placeholder="{% translate "Nama pengguna" %}" maxlength="150" autocomplete="username" autocapitalize="none" spellcheck="false" required {% if field.errors %}aria-invalid="true" aria-describedby="username-errors"{% endif %}>
+              {% else %}
+                <svg aria-hidden="true"><use href="{{ icons }}#lock-keyhole"/></svg>
+                <input type="password" :type="visible ? 'text' : 'password'" id="{{ field.id_for_label }}" name="{{ field.name }}" required
+                  autocomplete="{% if signup %}new-password{% else %}current-password{% endif %}"
+                  placeholder="{% if field.name == 'password2' %}{% translate "Ulangi kata sandi" %}{% elif signup %}{% translate "Minimal 10 karakter" %}{% else %}{% translate "Kata sandi" %}{% endif %}"
+                  {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.name }}-errors"{% endif %}>
+                <button type="button" class="reveal" hidden x-init="$el.hidden = false" @click="visible = !visible" :aria-pressed="visible" aria-label="{% translate "Tampilkan kata sandi" %}" aria-controls="{{ field.id_for_label }}">
+                  <svg aria-hidden="true"><use href="{{ icons }}#eye"/></svg><svg aria-hidden="true"><use href="{{ icons }}#eye-off"/></svg>
+                </button>
+              {% endif %}
+            </div>
+            {% if field.errors %}<div class="input-errors" id="{{ field.name }}-errors" role="alert">{{ field.errors }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button class="submit-account">{% if signup %}{% translate "Daftar" %}{% else %}{% translate "Masuk" %}{% endif %} <svg aria-hidden="true"><use href="{{ icons }}#arrow-right"/></svg></button>
+      </form>
+      <p class="switch-account">
+        {% if signup %}{% translate "Sudah punya akun?" %} <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Masuk" %}</a>
+        {% else %}{% translate "Belum punya akun?" %} <a href="{% url 'daftar' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Daftar" %}</a>{% endif %}
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

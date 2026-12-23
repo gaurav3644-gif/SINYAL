@@ -1,0 +1,13 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Log audit" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Log audit" %}</h1><p class="sub">{% translate "Catatan yang hanya bisa ditambah, tidak dapat diubah atau dihapus: masuk ke aplikasi, unggahan, impor, perubahan status sinyal, dan ekspor." %}</p>
+<form method="get" class="filter kartu">
+<label>{% translate "Aksi" %}<select name="aksi" onchange="this.form.submit()"><option value="">{% translate "Semua aksi" %}</option>{% for a in aksi_pilihan %}<option value="{{ a }}" {% if f.aksi == a %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></label>
+<label>{% translate "Pengguna" %}<select name="pengguna" onchange="this.form.submit()"><option value="">{% translate "Semua pengguna" %}</option>{% for p in pengguna_pilihan %}<option value="{{ p }}" {% if f.pengguna == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+</form>
+{% include "surveilans/_halaman.html" %}
+<table><tr><th>{% translate "Waktu (WIB)" %}</th><th>{% translate "Pengguna" %}</th><th>{% translate "Aksi" %}</th><th>{% translate "Objek" %}</th><th>{% translate "Detail" %}</th></tr>
+{% for l in log %}<tr><td class="kecil">{{ l.waktu|date:"d M Y H:i:s" }}{% if l.alamat_ip %}<div class="muted">{{ l.alamat_ip }}</div>{% endif %}</td><td>{{ l.pengguna.username|default:"–" }}</td><td><code>{{ l.aksi }}</code></td>
+<td>{{ l.objek }}</td><td class="kecil" style="max-width:420px;word-break:break-word">{% if l.detail %}<details><summary>{% translate "Lihat rincian" %}</summary>{{ l.detail }}</details>{% else %}<span class="muted">–</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="muted">{% translate "Tidak ada catatan untuk saringan ini." %}</td></tr>{% endfor %}</table>
+{% include "surveilans/_halaman.html" %}
+{% endblock %}

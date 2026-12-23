@@ -1,0 +1,3 @@
+{% load i18n %}<nav class="tab-halaman" aria-label="{% translate "Tampilan tinjauan" %}">
+<a href="{% url 'tinjauan' %}{% if lingkup %}?lingkup={{ lingkup }}{% endif %}" class="{% if tab == 'minggu' %}on{% endif %}">{% translate "Per minggu" %}</a>
+<a href="{% url 'sinyal' %}{% if lingkup %}?lingkup={{ lingkup }}{% endif %}" class="{% if tab == 'semua' %}on{% endif %}">{% translate "Semua minggu" %}</a></nav>

@@ -1,0 +1,72 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% get_current_language as language %}{% block judul %}{% translate "Pemetaan kolom ·" %} {{ b.nama_file }}{% endblock %}
+{% block isi %}
+<p class="kecil"><a href="{% url 'unggah_bebas' %}">{% translate "← Unggah format bebas" %}</a></p>
+<h1>{% translate "Pratinjau pemetaan kolom" %}</h1>
+<p class="sub"><code>{{ b.nama_file }}</code> · {{ b.ukuran|filesizeformat }} · SHA-256 <code>{{ b.sha256|slice:":12" }}…</code> ·
+sheet <b>{{ h.sheet }}</b> {% translate "· header baris" %} {{ h.baris_header }}{% if h.n_header == 2 %}–{{ h.baris_header|add:1 }}{% endif %} ·
+format <b>{{ h.format }}</b> {% translate "· sumber" %} <b>{{ h.sumber }}</b> {% translate "· sidik format" %} <code>{{ h.sidik|slice:":10" }}…</code>
+{% if bisa_unduh_asli %} · <a href="{% url 'berkas_unduh' b.pk %}">{% translate "unduh file asli" %}</a>{% endif %}</p>
+
+{% if dikenali %}
+<div class="kartu dikenali">
+  <h2 style="margin-top:0">{% translate "✓ Format dikenali" %}</h2>
+  <p>{% translate "Pemetaan tersimpan untuk format ini diterapkan otomatis (dipakai" %} {{ h.pemetaan_format.jumlah_pakai }}{% translate "×, terakhir" %} {{ h.pemetaan_format.diperbarui|date:"d M Y H:i" }}).
+  {{ h.jumlah_baris_data }} {% translate "baris dibaca →" %} <b>{{ h.kanonik|length }}</b> {% translate "baris kab/kota-minggu." %}
+  {% if belum %}<span class="salah">{{ belum|length }} {% translate "nama wilayah belum cocok." %}</span>{% endif %}</p>
+  <p class="kecil">{% for k in h.kolom %}{% if k.field %}<span class="tag">{{ k.nama }} → {{ k.field }}</span> {% endif %}{% endfor %}</p>
+  <form method="post" class="dua-tombol">{% csrf_token %}<span class="muted">{% translate "Periksa contoh hasil di bawah, lalu:" %}</span>
+  <button class="btn" name="aksi" value="konfirmasi">{% translate "Konfirmasi dan lanjut ke validasi" %}</button></form>
+</div>
+{% endif %}
+
+{% if h.peringatan %}<ul class="pesan">{% for p in h.peringatan %}<li class="warning">{{ p }}</li>{% endfor %}</ul>{% endif %}
+
+<form method="post">{% csrf_token %}
+{% if dikenali %}<details><summary>{% translate "Ubah pemetaan / struktur" %}</summary>{% endif %}
+<div class="kartu"><h2 style="margin-top:0">{% translate "1. Struktur file" %}</h2>
+<div class="kolom-grid">
+ <label>Sheet<select name="sheet">{% for s, skor, n in h.sheets %}<option value="{{ s }}" {% if s == h.sheet %}selected{% endif %}>{{ s }} ({{ n }} {% translate "baris, skor" %} {{ skor }})</option>{% endfor %}</select></label>
+ <label>{% translate "Baris header (terdeteksi:" %} {{ h.baris_header_auto }})<input type="text" name="baris_header" value="{{ h.baris_header }}" style="width:80px"></label>
+ <label>{% translate "Tingkat header" %}<select name="n_header"><option value="1" {% if h.n_header == 1 %}selected{% endif %}>{% translate "1 baris" %}</option><option value="2" {% if h.n_header == 2 %}selected{% endif %}>{% translate "2 baris (gabungan)" %}</option></select></label>
+ <label>{% translate "Format (terdeteksi:" %} {{ h.format_auto }})<select name="format">{% for k, v in format_pilihan %}<option value="{{ k }}" {% if k == h.format %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+ <label>{% translate "Sumber (tebakan:" %} {{ h.sumber_auto }})<select name="sumber"><option value="otomatis" {% if b.sumber_pilihan == 'otomatis' %}selected{% endif %}>{% translate "Otomatis →" %} {{ h.sumber }}</option>
+ {% for k, s in sumber.items %}<option value="{{ k }}" {% if b.sumber_pilihan == k %}selected{% endif %}>{{ s.nama }}</option>{% endfor %}</select></label>
+ <label>{% translate "Tahun bawaan" %}{% if h.tahun_file %} {% translate "(dari judul:" %} {{ h.tahun_file }}){% endif %}<input type="text" name="tahun_default" value="{{ b.tahun_default|default:'' }}" style="width:80px"></label>
+ {% if h.format == 'lebar' %}<label>{% translate "Nilai kolom minggu =" %}<select name="ukuran_lebar">{% for f, l in ukuran_pilihan %}<option value="{{ f }}" {% if f == h.ukuran_lebar %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>{% endif %}
+</div>
+<p class="muted">{{ h.jumlah_baris_data }} {% translate "baris data dibaca" %}{% if h.dilewati %}{% translate "; dilewati:" %} {% for k, v in h.dilewati.items %}{{ v }} {{ k }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}.</p></div>
+
+<div class="kartu"><h2 style="margin-top:0">{% translate "2. Pemetaan kolom" %} {% if rendah %}<span class="tag" style="background:#fff1cc;color:#8a5a00">{{ rendah }} {% translate "keyakinan rendah — mohon dicek" %}</span>{% endif %}</h2>
+<table><tr><th>#</th><th>{% translate "Kolom asli" %}</th><th>{% translate "Contoh nilai" %}</th><th style="width:260px">{% translate "Dipetakan ke" %}</th><th>{% translate "Keyakinan" %}</th><th>{% translate "Dasar" %}</th><th>{% translate "Kandidat lain" %}</th></tr>
+{% for k in h.kolom %}<tr class="{% if k.rendah %}rendah{% endif %}">
+<td>{{ k.indeks|add:1 }}</td><td><b>{{ k.nama }}</b>{% if k.pii %}<span class="tag pii">{% translate "data pribadi?" %}</span>{% endif %}</td>
+<td class="kecil">{{ k.sampel|join:" · " }}</td>
+<td>{% if k.minggu %}<span class="muted">{% translate "kolom minggu →" %} {% if language == 'en' %}Week{% else %}Minggu{% endif %} {{ k.minggu.1 }}{% if k.minggu.0 %}, {{ k.minggu.0 }}{% endif %} ({{ h.ukuran_lebar }})</span>
+{% else %}<select name="map__{{ k.kunci }}">{% for f, l in opsi_field %}<option value="{{ f }}" {% if f == k.field %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>{% endif %}</td>
+<td>{% if k.field or k.minggu %}<span class="bar"><i class="{% if k.keyakinan < 0.45 %}r{% elif k.keyakinan < 0.7 %}k{% endif %}" style="width:{% widthratio k.keyakinan 1 100 %}%"></i></span>{% widthratio k.keyakinan 1 100 %}%{% else %}<span class="muted">—</span>{% endif %}</td>
+<td>{% if k.metode == 'tersimpan' %}<span class="tag simpan">{% translate "tersimpan" %}</span>{% elif k.metode == 'manual' %}<span class="tag manual">manual</span>{% else %}<span class="tag">{{ k.metode }}</span>{% endif %}</td>
+<td class="kecil">{% if not k.minggu %}{% for f, s in k.kandidat %}{% if f != k.field %}{{ f }} {% widthratio s 1 100 %}%{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}{% endif %}</td></tr>{% endfor %}</table>
+<p class="muted">{% translate "Baris kuning = keyakinan &lt; 70%. Keyakinan = gabungan skor nama kolom (kamus sinonim Indonesia/Inggris, rapidfuzz) dan skor isi (pola kode wilayah, nama kab/kota, tanggal, minggu, angka, spesies)." %}</p></div>
+
+<div class="kartu"><h2 style="margin-top:0">{% translate "3. Wilayah belum cocok" %} {% if belum %}<span class="tag pii">{{ belum|length }}</span>{% endif %}</h2>
+{% if belum %}<table><tr><th>{% translate "Nama di file" %}</th><th>{% translate "Baris" %}</th><th>{% translate "Alasan" %}</th><th>{% translate "Petakan ke (disimpan sebagai alias)" %}</th></tr>
+{% for nama, info in belum %}<tr><td><b>{{ nama }}</b><input type="hidden" name="wil_nama__{{ forloop.counter0 }}" value="{{ nama }}"></td><td>{{ info.jumlah }}</td>
+<td class="kecil">{{ info.metode }}{% if info.saran %} {% translate "· saran:" %} {% for kd, nm in info.saran %}{{ nm }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</td>
+<td><select name="wil_kode__{{ forloop.counter0 }}"><option value="-">{% translate "— pilih —" %}</option><option value="abaikan">{% translate "Abaikan baris ini" %}</option>
+{% for kd, nm in info.saran %}<option value="{{ kd }}">★ {{ nm }}</option>{% endfor %}
+{% for kd, nm in referensi %}<option value="{{ kd }}">{{ nm }}</option>{% endfor %}</select></td></tr>{% endfor %}</table>
+<p class="muted">{% translate "Baris dengan wilayah yang belum dipetakan akan ditolak saat validasi. Pilihan Anda disimpan sebagai alias dan dipakai otomatis pada unggahan berikutnya." %}</p>
+{% else %}<p class="muted">{% translate "Semua nama/kode wilayah cocok dengan referensi Kemendagri." %}</p>{% endif %}</div>
+{% if dikenali %}</details>{% endif %}
+
+<div class="kartu"><h2 style="margin-top:0">{% translate "4. Contoh hasil penyeragaman (10 dari" %} {{ h.kanonik|length }} {% translate "baris)" %}</h2>
+<table><tr>{% for c in h.header_kanonik %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for r in sampel %}<tr>{% for c, v in r.items %}<td class="{% if c == 'kode_wilayah' and v|slice:':1' == '?' %}salah{% endif %}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
+<p class="muted">Format {{ h.format }}{% if h.format == 'panjang' %}{% translate ": baris per laporan diagregasi per kab/kota × minggu ISO" %}{% if 'spesies' in h.header_kanonik %} {% translate "× spesies" %}{% endif %}{% elif h.format == 'lebar' %}{% translate ": kolom minggu diubah menjadi baris" %}{% endif %}{% translate ". Kode diawali “?” = wilayah belum cocok." %}</p></div>
+
+<div class="kartu dua-tombol">
+{% for u in unggahan %}<a class="kecil" href="{% url 'unggahan_detail' u.pk %}">{% translate "validasi #" %}{{ u.pk }} ({{ u.get_status_display }})</a>{% endfor %}
+<button class="btn sek" name="aksi" value="perbarui">{% translate "Terapkan koreksi dan pratinjau ulang" %}</button>
+<button class="btn" name="aksi" value="konfirmasi">{% translate "Konfirmasi pemetaan dan lanjut ke validasi" %}</button></div>
+</form>
+{% endblock %}

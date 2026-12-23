@@ -1,0 +1,28 @@
+{% extends "surveilans/base.html" %}{% load i18n week_labels %}{% block judul %}{% translate "Laporan validasi #" %}{{ u.pk }}{% endblock %}
+{% block isi %}
+<p class="kecil"><a href="{% url 'unggah' %}">{% translate "← Unggah data" %}</a></p>
+<h1>{% translate "Laporan validasi unggahan #" %}{{ u.pk }}</h1>
+<p class="sub">{{ u.sumber.nama }} · <code>{{ u.nama_file }}</code> · {{ u.waktu|date:"d M Y H:i" }} · SHA-256 <code>{{ u.sha256|slice:":16" }}…</code> · status: <b>{{ u.get_status_display }}</b>
+{% if u.berkas_asli %} {% translate "· dari file format bebas" %} <a href="{% url 'berkas_detail' u.berkas_asli_id %}">#{{ u.berkas_asli_id }} {% translate "— ubah pemetaan dan proses ulang" %}</a>{% endif %}</p>
+<div class="kartu" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<a href="?status=lolos" class="lencana l-lolos" style="font-size:14px">{{ u.jumlah_lolos }} {% translate "lolos" %}</a>
+<a href="?status=peringatan" class="lencana l-peringatan" style="font-size:14px">{{ u.jumlah_peringatan }} {% translate "peringatan" %}</a>
+<a href="?status=ditolak" class="lencana l-ditolak" style="font-size:14px">{{ u.jumlah_ditolak }} {% translate "ditolak" %}</a>
+<a href="?" class="kecil">{% translate "semua" %}</a>
+{% if u.status == 'divalidasi' %}
+<form method="post" action="{% url 'unggahan_impor' u.pk %}" style="margin-left:auto;display:flex;gap:8px">{% csrf_token %}
+<button class="btn" name="aksi" value="impor">{% translate "Impor" %} {{ u.jumlah_lolos|add:u.jumlah_peringatan }} {% translate "baris (lolos + peringatan)" %}</button>
+<button class="btn sek" name="aksi" value="batal">{% translate "Batalkan" %}</button></form>
+{% endif %}</div>
+{% if tarik %}<details class="kartu bagian-lipat"><summary><h2>{% translate "Tarik kembali unggahan ini" %}</h2></summary>
+<p style="margin-top:0">{% translate "Membatalkan impor:" %} <b>{{ tarik.dihapus }}</b> {% translate "baris yang dibuat unggahan ini dihapus" %}{% if tarik.dipulihkan %}{% translate ", dan" %} <b>{{ tarik.dipulihkan }}</b> {% translate "baris yang sebelumnya ditimpa dikembalikan ke nilai lamanya" %}{% endif %}{% translate ". Sinyal dihitung ulang. Baris yang kemudian ditimpa unggahan lain tidak disentuh. Tindakan ini tercatat di log audit dan tidak dapat dibatalkan." %}</p>
+{% if tarik.tanpa_jejak %}<p class="muted">{% translate "Unggahan ini diimpor sebelum fitur tarik kembali, jadi nilai lama yang pernah ditimpa tidak tersimpan: semua baris yang masih berasal dari unggahan ini akan dihapus, termasuk yang dulu sudah ada." %}</p>{% endif %}
+<form method="post" action="{% url 'unggahan_tarik' u.pk %}" onsubmit="return confirm('Tarik kembali unggahan #{{ u.pk }}? {{ tarik.dihapus }} baris akan dihapus permanen.')">{% csrf_token %}
+<button class="btn bahaya">{% translate "Tarik kembali unggahan" %}</button></form></details>{% endif %}
+<p class="muted">{% translate "Baris" %} <b>{% translate "ditolak" %}</b> {% translate "tidak diimpor. Baris" %} <b>{% translate "peringatan" %}</b> {% translate "diimpor tetapi sebaiknya diverifikasi ke pengelola sistem sumber (umpan balik ke daerah). Menampilkan" %} {{ baris|length }} {% translate "dari" %} {{ total_tampil }} {% translate "baris" %}{% if not filt %}{% translate ", masalah ditampilkan lebih dulu" %}{% endif %}.</p>
+<table><tr><th>{% translate "Baris" %}</th><th>Status</th><th>{% translate "Wilayah" %}</th><th>{% translate "Minggu" %}</th><th>{% translate "Nilai" %}</th><th>{% translate "Pesan validasi" %}</th></tr>
+{% for b in baris %}<tr><td>{{ b.baris }}</td><td><span class="lencana l-{{ b.status }}">{{ b.status }}</span></td>
+<td>{{ b.data.kode_wilayah }}</td><td>{% week_label b.data.tahun b.data.minggu %}</td>
+<td class="kecil">{% for k, v in b.data.items %}{% if k != 'kode_wilayah' and k != 'tahun' and k != 'minggu' and v is not None %}{{ k }}={{ v }} {% endif %}{% endfor %}</td>
+<td class="kecil">{% for p in b.pesan %}<div>• {{ p }}</div>{% empty %}–{% endfor %}</td></tr>{% endfor %}</table>
+{% endblock %}

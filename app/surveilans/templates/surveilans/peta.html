@@ -1,0 +1,258 @@
+{% extends "surveilans/base.html" %}{% load i18n week_labels %}{% load static %}{% get_current_language as language %}
+{% block judul %}{% translate "Peta sinyal" %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet.css' %}"><script src="{% static 'vendor/leaflet.js' %}"></script>
+{% if panel %}{% include "surveilans/_grafik.html" %}{% endif %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Peta sinyal" %} <span class="lencana-mode {{ mode_data }}">Data: {% translate label_mode %}</span></h1>
+{% include "surveilans/_tab_peta.html" with tab="peta" %}
+<p class="sub">{% if language == 'en' %}Each district or city shows how many sectors have signals in the selected ISO week, from zero to three. Choose a date to see its week.{% else %}Tiap kab/kota menunjukkan jumlah sektor bersinyal pada minggu ISO yang dipilih, dari nol sampai tiga. Pilih tanggal untuk melihat data pada minggu tersebut.{% endif %}</p>
+{% include "surveilans/_strip_koordinasi.html" %}
+<div class="kartu bar-peta">
+  <div class="week-picker">
+    <label for="tanggal-peta">{% if language == 'en' %}Select a date{% else %}Pilih tanggal{% endif %}</label>
+    <button class="btn sek" type="button" id="mundur" aria-label="{% translate "Minggu sebelumnya" %}">◀</button>
+    <input type="date" id="tanggal-peta" data-index="{{ idx }}" aria-describedby="week-picker-help label-minggu">
+    <button class="btn sek" type="button" id="maju" aria-label="{% translate "Minggu berikutnya" %}">▶</button>
+    <strong id="label-minggu"></strong>
+  </div>
+  <p id="week-picker-help" class="muted kecil week-picker-help">{% if language == 'en' %}Any date selects the Monday–Sunday week containing it.{% else %}Tanggal apa pun memilih minggu Senin–Minggu yang memuatnya.{% endif %}</p>
+  <p id="week-picker-error" class="week-picker-error" role="status" hidden></p>
+</div>
+<div class="grid2">
+  <div id="peta"></div>
+  <div class="panel-peta">
+    <div class="kartu" id="ringkas"></div>
+    <div class="kartu" id="perhatian"></div>
+    <div class="kartu" id="info"><p class="muted">{% translate "Arahkan atau klik wilayah pada peta, atau pilih dari daftar di atas, untuk melihat sektor yang aktif dan alasannya." %}</p></div>
+  </div>
+</div>
+{% if panel %}
+<details class="kartu bagian-lipat" id="konteks-nasional"><summary><h2>{% translate "Konteks nasional: ILI/SARI sentinel dan positivitas influenza (Indonesia)" %}</h2></summary>
+  <p class="muted" style="margin:0 0 6px">{% translate "Tingkat" %} <b>{% translate "nasional" %}</b> {% translate "(tidak dipecah ke kab/kota). Positivitas terakhir:" %} <b>{{ panel.pos_terakhir|default:"–" }}%</b>
+   (FluNet {{ panel.terakhir.flunet|week_display|default:"–" }}{% translate "); ILI/SARI FluID s.d." %} {{ panel.terakhir.fluid|week_display|default:"–" }}.
+   {% if panel.h5_total %}{% translate "Deteksi A(H5) pada periode grafik:" %} <b>{{ panel.h5_total|floatformat:0 }}</b>.{% else %}{% translate "Tidak ada deteksi A(H5) pada periode grafik." %}{% endif %}</p>
+  <div id="grafik-nasional" style="height:300px"></div>
+  <p class="muted kecil">{% if language == 'en' %}This chart shows observed national history, independent of the map's selected week. <a href="{% url 'prakiraan' %}">Explore forecasts on the Forecast page</a>.{% else %}Grafik ini menunjukkan riwayat amatan nasional, terpisah dari minggu yang dipilih pada peta. <a href="{% url 'prakiraan' %}">Lihat prakiraan pada halaman Prakiraan</a>.{% endif %}</p>
+  <ul class="sitasi">{% for s in panel.sumber %}<li><b>{{ s.sitasi }}</b> {% translate "· data terakhir" %} {{ s.data_terakhir|week_display }} {% translate "(tertunda" %} {{ s.lag }} {% translate "minggu)" %}{% if s.diambil %} {% translate "· ditarik" %} {{ s.diambil|date:"d M Y H:i" }} WIB{% endif %}</li>{% endfor %}</ul>
+</details>
+{{ panel|json_script:"panel-data" }}
+{% endif %}
+{% if sumber_peta %}<details class="kartu bagian-lipat"><summary><h2>{% translate "Sumber dan lisensi data (" %}{{ sumber_peta|length }})</h2></summary>
+<ul class="sitasi" style="list-style:none;padding-left:0;margin-bottom:0">{% for s in sumber_peta %}<li><b>{{ s.sitasi }}</b>{% if s.data_terakhir %} {% translate "· data terakhir" %} {{ s.data_terakhir|week_display }}{% if s.lag is not None %} {% translate "(tertunda" %} {{ s.lag }} {% translate "minggu)" %}{% endif %}{% endif %}{% if s.diambil %} {% translate "· ditarik" %} {{ s.diambil|date:"d M Y H:i" }} WIB{% endif %}</li>{% endfor %}</ul></details>
+{% elif mode_data == "sintetis" %}<p class="sitasi">{% translate "Sumber: Data contoh sintetis buatan komputer (bukan data nyata)." %}</p>{% endif %}
+<details class="kartu bagian-lipat" id="d-kualitas" style="display:none"><summary><h2>{% translate "Catatan kualitas data" %} <span class="tag sementara" id="n-kualitas">0</span></h2></summary>
+  <div class="catatan-data" id="kualitas-isi"></div></details>
+{{ minggu_json|json_script:"minggu-data" }}
+{{ basemap|json_script:"basemap-data" }}
+{% endblock %}
+{% block skrip %}<script>
+const MINGGU = JSON.parse(document.getElementById('minggu-data').textContent);
+function readableWeek(value){const match=/^(\d{4})-W0?(\d{1,2})$/.exec(value||'');return match?`{% if language == 'en' %}Week{% else %}Minggu{% endif %} ${Number(match[2])}, ${match[1]}`:value;}
+function readableWeeksInText(value){return String(value||'').replace(/\b\d{4}-W\d{1,2}\b/g,readableWeek);}
+const WARNA = {0:'#e5edf8',1:'#ffe680',2:'#ffa23a',3:'#e11d48'};
+const map = L.map('peta',{zoomSnap:0.25}).setView([-2.5,118],5);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+map.attributionControl.addAttribution('{% translate "Batas:" %} geoBoundaries (CC BY 3.0 IGO)');
+// Legenda di sudut peta; "{% translate "0 sektor aktif" %}" dibedakan dari "{% translate "belum ada data" %}" (arsiran)
+const kontrolLegenda = L.control({position:'bottomleft'});
+kontrolLegenda.onAdd = function(){
+  const d = L.DomUtil.create('div','legenda-peta');
+  d.innerHTML = `<b>{% translate "Sektor bersinyal" %}</b>
+    <span><i style="background:${WARNA[0]}"></i>{% translate "0 sektor aktif" %}</span><span><i style="background:${WARNA[1]}"></i>{% translate "1 sektor" %}</span>
+    <span><i style="background:${WARNA[2]}"></i>{% translate "2 perlu ditinjau" %}</span><span><i style="background:${WARNA[3]}"></i>{% translate "3 prioritas" %}</span>
+    <span><i class="arsir"></i>{% translate "belum ada data" %}</span>`;
+  L.DomEvent.disableClickPropagation(d);
+  return d;
+};
+kontrolLegenda.addTo(map);
+// Peta dasar dapat diatur (BASEMAP_URL/BASEMAP_ATTRIBUTION/BASEMAP_AKTIF). Bila penyedia memblokir/luring,
+// lapisan ubin disembunyikan agar ubin galat tidak menutupi peta; koroplet tetap tampil di latar polos.
+(function(){
+  const bm = JSON.parse(document.getElementById('basemap-data').textContent);
+  if(!bm.url){ document.getElementById('peta').classList.add('tanpa-dasar'); return; }
+  const ubin = L.tileLayer(bm.url,{maxZoom:12,opacity:0.6,subdomains:'abcd',attribution:bm.atribusi,
+                                    crossOrigin:false, referrerPolicy:'strict-origin-when-cross-origin'});
+  let galat=0, muat=0, mati=false;
+  ubin.on('tileload',()=>{muat++;});
+  ubin.on('tileerror',()=>{
+    galat++;
+    if(!mati && galat>=3 && galat>muat){
+      mati=true; map.removeLayer(ubin);
+      document.getElementById('peta').classList.add('tanpa-dasar');
+      map.attributionControl.addAttribution('{% translate "peta dasar tidak tersedia" %}');
+    }
+  });
+  ubin.addTo(map);
+})();
+let lapisan=null, terpilih=null, PROPS={}, sudahFit=false;
+const NAMA = {}; let TAHUN_AKTIF = '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const englishMap = document.documentElement.lang === 'en';
+const provinceEnglish = {
+  'Daerah Istimewa Yogyakarta':'Special Region of Yogyakarta',
+  'Daerah Khusus Ibukota Jakarta':'Special Capital Region of Jakarta',
+  'Jawa Barat':'West Java','Jawa Tengah':'Central Java','Jawa Timur':'East Java',
+  'Kalimantan Barat':'West Kalimantan','Kalimantan Selatan':'South Kalimantan',
+  'Kalimantan Tengah':'Central Kalimantan','Kalimantan Timur':'East Kalimantan',
+  'Kalimantan Utara':'North Kalimantan','Kepulauan Bangka Belitung':'Bangka Belitung Islands',
+  'Kepulauan Riau':'Riau Islands','Maluku Utara':'North Maluku',
+  'Nusa Tenggara Barat':'West Nusa Tenggara','Nusa Tenggara Timur':'East Nusa Tenggara',
+  'Papua Barat':'West Papua','Papua Barat Daya':'Southwest Papua',
+  'Papua Pegunungan':'Highland Papua','Papua Selatan':'South Papua','Papua Tengah':'Central Papua',
+  'Sulawesi Barat':'West Sulawesi','Sulawesi Selatan':'South Sulawesi',
+  'Sulawesi Tengah':'Central Sulawesi','Sulawesi Tenggara':'Southeast Sulawesi',
+  'Sulawesi Utara':'North Sulawesi','Sumatera Barat':'West Sumatra',
+  'Sumatera Selatan':'South Sumatra','Sumatera Utara':'North Sumatra'
+};
+function placeName(name){
+  if(!englishMap) return name;
+  if(name.startsWith('Kab. ')) return name.slice(5)+' Regency';
+  if(name.startsWith('Kota ')) return name.slice(5)+' City';
+  return name;
+}
+function provinceName(name){return englishMap ? (provinceEnglish[name]||name) : name}
+function pr(f){return PROPS[f.properties.kode]||{skor:null,ada:[false,false,false],alasan:{}}}
+function gaya(f){const s=pr(f).skor;return{fillColor:s===null?'#fff':WARNA[s],fillOpacity:s===null?0.12:0.82,color:s===null?'#94a3b8':'#3d4b66',weight:s===null?0.3:0.6,dashArray:s===null?'2':null}}
+function lap(on,cls,h,ada){return `<span class="lap ${on?'on':''} ${cls}" title="${ada?'':'{% translate "tidak ada data" %}'}">${h}</span>`}
+function saranHtml(s){
+  if(!s) return '';
+  if(!s.langkah||!s.langkah.length) return `<details class="saran"><summary>{% translate "Saran tindak lanjut" %} <span class="tag sementara">{% translate "belum tersedia" %}</span></summary><p class="muted kecil">${esc(s.catatan||'')}</p></details>`;
+  return `<details class="saran" open><summary>{% translate "Saran tindak lanjut" %} <span class="tag dummy">${esc(s.status.length>48?s.status.slice(0,48)+'…':s.status)}</span></summary>
+    <ul class="alasan">${s.langkah.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="muted kecil">${esc(s.status)}</p></details>`;
+}
+function kualitasHtml(q){
+  if(!q||!q.pesan||!q.pesan.length) return '';
+  return '<div class="catatan-data" role="status"><h3>{% translate "Catatan kualitas data" %}</h3><ul>'+q.pesan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+}
+function tampil(f){
+  const g=f.properties, p=pr(f), a=p.alasan||{};
+  const daftar=(k)=> (a[k]&&a[k].length)?'<ul class="alasan">'+a[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+  const ada=p.ada||[];
+  document.getElementById('info').innerHTML=`<div class="info-judul"><h2>${esc(placeName(g.nama))}</h2><span class="muted">${g.kode} · ${esc(provinceName(g.provinsi))}</span></div>
+   <div class="info-skor"><span class="skor skor${p.skor??0}">${p.skor??'–'}</span>
+     <div><b>${p.skor>=3?'{% translate "Prioritas" %}':p.skor==2?'{% translate "Perlu ditinjau" %}':p.skor==1?'{% translate "Satu sektor bersinyal" %}':p.skor===0?'{% translate "Tidak ada sektor bersinyal" %}':'{% translate "Belum ada data" %}'}</b>
+     ${p.status?'<div class="muted">status: '+esc(p.status)+'</div>':''}</div></div>
+   <div class="lapisan-baris">${lap(p.manusia,'m','M',ada[0])} {% translate "Manusia" %} ${ada[0]?'':'<span class="muted">{% translate "(tidak ada data kab/kota)" %}</span>'}</div>${daftar('manusia')}
+   <div class="lapisan-baris">${lap(p.hewan,'h','H',ada[1])} {% translate "Hewan" %} ${ada[1]?'':'<span class="muted">{% translate "(tidak melapor)" %}</span>'}</div>${daftar('hewan')}
+   <div class="lapisan-baris">${lap(p.lingkungan,'e','L',ada[2])} {% translate "Lingkungan" %} ${ada[2]?'':'<span class="muted">{% translate "(tidak ada data)" %}</span>'}</div>${daftar('lingkungan')}
+   ${a.konteks?'<div class="muted" style="margin-top:8px"><b>{% translate "Konteks nasional" %}</b> {% translate "(tidak menambah sektor bersinyal)" %}'+daftar('konteks')+'</div>':''}
+   ${saranHtml(p.saran)}
+   <p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/wilayah/${g.kode}/">{% translate "Detail wilayah" %}</a><a class="btn sek" href="{% url 'prakiraan' %}?provinsi=${g.kode.slice(0,2)}">{% if language == 'en' %}Province forecast{% else %}Prakiraan provinsi{% endif %}</a>${p.skor>=2?`<a class="btn sek" href="{% url 'sinyal' %}?wilayah=${g.kode}&tahun=${TAHUN_AKTIF}">{% translate "Koordinasi di Tinjauan temuan" %}</a>`:''}</p>`;
+}
+function isiKualitas(q){
+  const det = document.getElementById('d-kualitas'), n = (q && q.pesan) ? q.pesan.length : 0;
+  det.style.display = n ? '' : 'none';
+  document.getElementById('n-kualitas').textContent = n;
+  document.getElementById('kualitas-isi').innerHTML = n ? '<ul>' + q.pesan.map(x => '<li>' + esc(readableWeeksInText(x)) + '</li>').join('') + '</ul>' : '';
+}
+function fokus(kode){
+  if(!lapisan) return;
+  lapisan.eachLayer(l => {
+    if(l.feature.properties.kode === kode){
+      terpilih = kode; tampil(l.feature);
+      map.fitBounds(l.getBounds(), {maxZoom:8, padding:[30,30]});
+      l.setStyle({weight:2.6, color:'#0b2a6f'}); l.bringToFront();
+    }
+  });
+}
+function perhatian(t){
+  const el = document.getElementById('perhatian');
+  const daftar = Object.entries(PROPS).filter(([k,p]) => p.skor >= 2)
+    .sort((a,b) => b[1].skor - a[1].skor || ((NAMA[a[0]]||{}).nama||'').localeCompare((NAMA[b[0]]||{}).nama||''));
+  const baris = daftar.slice(0,6).map(([k,p]) => {
+    const g = NAMA[k] || {nama:k, provinsi:''};
+    return `<li><button type="button" class="baris-fokus" data-kode="${k}"><span class="skor skor${p.skor}">${p.skor}</span>
+      <span class="nm"><b>${esc(g.nama)}</b><small>${esc(g.provinsi)}</small></span>
+      <span class="chips">${lap(p.manusia,'m','M',1)}${lap(p.hewan,'h','H',1)}${lap(p.lingkungan,'e','L',1)}</span></button></li>`;
+  }).join('');
+  el.innerHTML = '<h2 style="margin-top:0">{% translate "Perlu perhatian" %}</h2>' + (daftar.length
+    ? `<ul class="daftar-fokus">${baris}</ul><p class="muted kecil" style="margin:8px 0 0">${daftar.length > 6 ? '{% translate "6 dari" %} ' + daftar.length + ' {% translate "kab/kota" %}. ' : ''}<a href="{% url 'sinyal' %}?tahun=${t}">{% translate "Lihat semuanya di Tinjauan temuan" %}</a></p>`
+    : '<p class="muted" style="margin:0">{% translate "Tidak ada kab/kota dengan dua sektor bersinyal atau lebih pada minggu ini." %}</p>');
+  el.querySelectorAll('.baris-fokus').forEach(b => b.onclick = () => fokus(b.dataset.kode));
+}
+async function muatGeo(){
+  const r=await fetch(`{% url 'api_geo' %}`); const gj=await r.json();
+  gj.features.forEach(f => { NAMA[f.properties.kode] = {nama: placeName(f.properties.nama), provinsi: provinceName(f.properties.provinsi)}; });
+  lapisan=L.geoJSON(gj,{style:gaya,onEachFeature:(f,l)=>{
+    l.bindTooltip(()=>`${placeName(f.properties.nama)}: ${pr(f).skor??'–'} {% translate "sektor bersinyal" %}`,{sticky:true});
+    l.on({mouseover:()=>{l.setStyle({weight:2.4,color:'#0b2a6f'});l.bringToFront();if(!terpilih)tampil(f)},
+      mouseout:()=>lapisan.resetStyle(l),
+      click:()=>{terpilih=f.properties.kode;tampil(f)}});
+  }}).addTo(map);
+}
+let latestMapRequest=0;
+async function muat(i){
+  const request=++latestMapRequest;
+  const [t,w]=MINGGU[i].split('-W');
+  const r=await fetch(`{% url 'api_peta' %}?tahun=${t}&minggu=${+w}`); const d=await r.json();
+  if(request!==latestMapRequest) return;
+  PROPS=d.props;
+  document.getElementById('label-minggu').textContent=`${readableWeek(d.minggu)} ({% translate "Senin" %} ${d.tanggal})`;
+  const n=d.ringkas; TAHUN_AKTIF=t;
+  document.getElementById('ringkas').innerHTML=`<h2 style="margin-top:0">${readableWeek(d.minggu)} ${d.kualitas&&d.kualitas.sementara?'<span class="tag sementara" title="{% translate "Laporan terlambat dapat mengubah sinyal" %}">{% translate "sementara" %}</span>':''}</h2>
+   <ul class="skor-daftar">
+     <li class="${n[3]?'':'nol'}"><i style="background:var(--s3)"></i><b>${n[3]||0}</b><span>{% translate "kab/kota prioritas (3 sektor bersinyal)" %}</span></li>
+     <li class="${n[2]?'':'nol'}"><i style="background:var(--s2)"></i><b>${n[2]||0}</b><span>{% translate "kab/kota perlu ditinjau (2 sektor bersinyal)" %}</span></li>
+     <li class="${n[1]?'':'nol'}"><i style="background:var(--s1)"></i><b>${n[1]||0}</b><span>{% translate "kab/kota dengan satu sektor aktif" %}</span></li>
+   </ul>
+   ${d.konteks?'<p class="kecil" style="margin:8px 0 0">'+esc(d.konteks[0])+'</p>':''}`;
+  isiKualitas(d.kualitas);
+  perhatian(t);
+  if(lapisan){
+    lapisan.setStyle(gaya);
+    if(!sudahFit){const b=[];lapisan.eachLayer(l=>{if(PROPS[l.feature.properties.kode])b.push(l.getBounds())});
+      if(b.length){let bb=b[0];b.forEach(x=>bb.extend(x));map.fitBounds(bb,{padding:[10,10]});} sudahFit=true;}
+    if(terpilih){lapisan.eachLayer(l=>{if(l.feature.properties.kode===terpilih)tampil(l.feature)})}
+  }
+  history.replaceState(null,'',`?tahun=${t}&minggu=${+w}`);
+}
+const picker=document.getElementById('tanggal-peta');
+const weekError=document.getElementById('week-picker-error');
+const previous=document.getElementById('mundur'),next=document.getElementById('maju');
+let currentIndex=Math.min(Math.max(+picker.dataset.index||0,0),MINGGU.length-1);
+function mondayOf(key){
+  const [year,week]=key.split('-W').map(Number);
+  const jan4=new Date(Date.UTC(year,0,4));
+  jan4.setUTCDate(jan4.getUTCDate()-(jan4.getUTCDay()+6)%7+(week-1)*7);
+  return jan4.toISOString().slice(0,10);
+}
+function isoWeekOf(value){
+  const day=new Date(value+'T00:00:00Z');
+  day.setUTCDate(day.getUTCDate()+4-(day.getUTCDay()||7));
+  const year=day.getUTCFullYear(),start=new Date(Date.UTC(year,0,1));
+  const week=Math.ceil((((day-start)/86400000)+1)/7);
+  return year+'-W'+String(week).padStart(2,'0');
+}
+function displayWeek(index,keepDate=false){
+  currentIndex=index;
+  if(!keepDate) picker.value=mondayOf(MINGGU[index]);
+  previous.disabled=index===0;next.disabled=index===MINGGU.length-1;
+  weekError.hidden=true;
+  muat(index);
+}
+if(MINGGU.length){
+  picker.min=mondayOf(MINGGU[0]);
+  const last=new Date(mondayOf(MINGGU.at(-1))+'T00:00:00Z');
+  last.setUTCDate(last.getUTCDate()+6);
+  picker.max=last.toISOString().slice(0,10);
+  picker.addEventListener('change',()=>{
+    const index=MINGGU.indexOf(isoWeekOf(picker.value));
+    if(index<0){
+      picker.value=mondayOf(MINGGU[currentIndex]);
+      weekError.textContent={% if language == 'en' %}'No map data is available for that week. The previous week remains selected.'{% else %}'Tidak ada data peta untuk minggu itu. Minggu sebelumnya tetap dipilih.'{% endif %};
+      weekError.hidden=false;
+      return;
+    }
+    displayWeek(index,true);
+  });
+  previous.onclick=()=>displayWeek(Math.max(0,currentIndex-1));
+  next.onclick=()=>displayWeek(Math.min(MINGGU.length-1,currentIndex+1));
+  muatGeo().then(()=>displayWeek(currentIndex));
+} else {
+  picker.disabled=true;previous.disabled=true;next.disabled=true;
+}
+{% if panel %}
+const P=JSON.parse(document.getElementById('panel-data').textContent);
+SinyalCharts.national('grafik-nasional',P,undefined,false);
+{% endif %}
+</script>{% endblock %}

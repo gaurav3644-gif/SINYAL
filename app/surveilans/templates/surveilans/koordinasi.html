@@ -1,0 +1,45 @@
+{% extends "surveilans/base.html" %}{% load i18n week_labels %}{% load static %}{% block judul %}{% translate "Koordinasi lintas sektor" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Koordinasi lintas sektor" %}</h1>
+<p class="sub">{% translate "Sinyal di satu kab/kota diteruskan ke sektor lain agar diperiksa bersama. Setiap pesan punya tenggat tanggapan." %}
+{% if profil %}{% translate "Sektor Anda:" %} <b>{{ profil.get_domain_display }}</b>{% if profil.wilayah.exists %}{% translate ", cakupan" %} {{ profil.wilayah.count }} {% translate "kab/kota" %}{% else %}{% translate ", semua kab/kota" %}{% endif %}.{% else %}{% translate "Anda melihat semua sektor (Analis dan Admin)." %}{% endif %}</p>
+<div class="rekap">
+  <div class="rekap-kartu r-ungu"><b>{{ ringkas.baru }}</b><span>{% translate "Baru" %}</span></div>
+  <div class="rekap-kartu r-biru"><b>{{ ringkas.dibaca }}</b><span>{% translate "Sudah dibaca" %}</span></div>
+  <div class="rekap-kartu r-teal"><b>{{ ringkas.ditanggapi }}</b><span>{% translate "Ditanggapi" %}</span></div>
+  <div class="rekap-kartu r-hijau"><b>{{ ringkas.selesai }}</b><span>{% translate "Selesai" %}</span></div>
+  <div class="rekap-kartu r-merah"><b>{{ ringkas.lewat }}</b><span>{% translate "Lewat tenggat" %}</span></div>
+</div>
+{% if bisa_pesan %}<details class="kartu bagian-lipat" id="pesan-baru"{% if buka_form %} open{% endif %}><summary><h2>{% translate "Pesan baru ke sektor lain" %}</h2></summary>
+<p class="muted kecil" style="margin-top:0">{% translate "Untuk menanyakan atau meminta sesuatu pada sektor lain di satu kab/kota, tanpa harus ada sinyal. Pesan tercatat di log audit dan punya tenggat tanggapan seperti notifikasi lain." %}</p>
+<form method="post" action="{% url 'pesan_baru' %}">{% csrf_token %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+<label>{% translate "Kab/kota" %}<select name="wilayah" required><option value="">{% translate "Pilih kab/kota…" %}</option>{% for w in wilayah_kirim %}<option value="{{ w.kode }}">{{ w.nama }} ({{ w.provinsi }})</option>{% endfor %}</select></label>
+{% if pilih_asal %}<label>{% translate "Dari sektor" %}<select name="dari" required><option value="">{% translate "Pilih…" %}</option>{% for k, v in domain_pilihan %}<option value="{{ k }}">{% translate v %}</option>{% endfor %}</select></label>
+{% else %}<div><span class="kecil muted">{% translate "Dari sektor" %}</span><br><b>{{ profil.get_domain_display }}</b></div>{% endif %}
+<fieldset style="border:0;padding:0;margin:0"><legend class="kecil muted">{% translate "Ke sektor" %}</legend>{% for k, v in domain_pilihan %}<label style="margin-right:12px"><input type="checkbox" name="ke" value="{{ k }}"> {% translate v %}</label>{% endfor %}</fieldset>
+<label>{% translate "Tenggat tanggapan" %}<select name="tenggat_jam"><option value="24">{% translate "24 jam" %}</option><option value="48" selected>{% translate "48 jam" %}</option><option value="72">{% translate "72 jam" %}</option></select></label></div>
+<label class="kecil">{% translate "Yang terlihat" %}<textarea name="terlihat" rows="2" style="width:100%" maxlength="480" required></textarea></label>
+<label class="kecil">{% translate "Yang diminta" %}<textarea name="diminta" rows="2" style="width:100%" maxlength="480" required></textarea></label>
+<button class="btn">{% translate "Kirim pesan" %}</button></form></details>{% endif %}
+<p><a class="btn {% if keluar %}sek{% endif %}" href="?tab=masuk">{% translate "Kotak masuk" %}</a> <a class="btn {% if not keluar %}sek{% endif %}" href="?tab=keluar">{% translate "Terkirim" %}</a></p>
+<form method="get" class="filter"><input type="hidden" name="tab" value="{% if keluar %}keluar{% else %}masuk{% endif %}">
+<select name="wilayah"><option value="">{% translate "Semua kab/kota" %}</option>{% for w in wilayah %}<option value="{{ w.kode }}" {% if f.wilayah == w.kode %}selected{% endif %}>{{ w.nama }}</option>{% endfor %}</select>
+<select name="status"><option value="">{% translate "Semua status" %}</option>{% for k, v in status_pilihan %}<option value="{{ k }}" {% if f.status == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}<option value="lewat" {% if f.status == 'lewat' %}selected{% endif %}>{% translate "Lewat tenggat" %}</option></select>
+<button class="btn">{% translate "Saring" %}</button></form>
+<table><tr><th>{% translate "Waktu" %}</th><th>{% translate "Kab/kota dan minggu" %}</th><th>{% translate "Arah" %}</th><th>{% translate "Pesan" %}</th><th>{% translate "Status dan tanggapan" %}</th></tr>
+{% for n in baris %}<tr id="notif-{{ n.pk }}">
+<td class="kecil">{{ n.dibuat|date:"d M Y H:i" }}<div class="muted">{% if n.otomatis %}{% translate "sistem" %}{% else %}{{ n.dibuat_oleh.username|default:"–" }}{% endif %}</div></td>
+<td>{% if n.sinyal %}<a href="{% url 'wilayah' n.wilayah_id %}?tahun={{ n.sinyal.tahun }}&minggu={{ n.sinyal.minggu }}">{{ n.wilayah.nama }}</a><div class="muted">{% week_label n.sinyal.tahun n.sinyal.minggu %}</div>{% else %}<a href="{% url 'wilayah' n.wilayah_id %}">{{ n.wilayah.nama }}</a><div class="muted">{% translate "pesan manual" %}</div>{% endif %}</td>
+<td>{{ n.asal }} → <b>{{ n.get_ke_domain_display }}</b></td>
+<td style="max-width:360px;word-break:break-word">{{ n.pesan|linebreaksbr }}</td>
+<td><span class="tag">{{ n.get_status_display }}</span>{% if n.lewat_tenggat %} <span class="tag lewat">{% translate "Lewat tenggat" %}</span>{% endif %}
+{% if n.tenggat and n.status != "selesai" and n.status != "ditanggapi" %}<div class="muted kecil">{% translate "Tenggat" %} {{ n.tenggat|date:"d M H:i" }}</div>{% endif %}
+{% if n.tanggapan %}<div>{{ n.tanggapan }}</div><div class="muted kecil">{{ n.ditanggapi_oleh.username }}, {{ n.waktu_tanggapan|date:"d M Y H:i" }}</div>{% endif %}
+{% if not keluar and n.status != "ditanggapi" and n.status != "selesai" %}<form method="post" action="{% url 'notifikasi_tanggapi' n.pk %}">{% csrf_token %}
+<textarea name="tanggapan" rows="2" style="width:100%" placeholder="{% translate "Tanggapan atau tindak lanjut sektor Anda…" %}"></textarea>
+{% if n.status == "baru" %}<button class="btn-teks" name="aksi" value="dibaca">{% translate "Tandai dibaca" %}</button>{% endif %}
+<button class="btn" name="aksi" value="ditanggapi" style="padding:4px 10px">{% translate "Kirim tanggapan" %}</button></form>{% endif %}
+{% if n.status == "ditanggapi" %}<form method="post" action="{% url 'notifikasi_tanggapi' n.pk %}">{% csrf_token %}<button class="btn" name="aksi" value="selesai" style="padding:4px 10px">{% translate "Tandai selesai" %}</button></form>{% endif %}
+</td></tr>{% empty %}<tr><td colspan="5" class="kosong"><img src="{% static 'surveilans/img/manusia.webp' %}" alt="" width="220" loading="lazy">{% translate "Belum ada notifikasi. Semua sektor sudah tertangani." %}</td></tr>{% endfor %}</table>
+{% endblock %}

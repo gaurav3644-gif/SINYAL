@@ -1,0 +1,58 @@
+.sinyal-chart {
+  margin: 20px 0 12px;
+  min-width: 0;
+  color: #233c60;
+  background: #fff;
+  font-family: Figtree, sans-serif;
+}
+.ec-tools, .ec-times, .ec-actions, .ec-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ec-tools { justify-content: space-between; gap: 12px }
+.ec-times { padding: 4px; background: #f0f5fc; border-radius: 11px; gap: 2px }
+.sinyal-chart button, .sinyal-chart select {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #455d80;
+  font: 600 13px Figtree, sans-serif;
+  cursor: pointer;
+  padding: 7px 12px;
+  min-height: 34px;
+}
+.sinyal-chart button:hover, .sinyal-chart select:hover { background: #e7f1ff; color: #174cce }
+.ec-times button[aria-pressed=true] { background: white; color: #165ce2; box-shadow: 0 1px 4px #1b468a23 }
+.ec-actions button, .ec-actions select { border: 1px solid #dce5f1; height: 36px }
+.ec-actions button { font-size: 20px; line-height: 18px }
+.ec-key { margin: 10px 0 6px; gap: 3px 12px }
+.ec-key button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 5px; min-height: 30px; color: #334d71 }
+.ec-key button::before { content: ''; width: 20px; flex: none; border-top: 3px solid var(--series) }
+.ec-key [data-style=dashed]::before { border-top-style: dashed }
+.ec-key [data-style=dotted]::before { border-top-style: dotted }
+.ec-key [data-style=bar]::before, .ec-key [data-style=scatter]::before {
+  width: 10px; height: 10px; background: var(--series); border: none; border-radius: 3px;
+}
+.ec-key [aria-pressed=false] { text-decoration: line-through; opacity: .53 }
+.ec-plot { width: 100%; min-width: 0 }
+.ec-tooltip { font-family: Figtree, sans-serif !important; max-width: min(360px,78vw); white-space: normal !important; border-radius: 10px !important }
+.ec-row { margin-top: 4px; display: flex; align-items: center; gap: 8px }
+.ec-row i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50% }
+.ec-row b { margin-left: auto }
+.ec-tooltip small { color: #587094; display: block; padding-left: 16px }
+.sinyal-chart:fullscreen { overflow: auto; padding: 22px; margin: 0 }
+.sinyal-chart:fullscreen .ec-plot { min-height: calc(100vh - 180px) }
+@media(max-width:600px){
+  .ec-times button { padding: 6px 8px; font-size: 12px }
+  .ec-key { gap: 2px 8px }
+  .ec-key button { font-size: 12px }
+  .ec-actions { margin-left: auto }
+}
+.ec-paper { display:none }
+@media print {
+  body:has(> .ec-paper) > :not(.ec-paper) { display:none !important }
+  body > .ec-paper { display:block }
+  .ec-paper svg { width:100%; height:auto; max-height:94vh }
+}

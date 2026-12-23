@@ -1,0 +1,39 @@
+{% load i18n %}<div class="temuan-daftar">{% for b in daftar %}<details class="temuan" id="t-{{ b.kode }}">
+<summary>
+  <span class="t-wil"><b>{{ b.nama }}</b><small>{{ b.provinsi }} · {{ b.tren }}</small></span>
+  <span class="t-sek" title="Sektor bersinyal: {{ b.sektor|join:', ' }}"><span class="lap m{% if b.chip.m %} on{% endif %}">M</span><span class="lap h{% if b.chip.h %} on{% endif %}">H</span><span class="lap e{% if b.chip.e %} on{% endif %}">L</span></span>
+  <span class="t-apa">{% if b.inti %}<b>{{ b.inti_sektor }}:</b> {{ b.inti }}{% if b.inti_kode %} <span class="jenis jenis-{{ b.inti_jenis }}">{{ b.inti_kode }}</span>{% endif %}{% if b.n_bukti_lain %} <span class="muted">+{{ b.n_bukti_lain }} {% translate "lainnya" %}</span>{% endif %}{% endif %}</span>
+  <span class="t-status"><span class="kes {% if b.verifikasi_kode == 'belum' %}kes-perhatian{% elif b.verifikasi_kode == 'benar' %}kes-catatan{% else %}kes-baik{% endif %}">{{ b.verifikasi }}</span>{% if b.notif.lewat %}<span class="kes kes-perhatian">{{ b.notif.lewat }} {% translate "lewat tenggat" %}</span>{% else %}<span>{{ b.status }}</span>{% endif %}</span>
+</summary>
+<div class="temuan-isi">
+  <div><h4>{% translate "Bukti per sektor" %}</h4>
+  {% for sek, v in b.bukti.items %}<div class="sek-baris"><b>{{ v.nama }}</b> <span class="muted">{{ v.status }}</span>
+   {% for x in v.bukti %}<div class="kecil">{{ x.teks }}{% if x.kode %} <a href="{% url 'tentang' %}#aturan-{{ x.kode }}" class="jenis jenis-{{ x.jenis }}" title="{{ x.label_jenis }}">{{ x.kode }} · {{ x.label_jenis }}</a>{% endif %}</div>{% endfor %}</div>{% endfor %}
+  {% for c in b.catatan_bukti %}<div class="kecil muted">&#9888; {{ c }}</div>{% endfor %}</div>
+  {% if b.pertanyaan %}<div><h4>{% translate "Pertanyaan verifikasi (draf, bukan SOP)" %}</h4><ul class="alasan">{% for k, q in b.pertanyaan %}<li><b>{{ k }}</b>: {{ q }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if b.langkah_sop %}<div><h4>{% translate "Langkah menurut SOP yang disahkan" %}</h4><ul class="alasan">{% for x in b.langkah_sop %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="tindak"><h4>{% translate "Tindak lanjut" %}</h4>
+  {% if bisa_ubah_status and b.sinyal_pk %}<form method="post" action="{% url 'sinyal_status' b.sinyal_pk %}" class="form-tindak">{% csrf_token %}<input type="hidden" name="kembali" value="{{ kembali }}">
+    <div class="ft-baris"><label>Status<select name="status">{% for k, v in status_pilihan %}<option value="{{ k }}" {% if b.status_kode == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}</select></label>
+    <label>{% translate "Hasil verifikasi" %}<select name="hasil_verifikasi">{% for k, v in verifikasi_pilihan %}<option value="{{ k }}" {% if b.verifikasi_kode == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}</select></label></div>
+    <label>{% translate "Upaya yang telah dilakukan" %}<textarea name="upaya" rows="2" maxlength="2000" placeholder="{% translate "Penyelidikan epidemiologi dan hasilnya" %}">{{ b.upaya }}</textarea></label>
+    <label>{% translate "Rencana tindak lanjut" %}<textarea name="rencana_tindak_lanjut" rows="2" maxlength="2000">{{ b.rencana }}</textarea></label>
+    <label>{% translate "Catatan analis" %}<textarea name="catatan" rows="2" maxlength="2000">{{ b.catatan_analis }}</textarea></label>
+    <button class="btn" style="padding:5px 14px">{% translate "Simpan tindak lanjut" %}</button></form>
+  {% else %}<div class="kecil">Status: {{ b.status }} {% translate "· Verifikasi:" %} {{ b.verifikasi }}</div>
+  {% if b.upaya or b.rencana %}<div class="kecil muted">{% if b.upaya %}{% translate "Upaya:" %} {{ b.upaya }}. {% endif %}{% if b.rencana %}{% translate "Rencana:" %} {{ b.rencana }}{% endif %}</div>{% endif %}{% endif %}
+  {% if b.notif.total %}<div class="kecil muted">{% translate "Notifikasi" %} {{ b.notif.ditanggapi }}/{{ b.notif.total }} {% translate "ditanggapi" %}</div>{% endif %}
+  {% if b.bisa_kirim %}<details class="rincian form-notif"><summary>{% translate "Kirim notifikasi ke sektor lain" %}</summary>
+  <form method="post" action="{% url 'notifikasi_kirim' b.sinyal_pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ kembali }}#t-{{ b.kode }}">
+    <div class="ft-baris">{% if pilih_asal %}<label>{% translate "Dari sektor" %}<select name="dari" required><option value="">{% translate "Pilih…" %}</option>{% for k, v in domain_pilihan %}<option value="{{ k }}">{% translate v %}</option>{% endfor %}</select></label>{% endif %}
+    <label>{% translate "Tenggat tanggapan" %}<select name="tenggat_jam"><option value="24">{% translate "24 jam" %}</option><option value="48" selected>{% translate "48 jam" %}</option><option value="72">{% translate "72 jam" %}</option></select></label></div>
+    <fieldset class="ke-sektor"><legend>{% translate "Kirim ke" %}</legend>{% for k, v in domain_pilihan %}<label><input type="checkbox" name="ke" value="{{ k }}"> {% translate v %}</label>{% endfor %}</fieldset>
+    <label>{% translate "Yang terlihat" %}<textarea name="terlihat" rows="2" maxlength="450" required placeholder="Mis. kasus SARI naik dua kali lipat di {{ b.nama }}"></textarea></label>
+    <label>{% translate "Yang diminta" %}<textarea name="diminta" rows="2" maxlength="450" required placeholder="{% translate "Mis. mohon periksa laporan kematian unggas di wilayah ini" %}"></textarea></label>
+    <button class="btn" style="padding:5px 14px">{% translate "Kirim notifikasi" %}</button></form></details>{% endif %}
+  <div class="kecil"><a href="{% url 'wilayah' b.kode %}?tahun={{ tahun }}&minggu={{ minggu }}">{% translate "Detail wilayah" %}</a></div></div>
+  <div class="diskusi"><b>{% translate "Diskusi lintas sektor (" %}{{ b.komentar|length }})</b>
+  {% for k in b.komentar %}<div class="kecil komentar"><b>{{ k.pengguna.username }}</b> <span class="muted">{{ k.get_domain_display|default:"analis" }} · {{ k.dibuat|date:"d M H:i" }}</span><br>{{ k.isi|linebreaksbr }}</div>{% endfor %}
+  {% if bisa_diskusi and b.sinyal_pk %}<form method="post" action="{% url 'tinjauan_komentar' %}">{% csrf_token %}<input type="hidden" name="sinyal" value="{{ b.sinyal_pk }}">
+  <textarea name="isi" rows="2" maxlength="1000" required style="width:100%" placeholder="{% translate "Tulis temuan lapangan, pertanyaan, atau permintaan ke sektor lain" %}"></textarea><button class="btn sek" style="margin-top:4px">{% translate "Kirim ke diskusi" %}</button></form>{% endif %}</div>
+</div></details>{% empty %}<p class="muted" style="margin:0">{{ kosong_teks|default:"Tidak ada." }}</p>{% endfor %}</div>

@@ -1,0 +1,28 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Unggah data" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Unggah data" %}</h1>
+<p class="sub">{% translate "Unggah ekspor mingguan dari sistem sumber" %} <b>{% translate "apa adanya" %}</b> {% translate "(CSV). Aplikasi memetakan kolom, memvalidasi per baris, lalu menampilkan pratinjau sebelum diimpor. Tidak ada entri ulang oleh petugas lapangan." %}</p>
+<div class="grid2 grid2-form">
+<div class="kartu"><h2 style="margin-top:0">{% translate "Unggah dengan templat" %}</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<p><label>{% translate "Sumber data" %}<br><select name="sumber" required style="width:100%">{% for s in sumber %}<option value="{{ s.kode }}">{{ s.nama }} {% translate "— lapisan" %} {{ s.lapisan }}</option>{% endfor %}</select></label></p>
+<p><label>{% translate "File CSV (maks. 5 MB, data agregat saja)" %}<br><input type="file" name="file" accept=".csv" required></label></p>
+<button class="btn">{% translate "Validasi file" %}</button></form>
+<p class="muted">{% translate "Pemisah koma atau titik-koma; UTF-8. Kode wilayah = kode Kemendagri 4 digit (contoh 3201 atau 32.01). Minggu = minggu ISO." %}</p>
+</div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Unggah format bebas" %}</h2>
+<p>{% translate "Untuk file Excel atau CSV yang formatnya lain: ada judul di atas tabel, header bertingkat, format per laporan, atau minggu sebagai kolom." %}</p>
+<p>{% translate "Kolom dipetakan otomatis, lalu Anda memeriksa pemetaannya sebelum data divalidasi." %}</p>
+<a class="btn" href="{% url 'unggah_bebas' %}">{% translate "Buka unggah format bebas" %}</a>
+<p class="muted">{% translate "Excel (.xlsx atau .xls) dan CSV, maksimal 10 MB." %}</p></div>
+</div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Templat CSV per sumber" %}</h2>
+<table><tr><th>{% translate "Sumber" %}</th><th>{% translate "Kolom" %}</th><th></th></tr>{% for s in sumber %}
+<tr><td>{{ s.nama }}<div class="muted">{{ s.pemilik }}</div></td><td><code>{{ s.header }}</code></td><td><a href="{% url 'template_csv' s.kode %}">{% translate "unduh" %}</a></td></tr>{% endfor %}</table></div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Riwayat unggahan" %}</h2>
+<table><tr><th>#</th><th>{% translate "Waktu" %}</th><th>{% translate "Sumber" %}</th><th>File</th><th>{% translate "Oleh" %}</th><th>{% translate "Hasil validasi" %}</th><th>Status</th></tr>
+{% for u in riwayat %}<tr><td><a href="{% url 'unggahan_detail' u.pk %}">{{ u.pk }}</a></td><td>{{ u.waktu|date:"d M Y H:i" }}</td><td>{{ u.sumber.nama }}</td><td>{{ u.nama_file }}</td>
+<td>{{ u.pengunggah.username|default:"sistem (seed)" }}</td>
+<td><span class="lencana l-lolos">{{ u.jumlah_lolos }} {% translate "lolos" %}</span> <span class="lencana l-peringatan">{{ u.jumlah_peringatan }} {% translate "peringatan" %}</span> <span class="lencana l-ditolak">{{ u.jumlah_ditolak }} {% translate "ditolak" %}</span></td>
+<td>{{ u.get_status_display }}</td></tr>{% empty %}<tr><td colspan="7" class="muted">{% translate "Belum ada unggahan." %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

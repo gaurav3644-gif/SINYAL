@@ -1,0 +1,13 @@
+# Jangan ikutkan rahasia, virtualenv, DB lokal, dan file unggahan ke dalam image Docker.
+.env
+.env.*
+!.env.example
+.venv/
+**/__pycache__/
+*.pyc
+*.sqlite3
+media_privat/
+staticfiles/
+deploy/certs/
+screenshots/
+.git/

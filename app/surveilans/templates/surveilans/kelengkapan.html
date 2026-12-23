@@ -1,0 +1,25 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Kualitas data" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Kualitas data" %}</h1>
+{% include "surveilans/_tab_data.html" with tab="kelengkapan" %}
+<p class="sub">{% translate "Persentase minggu yang" %} <b>{% translate "dilaporkan" %}</b> {% translate "per sumber per kab/kota, periode" %} {{ periode }} ({{ n }} {% translate "minggu). Wilayah yang tidak melapor" %} <b>{% translate "tidak boleh dibaca sebagai nol kasus" %}</b>{% translate "; pada perhitungan sinyal, minggu tanpa laporan dianggap “tidak ada data”, bukan nol." %}</p>
+<form class="filter kartu" method="get">
+<label>{% translate "Periode" %}<select name="n" onchange="this.form.submit()">
+<option value="4" {% if n == 4 %}selected{% endif %}>{% translate "4 minggu" %}</option><option value="8" {% if n == 8 %}selected{% endif %}>{% translate "8 minggu" %}</option>
+<option value="12" {% if n == 12 %}selected{% endif %}>{% translate "12 minggu" %}</option><option value="26" {% if n == 26 %}selected{% endif %}>{% translate "26 minggu" %}</option>
+<option value="52" {% if n == 52 %}selected{% endif %}>{% translate "52 minggu" %}</option></select></label>
+<label>{% translate "Rincian mingguan untuk sumber" %}<select name="sumber" onchange="this.form.submit()">{% for s in sumber %}<option value="{{ s.kode }}" {% if s.kode == pilih %}selected{% endif %}>{{ s.nama }}</option>{% endfor %}</select></label>
+<label>{% translate "Provinsi" %}<select name="prov" onchange="this.form.submit()"><option value="">{% translate "Semua provinsi" %}</option>{% for p in provinsi_pilihan %}<option value="{{ p }}" {% if p == prov %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+<label>{% translate "Cari kab/kota" %}<input type="search" name="q" value="{{ q }}" maxlength="60" placeholder="{% translate "Ketik nama lalu Enter" %}"></label>
+</form>
+{% include "surveilans/_halaman.html" %}
+<div class="kartu" style="overflow:auto"><h2 style="margin-top:0">{% translate "Ringkasan per sumber" %}</h2>
+<table><tr><th>{% translate "Wilayah" %}</th>{% for s in sumber %}<th class="kecil">{{ s.nama }}<div class="muted">{{ s.get_lapisan_display }}</div></th>{% endfor %}</tr>
+{% for r in matriks %}<tr><td><a href="{% url 'wilayah' r.w.kode %}">{{ r.w.nama }}</a></td>
+{% for c in r.sel %}<td class="pct {% if c.pct >= 90 %}p100{% elif c.pct >= 50 %}p50{% elif c.pct > 0 %}p0{% endif %}">{% if c.k %}{{ c.pct }}%{% else %}<span class="muted">{% translate "tidak melapor" %}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</table>
+<p class="muted">{% translate "Hijau ≥ 90%, kuning 50–89%, merah &lt; 50%. “Tidak melapor” bisa berarti sumber memang tidak mencakup wilayah itu (mis. tidak ada sentinel) — cek dengan pengelola sistem." %}</p></div>
+<div class="kartu" style="overflow:auto"><h2 style="margin-top:0">{% translate "Rincian mingguan:" %} {{ nama_pilih }}</h2>
+<table class="grid-kel"><tr><th>{% translate "Wilayah" %}</th>{% for m in minggu %}<th class="kecil" style="text-align:center">{{ m }}</th>{% endfor %}</tr>
+{% for r in matriks %}<tr><td>{{ r.w.nama }}</td>{% for g in r.grid %}<td class="c {% if g %}ok{% else %}no{% endif %}">{% if g %}✓{% else %}–{% endif %}</td>{% endfor %}</tr>{% endfor %}</table></div>
+{% include "surveilans/_halaman.html" %}
+{% endblock %}

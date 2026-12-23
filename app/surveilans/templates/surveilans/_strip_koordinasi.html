@@ -1,0 +1,8 @@
+{% load i18n week_labels %}<section class="strip-koordinasi" aria-label="{% translate "Ruang koordinasi" %}">
+<div class="strip-judul"><b>{% translate "Ruang koordinasi" %}</b><span class="muted kecil">{{ strip.label|week_display }}</span></div>
+<a class="strip-angka" href="{% url 'tinjauan' %}"><b>{{ strip.temuan }}</b><span>{% translate "temuan lintas sektor untuk ditinjau" %}</span></a>
+<a class="strip-angka" href="{% url 'tinjauan' %}"><b>{{ strip.belum_diverifikasi }}</b><span>{% translate "belum diverifikasi" %}</span></a>
+{% if bisa_koordinasi %}<a class="strip-angka{% if strip.baru %} aksen{% endif %}" href="{% url 'koordinasi' %}"><b>{{ strip.baru }}</b><span>{% translate "notifikasi baru untuk Anda" %}</span></a>
+<a class="strip-angka{% if strip.lewat %} bahaya{% endif %}" href="{% url 'koordinasi' %}"><b>{{ strip.lewat }}</b><span>{% translate "lewat tenggat belum ditanggapi" %}</span></a>{% endif %}
+<div class="strip-aksi"><a class="btn" href="{% url 'tinjauan' %}">{% translate "Buka tinjauan temuan" %}</a>{% if bisa_koordinasi %}<a class="btn sek" href="{% url 'koordinasi' %}">{% translate "Kotak masuk koordinasi" %}</a>{% endif %}</div>
+</section>

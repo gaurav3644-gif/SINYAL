@@ -1,0 +1,30 @@
+{% load i18n week_labels %}<tr id="sinyal-{{ s.pk }}" class="{% if disimpan %}tersimpan{% endif %}">
+<td>{% week_label s.tahun s.minggu %}{% if s.sementara %}<div><span class="tag sementara" title="{% translate "Minggu terbaru: laporan terlambat dapat mengubah sinyal" %}">{% translate "sementara" %}</span></div>{% endif %}</td>
+<td><a href="{% url 'wilayah' s.wilayah_id %}">{{ s.wilayah.nama }}</a><div class="muted">{{ s.wilayah.provinsi }}</div></td>
+<td><span class="skor skor{{ s.sel.skor }}">{{ s.sel.skor }}</span><div class="kecil">{% translate s.sel.kategori %}</div></td>
+<td><span class="lap m {% if s.sel.manusia_aktif %}on{% endif %}">M</span><span class="lap h {% if s.sel.hewan_aktif %}on{% endif %}">H</span><span class="lap e {% if s.sel.lingkungan_aktif %}on{% endif %}">L</span>
+<details class="rincian"><summary>{% translate "Lihat alasan" %}</summary>
+{% for k, v in s.sel.alasan.items %}{% if v %}<ul class="alasan">{% for x in v|slice:":3" %}<li>{{ x }}</li>{% endfor %}{% if v|length > 3 %}<li class="muted">+{{ v|length|add:"-3" }} {% translate "lainnya" %}</li>{% endif %}</ul>{% endif %}{% endfor %}</details>
+{% if s.saran and s.saran.langkah %}<details class="rincian"><summary>{% translate "Saran tindak lanjut" %} <span class="tag dummy">{{ s.saran.status|truncatechars:48 }}</span></summary>
+<ul class="alasan">{% for x in s.saran.langkah %}<li>{{ x }}</li>{% endfor %}</ul><p class="muted kecil">{{ s.saran.status }}</p></details>{% endif %}</td>
+<td>{% if bisa_ubah_status %}
+<form hx-post="{% url 'sinyal_status' s.pk %}" hx-target="#sinyal-{{ s.pk }}" hx-swap="outerHTML">
+<div class="baris-status"><select name="status">{% for k, v in status_pilihan %}<option value="{{ k }}" {% if s.status == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}</select>
+<button class="btn" style="padding:4px 12px">{% translate "Simpan" %}</button></div>
+<details class="rincian" {% if s.catatan %}open{% endif %}><summary>{% translate "Catatan analis" %}{% if s.catatan %} {% translate "(ada)" %}{% endif %}</summary>
+<textarea name="catatan" rows="2" style="width:100%;margin-top:4px" placeholder="{% translate "Tulis catatan…" %}">{{ s.catatan }}</textarea></details>
+<details class="rincian" {% if s.hasil_verifikasi != 'belum' or s.upaya or s.rencana_tindak_lanjut %}open{% endif %}><summary>{% translate "Verifikasi dan respons" %}{% if s.hasil_verifikasi != 'belum' %}: {{ s.get_hasil_verifikasi_display|truncatechars:22 }}{% endif %}</summary>
+<label class="kecil">{% translate "Hasil verifikasi" %}<select name="hasil_verifikasi">{% for k, v in verifikasi_pilihan %}<option value="{{ k }}" {% if s.hasil_verifikasi == k %}selected{% endif %}>{% translate v %}</option>{% endfor %}</select></label>
+<label class="kecil">{% translate "Upaya yang telah dilakukan" %}<textarea name="upaya" rows="2" style="width:100%" maxlength="2000" placeholder="{% translate "Penyelidikan epidemiologi dan hasilnya" %}">{{ s.upaya }}</textarea></label>
+<label class="kecil">{% translate "Rencana tindak lanjut" %}<textarea name="rencana_tindak_lanjut" rows="2" style="width:100%" maxlength="2000">{{ s.rencana_tindak_lanjut }}</textarea></label></details></form>
+{% else %}<b>{{ s.get_status_display }}</b><div>{{ s.catatan }}</div>{% if s.hasil_verifikasi != 'belum' %}<div class="kecil">{% translate "Verifikasi:" %} {{ s.get_hasil_verifikasi_display }}</div>{% endif %}{% endif %}
+{% if bisa_koordinasi %}<details class="rincian"><summary>{% translate "Koordinasi lintas sektor" %}</summary>
+<form method="post" action="{% url 'notifikasi_kirim' s.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'sinyal' %}">
+{% if bisa_analisis %}<select name="dari"><option value="">{% translate "Dari sektor…" %}</option>{% for k, v in domain_pilihan %}<option value="{{ k }}">{% translate v %}</option>{% endfor %}</select>{% endif %}
+<div>{% translate "Kirim ke:" %} {% for k, v in domain_pilihan %}<label><input type="checkbox" name="ke" value="{{ k }}"> {% translate v %}</label> {% endfor %}</div>
+<label class="kecil">{% translate "Yang terlihat" %}<textarea name="terlihat" rows="2" style="width:100%" maxlength="450" placeholder="{% translate "Mis. kasus ILI naik dua minggu berturut-turut di" %} {{ s.wilayah.nama }}" required></textarea></label>
+<label class="kecil">{% translate "Yang diminta" %}<textarea name="diminta" rows="2" style="width:100%" maxlength="450" placeholder="{% translate "Mis. mohon periksa laporan kematian unggas di wilayah ini" %}" required></textarea></label>
+<label class="kecil">{% translate "Tenggat tanggapan" %} <select name="tenggat_jam"><option value="24">{% translate "24 jam" %}</option><option value="48" selected>{% translate "48 jam" %}</option><option value="72">{% translate "72 jam" %}</option></select></label>
+<button class="btn" style="padding:4px 10px">{% translate "Kirim notifikasi" %}</button></form></details>{% endif %}
+{% if s.diperbarui_oleh %}<div class="muted kecil">{% translate "oleh" %} {{ s.diperbarui_oleh.username }}, {{ s.diperbarui|date:"d M Y H:i" }}{% if disimpan %} · <b style="color:#1e6b34">{% translate "tersimpan" %}</b>{% endif %}</div>{% endif %}
+</td></tr>

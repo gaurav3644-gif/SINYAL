@@ -1,0 +1,204 @@
+.hal-beranda { background: #fff }
+.hal-beranda main { max-width: none; padding: 0 }
+.hal-beranda footer { background: #f4f7fc }
+.home {
+  --blue: #155ef4;
+  --ink: #0c2041;
+  --line: #dce4ef;
+  color: var(--ink);
+  font-size: 16px;
+}
+.home .frame { width: min(86%, 1260px); margin-inline: auto }
+.home a { text-decoration: none }
+.home svg { width: 21px; height: 21px; flex: none }
+.home :focus-visible { outline: 3px solid #f59d22; outline-offset: 4px }
+.home-bar, .home .wordmark, .home .action, .home .actions, .home .badge, .home .pin span {
+  display: flex; align-items: center;
+}
+.home-bar { min-height: 78px; justify-content: space-between; gap: 18px; position: relative; z-index: 3 }
+.home .wordmark { gap: 11px; color: #0b244d; font-size: 27px; font-weight: 800; letter-spacing: -.035em }
+.home .wordmark svg { width: 40px; height: 40px }
+.home-bar nav { justify-content: center; gap: clamp(18px,3vw,48px); padding: 0 }
+.home-bar nav a { color: #374761; font-size: 15px; font-weight: 600; padding: 10px 0; position: relative }
+.home-bar nav a:hover, .home-bar nav a:first-child { color: var(--blue); background: none }
+.home-bar nav a:first-child::after {
+  content: ""; position: absolute; inset: auto 0 0; background: currentColor; height: 3px; border-radius: 3px;
+}
+.home .toggle { display: none }
+.home .action {
+  gap: 12px; padding: 0 23px; min-height: 53px; background: var(--blue);
+  color: white; border-radius: 10px; font-weight: 700; justify-content: center;
+  transition: background .2s;
+}
+.home-bar .action { min-height: 43px; font-size: 15px; gap: 9px; padding-inline: 22px }
+.home-bar .action svg { width: 18px }
+.home .action:hover { background: #0649d8 }
+
+.landscape {
+  background: linear-gradient(90deg, #031933d9, #041e3c8c 38%, transparent 72%),
+              linear-gradient(0deg, #031a3440, transparent 55%),
+              #061d38 url(img/beranda.webp) 65% center / cover no-repeat;
+  color: white;
+}
+.home .intro {
+  display: grid; grid-template-columns: 54% 46%; align-items: center;
+  min-height: clamp(530px, 41vw, 660px); padding-block: 66px;
+}
+.home .badge {
+  width: fit-content; gap: 9px; font-size: 14px; font-weight: 600; letter-spacing: .012em;
+  padding: 6px 14px; color: #ecf8ff; background: #6db5ff1c;
+  border: 1px solid #aedbff55; border-radius: 30px;
+}
+.home .badge svg { color: #5ae3d1; width: 19px }
+.home h1 {
+  display: block; font-size: clamp(52px,5.2vw,80px); margin: 24px 0 18px;
+  line-height: 1.04; letter-spacing: -.04em; font-weight: 700; color: white;
+}
+.home h1 span { color: #82caff }
+.home .copy p { max-width: min(95%, 535px); font-size: clamp(17px,1.35vw,20px); line-height: 1.6; margin: 0; color: #e1ecfa }
+.home .actions { gap: 14px; margin-top: 32px }
+.home .secondary { border: 1px solid #d9ecff85; background: #ffffff12; backdrop-filter: blur(10px) }
+.home .secondary:hover { background: #ffffff32 }
+
+/* Three links form a triangle over the illustrative landscape. */
+.manusia { --tint: #e9f2ff; --accent: #1463ee; --beacon: #54acff; --x: 85%; --y: 89% }
+.hewan { --tint: #f2edff; --accent: #7a46e2; --beacon: #c09aff; --x: 11%; --y: 65% }
+.lingkungan { --tint: #dff8f0; --accent: #009673; --beacon: #48efd2; --x: 57%; --y: 15% }
+.network { position: relative; height: 85%; margin-left: 6%; align-self: end }
+.home .lines { position: absolute; width: 100%; height: 100%; fill: none; stroke: #ffffffbf; stroke-width: 1.6; stroke-dasharray: 6 6 }
+.home .pin {
+  position: absolute; top: var(--y); left: var(--x); transform: translate(-50%, -100%);
+  padding-bottom: 29px; color: white;
+}
+.home .pin span {
+  gap: 8px; padding: 9px 16px; font-size: 15px; font-weight: 600;
+  border-radius: 30px; border: 1px solid #ffffff69; background: #061c34ad;
+  backdrop-filter: blur(14px); box-shadow: 0 4px 18px #00193435; transition: background .2s;
+}
+.pin:hover span, .pin:focus-visible span { background: #081e37 }
+.pin svg { color: var(--beacon) }
+.pin::after, .pin::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; transform: translate(-50%,50%);
+  width: 14px; height: 14px; background: var(--beacon); border: 2px solid white; border-radius: 50%;
+  box-shadow: 0 0 16px var(--beacon);
+}
+.pin::before { width: 38px; height: 38px; opacity: .35; border-width: 1px }
+.home .sectors { padding-block: 52px 72px }
+.home h2 { font-size: clamp(30px,2.65vw,42px); line-height: 1.16; letter-spacing: -.035em; color: var(--ink); margin: 0 }
+.sectors h2 { text-align: center; margin-bottom: 30px }
+.sector-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: start }
+.home details { border-bottom: 1px solid var(--line); scroll-margin-top: 36px }
+.home summary {
+  display: flex; gap: 16px; align-items: center; color: var(--ink); font-size: 19px;
+  margin: 0; padding: 20px 0; list-style: none; line-height: 1.3; font-weight: 650;
+}
+.home summary::-webkit-details-marker { display: none }
+.home summary > svg { margin-left: auto; color: #5d708b }
+.home details[open] summary > svg { transform: rotate(180deg) }
+.home details p, .home .description { color: #51627b; margin: 0 0 24px; font-size: 16px; font-weight: 400; line-height: 1.6 }
+.home .sector-grid details { border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 6px 20px #132f5908 }
+.home .sector-grid details:hover, .home .sector-grid details[open] { border-color: var(--accent) }
+.sector-grid summary { flex-wrap: wrap; padding: 26px; gap: 14px; font-size: clamp(17px,1.45vw,22px) }
+.sector-grid .tile { display: grid; place-items: center; background: var(--tint); color: var(--accent); width: 50px; height: 50px; border-radius: 14px }
+.tile svg { width: 27px; height: 27px }
+.home .sector-grid details[open] summary > svg { transform: rotate(45deg) }
+.home .description { width: 100%; margin: 0 }
+.home .sector-grid p { margin-inline: 26px; padding-top: 18px; border-top: 1px solid var(--line) }
+.process { background: #f4f8ff }
+.process .frame, .home .questions { padding-block: 76px; display: grid; grid-template-columns: 40% 60% }
+.home .overline { display: block; color: var(--blue); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 12px 0; font-size: 14px }
+.process summary:hover, .questions summary:hover { color: var(--blue) }
+.process details p { margin-left: 58px }
+
+@media (max-width: 1160px) {
+  .home .frame { width: 91% }
+  .sector-grid { gap: 14px }
+  .sector-grid summary { padding: 18px; gap: 10px }
+  .home .sector-grid p { margin-inline: 18px }
+  .sector-grid .tile { width: 39px; height: 39px }
+  .tile svg { width: 23px }
+  .home .action { padding-inline: 17px }
+}
+@media (max-width: 940px) {
+  .home .intro { grid-template-columns: 58% 42% }
+  .home h1 { font-size: 5.7vw }
+  .home .pin span { font-size: 13px; padding: 8px 10px; gap: 5px }
+  .home-bar nav { gap: 16px }
+  .home-bar nav a { font-size: 14px }
+  .home .action { font-size: 15px; gap: 8px; padding-inline: 14px }
+  .sector-grid { grid-template-columns: 1fr }
+}
+@media (max-width: 780px) {
+  .home-bar { min-height: 66px; gap: 12px }
+  .home .wordmark { font-size: 23px; gap: 8px; margin-right: auto }
+  .home .wordmark svg { width: 34px; height: 34px }
+  .home-bar .action { min-height: 38px }
+  .home .toggle { display: grid; order: 1; place-items: center; background: none; color: var(--ink); border: 0; padding: 9px }
+  .toggle svg:last-child, .toggle[aria-expanded=true] svg:first-child { display: none }
+  .toggle[aria-expanded=true] svg:last-child { display: block }
+  .home-bar nav { display: none; position: absolute; background: white; top: 100%; width: 100%; border-radius: 0 0 14px 14px; padding: 12px 22px; box-shadow: var(--bayang-naik) }
+  .home-bar nav.expanded { display: grid; justify-content: stretch; gap: 4px }
+  .home-bar nav a:first-child::after { display: none }
+  .home .intro { display: block; padding-block: 44px 34px }
+  .landscape {
+    background: linear-gradient(180deg,#041b36 45%,#041b36bb 56%,transparent 80%),
+                #041b36 url(img/beranda.webp) 79% bottom / auto 56% no-repeat;
+  }
+  .home h1 { font-size: clamp(36px,10.6vw,56px); margin: 20px 0 15px }
+  .home .copy p { max-width: 530px; font-size: 16px }
+  .home .badge { font-size: 12px; padding: 5px 10px }
+  .home .actions { margin-top: 24px; gap: 10px }
+  .home .actions .action { min-height: 48px; font-size: 14px; padding-inline: 12px }
+  .home .network { height: 205px; max-width: 420px; margin: 45px auto 0 }
+  .home .pin span { font-size: 12px; padding: 6px 9px }
+  .home .pin { padding-bottom: 19px }
+  .pin svg { width: 16px; height: 16px }
+  .pin::before { width: 29px; height: 29px }
+  .pin::after { width: 10px; height: 10px }
+  .process .frame, .home .questions { display: block; padding-block: 40px }
+  .home h2 { margin-bottom: 22px; font-size: 28px }
+  .home h2 br { display: none }
+  .home .sectors { padding-block: 38px }
+  .home summary { font-size: 17px }
+  .home details p, .home .description { font-size: 15px }
+}
+@media (max-width: 370px) {
+  .home .actions .action { padding-inline: 9px; font-size: 13px }
+  .home .actions svg { display: none }
+  .home .badge { letter-spacing: 0; font-size: 11px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) { scroll-behavior: smooth }
+  .pin::before { animation: beacon 2.4s ease-in-out 2 }
+  @keyframes beacon { 50% { opacity: .2; transform: translate(-50%,50%) scale(1.12) } }
+}
+.home-credit {
+  margin: 0;
+  padding: 24px 16px;
+  border-top: 1px solid #cbdfee;
+  border-bottom: 3px solid #4ca977;
+  background: linear-gradient(105deg, #edf5fc 0%, #f4f9fc 46%, #e8f6ee 100%);
+  color: #294567;
+  font-size: 14px;
+  font-weight: 500;
+}
+.home-credit-inner { max-width: 740px; margin: 0 auto; text-align: center }
+.home-credit-heading { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px }
+.home-credit-label {
+  padding: 8px 12px;
+  border: 1px solid #bed5f5;
+  border-radius: 999px;
+  background: #e2efff;
+  color: #174a93;
+  font-weight: 750;
+  box-shadow: 0 2px 8px #174a9312;
+}
+.home-credit p { margin: 10px 0 0; color: #4b627d; line-height: 1.5 }
+.home-credit img {
+  box-sizing: content-box;
+  padding: 6px 10px;
+  border: 1px solid #cce7d6;
+  border-radius: 10px;
+  background: #ffffffd9;
+  box-shadow: 0 3px 12px #174e3720;
+}

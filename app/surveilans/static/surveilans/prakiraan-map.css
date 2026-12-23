@@ -1,0 +1,12 @@
+.regional-picker { padding-bottom:14px }
+.regional-heading { display:flex; justify-content:space-between; align-items:start; gap:20px; flex-wrap:wrap }
+.regional-heading h2 { margin:0 0 6px }
+.regional-heading p { margin:0 0 16px; max-width:700px }
+.regional-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.regional-actions label { font-size:13px; font-weight:700 }
+.regional-actions select { max-width:230px; min-width:180px; padding:9px 12px; border:1px solid #c9d8ea; border-radius:9px; background:white; color:#17365d }
+#regional-map { width:100%; height:340px; border:1px solid #cfdded; border-radius:12px; background:#f1f6fb }
+#regional-map .leaflet-interactive { cursor:pointer }
+.regional-help { margin:9px 0 0 }
+#regional-result[hidden],#national-forecast[hidden] { display:none }
+@media (max-width:720px) { #regional-map { height:280px } .regional-actions { width:100% } .regional-actions select { flex:1; max-width:none } }

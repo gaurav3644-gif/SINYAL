@@ -1,0 +1,36 @@
+# Caddy: reverse proxy + HTTPS otomatis (Let's Encrypt) untuk demo SINYAL.
+# Nilai {$DOMAIN} dan {$ACME_EMAIL} diambil dari file .env proyek (lihat DEPLOY_VPS.md).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Unggahan format bebas dibatasi 10 MB di Django (MAX_UPLOAD_BYTES_BEBAS); beri sedikit ruang.
+	request_body {
+		max_size 12MB
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'"
+		-Server
+	}
+
+	# File statis hasil collectstatic (volume "static" dipasang read-only di /static)
+	handle_path /static/* {
+		root * /static
+		file_server
+	}
+
+	handle {
+		reverse_proxy web:8000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

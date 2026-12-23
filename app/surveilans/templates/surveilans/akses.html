@@ -1,0 +1,14 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Hak akses" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Hak akses" %}</h1>
+<p class="sub">{% translate "Peran, sektor, cakupan wilayah, dan izin setiap pengguna. Peran hanyalah paket izin bawaan; izin tambahan dapat diberikan per pengguna atau per grup lewat halaman admin (" %}<code>surveilans | izin sistem</code>).</p>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Paket izin per peran" %}</h2>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Izin" %}</th>{% for peran, _ in paket %}<th>{% translate peran %}</th>{% endfor %}<th>Admin (superuser)</th></tr>
+{% for kode, ket in izin.items %}<tr><td><code>{{ kode }}</code><div class="muted kecil">{% translate ket %}</div></td>
+{% for peran, daftar in paket %}<td>{% if kode in daftar %}&#10003;{% else %}<span class="muted">–</span>{% endif %}</td>{% endfor %}<td>&#10003;</td></tr>{% endfor %}</table></div></div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Pengguna (" %}{{ baris|length }})</h2>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Pengguna" %}</th><th>{% translate "Peran" %}</th><th>{% translate "Sektor" %}</th><th>{% translate "Cakupan wilayah" %}</th><th>{% translate "Izin berlaku" %}</th></tr>
+{% for b in baris %}<tr><td><b>{{ b.u.username }}</b>{% if not b.u.is_active %} <span class="muted">{% translate "(nonaktif)" %}</span>{% endif %}</td><td>{% translate b.peran %}</td><td>{{ b.sektor }}</td>
+<td class="kecil">{% translate b.cakupan %}{% if b.provinsi %}<div class="muted">{% translate "provinsi" %} {{ b.provinsi }}</div>{% endif %}</td>
+<td class="kecil">{% for i in b.izin %}<code>{{ i }}</code> {% empty %}<span class="muted">{% translate "baca saja" %}</span>{% endfor %}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

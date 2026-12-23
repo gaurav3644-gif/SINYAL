@@ -1,0 +1,92 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% load static %}{% block judul %}{% translate "Metode" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Metode triangulasi" %}</h1>
+<p class="sub">{% translate "SINYAL menilai tiap kab/kota per minggu dengan cara triangulasi, yaitu menyilangkan data tiga sektor (manusia, hewan, lingkungan) untuk melihat apakah sinyalnya muncul bersamaan. Semakin banyak sektor yang bersinyal, semakin layak kab/kota itu ditinjau. Temuan lintas sektor adalah kab/kota pada satu minggu dengan dua sektor bersinyal atau lebih." %}</p>
+
+<section class="metode-bagian">
+<h2>{% translate "Unit analisis" %}</h2>
+<p>{% translate "Satu" %} <b>{% translate "sel" %}</b> {% translate "adalah satu kab/kota (kode Kemendagri) pada satu minggu ISO. Semua sumber dipetakan ke sel ini, dan hanya data agregat yang dipakai." %}</p>
+</section>
+
+<section class="metode-bagian">
+<h2>{% translate "Kapan sebuah sektor dianggap aktif" %}</h2>
+<div class="pub-grid3">
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-manusia.webp' %}" alt="" loading="lazy"><h3>{% translate "Manusia" %}</h3>
+    <p>{% translate "Aktif bila jumlah ILI atau SARI (per sumber) melebihi ambang" %} <b>{% translate "dan" %}</b> {% translate "sedikitnya" %} {{ t.MIN_KASUS }} {% translate "kasus." %}</p>
+    <p class="muted">{% translate "Ambang historis adalah rata-rata +" %} {{ t.Z_MANUSIA }} {% translate "SD dari minggu yang sama ±" %}{{ t.JENDELA_MUSIM }} {% translate "minggu pada tahun-tahun sebelumnya (minimal" %} {{ t.MIN_TAHUN_HISTORIS }} {% translate "tahun). Bila riwayat belum cukup, dipakai" %} {{ t.FAKTOR_TREN }} {% translate "× rata-rata 4 minggu sebelumnya (naik lebih dari 50%)." %}</p>
+    <p class="muted">{% translate "Tambahan dari pedoman resmi: SARI naik 2× dari minggu sebelumnya (M3) dan ILI atau SARI naik 3 minggu berturut-turut (M4). Rincian dan sumbernya ada pada tabel di bawah." %}</p></div>
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-hewan.webp' %}" alt="" loading="lazy"><h3>{% translate "Hewan" %}</h3>
+    <p>{% translate "Aktif bila ada laporan mati mendadak (sedikitnya" %} {{ t.MIN_MATI_MENDADAK }}{% translate ") atau hasil lab zoonosis positif di wilayah itu atau wilayah tetangga dalam ±" %}{{ t.JENDELA_HEWAN_MINGGU }} {% translate "minggu." %}</p></div>
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-lingkungan.webp' %}" alt="" loading="lazy"><h3>{% translate "Lingkungan" %}</h3>
+    <p>{% translate "Aktif bila curah hujan atau suhu rata-rata menyimpang lebih dari" %} {{ t.Z_LINGKUNGAN }} {% translate "SD dari riwayat wilayah itu sendiri." %}</p>
+    <p class="muted">{% translate "Pembanding: minggu yang sama ±" %}{{ t.JENDELA_MUSIM }} {% translate "minggu di tahun sebelumnya. Cadangan: riwayat 3 tahun." %}</p></div>
+</div>
+</section>
+
+<section class="metode-bagian">
+<h2>{% translate "Cara membaca sektor bersinyal" %}</h2>
+<ul class="skor-baca">
+  <li><span class="skor skor0">0</span> {% translate "tidak ada sektor bersinyal" %}</li>
+  <li><span class="skor skor1">1</span> {% translate "satu sektor bersinyal" %}</li>
+  <li><span class="skor skor2">2</span> {% translate "perlu ditinjau" %}</li>
+  <li><span class="skor skor3">3</span> {% translate "prioritas" %}</li>
+</ul>
+<p>{% translate "Jumlah sektor bersinyal (0 sampai 3) adalah hasil penyaringan, bukan diagnosis, dan keputusan tetap pada analis. Minggu tanpa laporan tidak dihitung sebagai nol; lihat Kualitas data (tab Kelengkapan pelapor)." %}</p>
+<div class="pub-contoh pub-contoh-tengah" aria-label="{% translate "Contoh sektor bersinyal" %}">
+  <div class="pub-contoh-judul"><b>{% translate "Contoh" %}</b><span class="tag">{% translate "ilustrasi, bukan data nyata" %}</span></div>
+  <div class="pub-contoh-sel"><span class="skor skor2">2</span><div><b>{% translate "Perlu ditinjau" %}</b><div class="muted">{% translate "satu kab/kota pada satu minggu ISO" %}</div></div></div>
+  <div class="pub-contoh-lapis"><span class="lap on m">M</span> {% translate "Manusia aktif" %}</div>
+  <div class="pub-contoh-lapis"><span class="lap h">H</span> {% translate "Hewan tidak aktif" %}</div>
+  <div class="pub-contoh-lapis"><span class="lap on e">L</span> {% translate "Lingkungan aktif" %}</div>
+</div>
+</section>
+
+<section class="metode-bagian" id="definisi-operasional">
+<h2>{% translate "Definisi operasional dan sumbernya" %}</h2>
+<p>{% translate "Setiap aturan di bawah dipakai menentukan sinyal. Statusnya menyatakan asal definisi:" %} <span class="tag status-resmi">{% translate "Resmi" %}</span> {% translate "dikutip dari dokumen resmi," %} <span class="tag status-adaptasi">{% translate "Adaptasi" %}</span> {% translate "aturan resmi pada data yang berbeda," %} <span class="tag status-rancangan">{% translate "Rancangan SINYAL" %}</span> {% translate "rancangan sendiri yang belum ditinjau pakar dan bukan kriteria Kemenkes atau WHO. Kode aturan juga tertera pada alasan setiap sinyal." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Kode" %}</th><th>{% translate "Sektor" %}</th><th>{% translate "Definisi dan parameter" %}</th><th>Status</th><th>{% translate "Jenis sinyal" %}</th><th>{% translate "Sumber" %}</th><th>{% translate "Keterbatasan" %}</th></tr>
+{% for a in aturan %}<tr id="aturan-{{ a.kode }}"><td><b>{{ a.kode }}</b></td><td>{{ a.sektor|capfirst }}</td><td><b>{{ a.nama }}.</b> {{ a.definisi }}</td>
+<td><span class="tag status-{{ a.status }}">{{ a.label_status }}</span></td><td class="kecil"><span class="jenis jenis-{{ a.jenis }}">{{ a.label_jenis }}</span></td><td class="kecil">{{ a.sumber }}</td><td class="kecil muted">{{ a.catatan }}</td></tr>{% endfor %}</table></div>
+<details class="bagian-lipat" style="margin-top:14px"><summary><h3>{% translate "Rujukan resmi yang sudah dibaca tetapi belum dipakai (" %}{{ rujukan_belum|length }})</h3></summary>
+<p class="muted">{% translate "Aturan di bawah dikutip dari dokumen resmi, tetapi belum menentukan sinyal. Alasannya dicantumkan." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Kode" %}</th><th>{% translate "Definisi resmi" %}</th><th>{% translate "Sumber" %}</th><th>{% translate "Mengapa belum dipakai" %}</th></tr>
+{% for r in rujukan_belum %}<tr id="aturan-{{ r.kode }}"><td><b>{{ r.kode }}</b></td><td><b>{{ r.nama }}.</b> {{ r.definisi }}</td><td class="kecil">{{ r.sumber }}</td><td class="kecil muted">{{ r.alasan }}</td></tr>{% endfor %}</table></div></details>
+</section>
+
+<section class="metode-bagian" id="kamus">
+<h2>{% translate "Definisi sinyal kewaspadaan dan kamus indikator" %}</h2>
+<div class="kartu"><h3 style="margin-top:0">{% translate "Definisi menurut rujukan" %}</h3>
+<p><b>{{ definisi_sinyal.definisi }}</b></p><ul>
+<li>{{ definisi_sinyal.bukan }}</li><li>{{ definisi_sinyal.wajib }}</li><li>{{ definisi_sinyal.respons }}</li><li>{{ definisi_sinyal.indikator }}</li><li>{{ definisi_sinyal.klb }}</li></ul>
+<p class="muted kecil">{% translate "Sumber:" %} {{ definisi_sinyal.sumber }}</p><p>{{ definisi_sinyal.catatan }}</p>
+<h3 id="kesenjangan-rujukan">{% translate "Kesenjangan rujukan per sektor" %}</h3>
+<p>{% translate "M4 memakai acuan historis Permenkes 1501/2010, yang telah dicabut oleh" %} <a href="https://jdih.kemkes.go.id/documents/peraturan-menteri-kesehatan-nomor-1-tahun-2026">{% translate "Permenkes No. 1 Tahun 2026" %}</a>{% translate ". Penerapan M4 perlu ditinjau kembali sebelum dipakai sebagai dasar tindakan." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Sektor" %}</th><th>{% translate "Sudah bersumber rujukan" %}</th><th>{% translate "Belum" %}</th><th>{% translate "Dokumen yang dibutuhkan" %}</th></tr>
+{% for k in kesenjangan %}<tr><td><b>{{ k.sektor }}</b></td><td class="kecil">{{ k.bersumber }}</td><td class="kecil">{{ k.belum }}</td><td class="kecil">{{ k.dokumen }}</td></tr>{% endfor %}</table></div>
+<h3>{% translate "Empat jenis sinyal di SINYAL" %}</h3>
+<ul>{% for k, nama, ket in jenis_sinyal %}<li><span class="jenis jenis-{{ k }}">{{ nama }}</span> {{ ket }}</li>{% endfor %}</ul></div>
+<div class="kartu"><h3 style="margin-top:0">{% translate "Glosarium" %}</h3><dl class="pub-singkatan">{% for istilah, arti in glosarium %}<dt><b>{{ istilah }}</b></dt><dd>{{ arti }}</dd>{% endfor %}</dl></div>
+<div class="kartu"><h3 style="margin-top:0">{% translate "Kamus indikator" %} <span class="tag sementara">{% translate "Draf, belum matang" %}</span></h3>
+<p class="muted" style="margin-top:0">{% translate "Pengertian \"sinyal\" untuk tiap indikator, apa yang bukan artinya, dan pertanyaan yang masih terbuka sebelum pengertian itu dianggap matang. Belum ditinjau pakar." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Sektor" %}</th><th>{% translate "Indikator" %}</th><th>{% translate "Sinyal berarti" %}</th><th>{% translate "Bukan berarti" %}</th><th>{% translate "Aturan" %}</th><th>{% translate "Masih terbuka" %}</th></tr>
+{% for e in kamus %}<tr><td>{{ e.sektor|capfirst }}</td><td><b>{{ e.indikator }}</b><div class="muted kecil">{{ e.satuan }}{% translate ". Sumber:" %} {{ e.sumber }}</div></td><td class="kecil">{{ e.sinyal }}</td><td class="kecil muted">{{ e.bukan }}</td>
+<td>{% for k in e.aturan %}<a href="#aturan-{{ k }}">{{ k }}</a> {% empty %}–{% endfor %}</td><td class="kecil"><ul class="alasan">{% for t in e.terbuka %}<li>{{ t }}</li>{% endfor %}</ul></td></tr>{% endfor %}</table></div></div>
+</section>
+
+<section class="metode-bagian" id="prakiraan-ringkas"><h2>{% translate "Prakiraan" %} <span class="eksp">{% translate "Eksperimental" %}</span></h2>
+<p>{% translate "Prakiraan beberapa minggu ke depan dari model sederhana, selalu berlabel eksperimental, tidak memengaruhi sektor bersinyal, dan hanya ditampilkan bila lolos uji. Protokol, metode, hasil uji, dan rujukannya ada di" %} <a href="{% url 'prakiraan' %}">{% translate "halaman Prakiraan" %}</a>.</p></section>
+
+<details class="kartu bagian-lipat"><summary><h2>{% translate "Rincian lain" %}</h2></summary>
+<p><b>{% translate "Kejadian hewan bulanan" %}</b> {% translate "(laporan situasi Ditjen PKH/iSIKHNAS): satu kejadian kab/kota pada bulan B menjadi jendela kejadian yang mencakup semua minggu ISO yang beririsan dengan bulan B (jumlah tidak dibagi ke minggu). Jendela ±" %}{{ t.JENDELA_HEWAN_MINGGU }} {% translate "minggu dan aturan tetangga tetap berlaku. Hanya penyakit" %} <b>{{ relevan|join:", " }}</b> {% translate "yang mengaktifkan sektor hewan (pengaturan" %} <code>PENYAKIT_HEWAN_RELEVAN</code>{% translate "); penyakit lain ditampilkan sebagai informasi." %}</p>
+<p><b>{% translate "Konteks nasional" %}</b>{% translate ": positivitas influenza nasional (WHO FluNet) di atas rata-rata + 2 SD minggu yang sama ±2 minggu pada tahun-tahun sebelumnya ditampilkan pada sel atau sinyal sebagai konteks." %}
+{% if konteks_masuk_skor %}{% translate "Saat ini" %} <b>{% translate "dihitung" %}</b> {% translate "sebagai tambahan sektor bersinyal (+1, maksimal 3;" %} <code>KONTEKS_MASUK_SKOR=1</code>).{% else %}{% translate "Saat ini" %} <b>{% translate "tidak" %}</b> {% translate "dihitung sebagai sektor bersinyal (ubah dengan" %} <code>KONTEKS_MASUK_SKOR=1</code>).{% endif %}
+{% translate "Data nasional dan provinsi (WHO FluID/FluNet, SKDR PDF) tidak pernah dipecah ke sel kab/kota." %}</p>
+<p><b>{% translate "Mode data" %}</b> {% translate "(pilihan di bilah atas bila tersedia):" %} <i>{% translate "Publik asli" %}</i> {% translate "adalah semua data non-sintetis (sumber publik dan unggahan asli)," %} <i>{% translate "Sintetis" %}</i> {% translate "adalah data contoh, dan" %} <i>{% translate "Gabungan" %}</i> {% translate "adalah keduanya (seri sintetis diberi label [sintetis]). Sinyal dihitung terpisah per mode." %}</p>
+{% if ada_sintetis %}<p class="muted kecil">{% translate "Catatan: data contoh sintetis hasil generator (untuk uji coba) juga dimuat dan hanya tampil pada mode" %} <i>{% translate "Sintetis" %}</i> {% translate "atau" %} <i>{% translate "Gabungan" %}</i>{% translate ". Itu bukan data surveilans nyata." %}</p>{% endif %}
+</details>
+
+<div class="kartu"><h2 style="margin-top:0">{% translate "Sumber data publik dan lisensi" %}</h2>
+<table class="rapat"><tr><th>{% translate "Sumber" %}</th><th>{% translate "Sitasi" %}</th><th>{% translate "Lisensi / syarat" %}</th></tr>
+{% for k, v in sitasi.items %}<tr><td><code>{{ k }}</code></td><td class="kecil">{{ v }}</td><td class="kecil">{% for kk, l in lisensi.items %}{% if kk == k %}{{ l }}{% endif %}{% endfor %}</td></tr>{% endfor %}</table>
+<p class="muted kecil">{% translate "Batas kab/kota: geoBoundaries gbOpen IDN ADM2 (BPS/WFP/OCHA ROAP, 2020; CC BY 3.0 IGO), disederhanakan; kode dan nama Kemendagri (Kepmendagri 300.2.2-2138/2025, via github.com/cahyadsn/wilayah, MIT). Bukan batas resmi." %}</p></div>
+{% endblock %}

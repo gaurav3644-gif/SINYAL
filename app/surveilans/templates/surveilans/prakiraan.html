@@ -1,0 +1,132 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% load static %}{% get_current_language as language %}{% block judul %}{% translate "Prakiraan" %}{% endblock %}
+{% block head %}{% include "surveilans/_grafik.html" %}<link rel="stylesheet" href="{% static 'vendor/leaflet.css' %}"><script src="{% static 'vendor/leaflet.js' %}"></script><link rel="stylesheet" href="{% static 'surveilans/prakiraan-map.css' %}">{% endblock %}
+{% block isi %}
+<h1>{% translate "Peta sinyal" %}</h1>
+{% include "surveilans/_tab_peta.html" with tab="prakiraan" %}
+<p class="sub">{% translate "Perkiraan beberapa minggu ke depan dari model sederhana, lengkap dengan rentang kemungkinannya. Prakiraan" %} <b>{% translate "bukan sinyal" %}</b>{% translate ", tidak memengaruhi sektor bersinyal, dan hanya ditampilkan bila modelnya lolos uji. Hasilnya belum ditinjau pakar." %}</p>
+<section class="kartu regional-picker" aria-labelledby="regional-title">
+  <div class="regional-heading"><div><h2 id="regional-title">{% if language == "en" %}Explore forecasts by region{% else %}Jelajahi prakiraan menurut wilayah{% endif %}</h2>
+    <p class="muted kecil">{% if language == "en" %}Select a province on the map. The charts below show its available observations and any forecast that passed evaluation.{% else %}Pilih provinsi pada peta. Grafik di bawah menampilkan data amatan dan prakiraan yang lolos evaluasi, bila tersedia.{% endif %}</p></div>
+    <div class="regional-actions"><button class="btn sek" type="button" id="regional-national">{% if language == "en" %}All Indonesia{% else %}Seluruh Indonesia{% endif %}</button>
+      <label for="regional-select">{% if language == "en" %}Province{% else %}Provinsi{% endif %}</label>
+      <select id="regional-select"><option value="">{% if language == "en" %}Choose a province{% else %}Pilih provinsi{% endif %}</option>{% for item in daerah %}<option value="{{ item.kode }}">{{ item.nama }}</option>{% endfor %}</select>
+    </div>
+  </div>
+  <div id="regional-map" role="region" aria-label="{% if language == 'en' %}Map of Indonesian provinces{% else %}Peta provinsi di Indonesia{% endif %}"></div>
+  <p class="muted kecil regional-help">{% if language == "en" %}Map boundaries represent districts and cities. Clicking one selects its province.{% else %}Batas pada peta menunjukkan kabupaten dan kota. Klik salah satunya untuk memilih provinsinya.{% endif %}</p>
+</section>
+<section class="kartu" id="regional-result" hidden aria-live="polite">
+  <h2 id="regional-name"></h2>
+  <p id="regional-status" class="muted"></p>
+  <div id="grafik-prov" style="height:340px"></div>
+  <p class="muted kecil" id="regional-source"></p>
+</section>
+<div id="national-forecast">
+{% if panel %}<div class="kartu"><h2 style="margin-top:0">{% translate "Prakiraan ILI dan SARI nasional" %}</h2>
+<div id="grafik-prakiraan" style="height:340px"></div>
+{% for f in panel.prakiraan_list %}<p class="kecil muted" style="margin:6px 0 0"><span class="eksp">{% translate "Eksperimental" %}</span> {{ f.target }}: model <b>{{ f.nama }}</b>, horizon {{ f.horizon|join:", " }} {% translate "minggu setelah" %} {{ f.batas }}{% translate ". Lolos uji protokol" %} {{ f.versi }} (WIS {{ f.wis_relatif|floatformat:2 }} {% translate "terhadap pembanding terberat; cakupan interval 80%" %} {{ f.cakupan80|floatformat:2 }}).</p>{% empty %}<p class="muted">{% translate "Belum ada model yang lolos uji untuk data terbaru, jadi tidak ada prakiraan yang ditampilkan." %}</p>{% endfor %}
+<p class="muted kecil">{% translate "Pita gelap = interval 50%, pita terang = interval 80%. Horizon yang tidak berurutan digambar terpisah. Data nasional WHO FluID; bukan prakiraan untuk kab/kota." %}</p></div>
+{{ panel|json_script:"panel-data" }}
+{% endif %}
+{% if panel %}<div class="kartu" id="kartu-uji"><h2 style="margin-top:0">{% translate "Prakiraan vs kejadian (uji retrospektif)" %}</h2>
+<p class="muted kecil" style="margin-top:0">{% translate "Untuk tiap minggu, garis putus-putus menunjukkan apa yang akan diprakirakan model sekian minggu sebelumnya, hanya dengan data sampai saat itu. Bandingkan dengan garis kejadian." %}</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap">
+<label>{% translate "Sasaran" %}<select id="uji-sasaran"><option value="nasional_ili">{% translate "ILI nasional" %}</option><option value="nasional_sari">{% translate "SARI nasional" %}</option></select></label>
+<label>{% translate "Diprakirakan berapa minggu sebelumnya" %}<select id="uji-h">{% for h in prakiraan.uji.HORIZON %}<option value="{{ h }}">{{ h }} {% translate "minggu" %}</option>{% endfor %}</select></label></div>
+<p id="uji-status" class="kecil" style="margin:8px 0 0"></p>
+<div id="grafik-uji" style="height:360px"></div>
+<div class="tabel-gulir"><table class="tabel-aturan" id="uji-tabel"></table></div>
+<p class="muted kecil">{% translate "Keterbatasan: memakai angka akhir setelah revisi dan laporan terlambat, bukan angka yang tersedia saat itu, sehingga akurasi nyata kemungkinan lebih rendah. Model dipilih dari uji pada dua tahun yang sama, sehingga angka dua tahun terakhir cenderung optimistis. \"Semua riwayat\" mencakup masa pandemi. Ini bukan nowcasting." %}</p></div>
+{% endif %}
+</div>
+<section class="kartu" id="isi-prakiraan">
+{% include "surveilans/_prakiraan_isi.html" %}
+</section>
+{% endblock %}
+{% block skrip %}<script>
+(() => {
+  const english = document.documentElement.lang === 'en';
+  const selector = document.getElementById('regional-select');
+  const result = document.getElementById('regional-result');
+  const national = document.getElementById('national-forecast');
+  const status = document.getElementById('regional-status');
+  const source = document.getElementById('regional-source');
+  const valid = new Set([...selector.options].map(o => o.value).filter(Boolean));
+  const map = L.map('regional-map', {scrollWheelZoom:false, zoomSnap:.25}).setView([-2.5,118],5);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  map.attributionControl.addAttribution('geoBoundaries (CC BY 3.0 IGO)');
+  let polygons, selected = '', pending = 0;
+  function draw(feature) {
+    const code = feature.properties.kode.slice(0,2);
+    const active = code === selected;
+    return {color: active ? '#1261d9' : '#8096b5', weight:active ? 1.4 : .45,
+      fillColor:active ? '#68a7ed' : valid.has(code) ? '#d6e9fa' : '#edf1f6',
+      fillOpacity:active ? .9 : .83};
+  }
+  function showNational() {
+    ++pending; selected=''; selector.value=''; result.hidden=true; national.hidden=false;
+    if(polygons) polygons.setStyle(draw);
+    history.replaceState(null,'',location.pathname);
+  }
+  async function choose(code) {
+    if(!valid.has(code)) return;
+    selected=code; selector.value=code; national.hidden=true; result.hidden=false;
+    document.getElementById('regional-name').textContent=selector.selectedOptions[0].textContent;
+    status.textContent=english ? 'Loading regional data…' : 'Memuat data wilayah…';
+    source.textContent='';
+    SinyalCharts.clear('grafik-prov');
+    if(polygons) polygons.setStyle(draw);
+    history.replaceState(null,'',location.pathname+'?provinsi='+encodeURIComponent(code));
+    const request=++pending;
+    try {
+      const response=await fetch('{% url 'prakiraan' %}provinsi/'+encodeURIComponent(code)+'/');
+      if(!response.ok) throw Error(response.status);
+      const data=await response.json();
+      if(request!==pending) return;
+      const forecasts=data.prakiraan || {};
+      data.tren.prakiraan=forecasts;
+      SinyalCharts.province(data.tren);
+      const names=Object.keys(forecasts).map(k=>k==='skdr_ili'?'ILI':'pneumonia');
+      status.textContent=names.length
+        ? (english?'Evaluated regional forecast available for ':'Prakiraan wilayah yang lolos evaluasi tersedia untuk ')+names.join(', ')+'.'
+        : (english?'No regional forecast has passed evaluation for this province yet. The chart shows observed SKDR reports only.':'Belum ada prakiraan wilayah yang lolos evaluasi untuk provinsi ini. Grafik hanya menampilkan data amatan SKDR.');
+      source.textContent=english?'Province-level SKDR data. These values are separate from the national WHO FluID forecasts.':'Data SKDR tingkat provinsi. Nilai ini terpisah dari prakiraan nasional WHO FluID.';
+    } catch(error) {
+      if(request===pending) status.textContent=english?'Regional data could not be loaded.':'Data wilayah tidak dapat dimuat.';
+    }
+  }
+  document.getElementById('regional-national').addEventListener('click',showNational);
+  selector.addEventListener('change',()=>selector.value?choose(selector.value):showNational());
+  fetch('{% url 'api_geo' %}').then(response=>response.json()).then(geo=>{
+    polygons=L.geoJSON(geo,{style:draw,onEachFeature:(feature,layer)=>{
+      const code=feature.properties.kode.slice(0,2);
+      layer.bindTooltip(feature.properties.provinsi || feature.properties.nama,{sticky:true});
+      if(valid.has(code)) layer.on('click',()=>choose(code));
+    }}).addTo(map);
+    map.fitBounds(polygons.getBounds(),{padding:[12,12]});
+    if(selected) polygons.setStyle(draw);
+  }).catch(()=>{document.getElementById('regional-map').textContent=english?'Map unavailable. Use the province list above.':'Peta tidak tersedia. Gunakan daftar provinsi di atas.'});
+  const requested=new URLSearchParams(location.search).get('provinsi');
+  if(requested && valid.has(requested)) choose(requested);
+})();
+</script>{% if panel %}<script>
+const P=JSON.parse(document.getElementById('panel-data').textContent);
+SinyalCharts.national('grafik-prakiraan',P);
+(function(){
+  const sas=document.getElementById('uji-sasaran'),hor=document.getElementById('uji-h'),st=document.getElementById('uji-status'),tb=document.getElementById('uji-tabel');
+  const baris=[['{% translate "Jumlah minggu diuji" %}','n',''],['{% translate "Rata-rata meleset (kasus per minggu)" %}','mae',''],['{% translate "Rata-rata meleset terhadap rata-rata kejadian" %}','mae_persen','%'],
+    ['{% translate "Kecenderungan (positif = terlalu tinggi)" %}','bias',''],['{% translate "Kejadian di dalam interval 80% (ideal 80%)" %}','cakupan80','%'],['{% translate "Kejadian di dalam interval 50% (ideal 50%)" %}','cakupan50','%'],['{% translate "Galat dibanding cara paling sederhana (di bawah 1 = lebih baik)" %}','wis_relatif','']];
+  let latest=0;
+  async function muat(){
+    const current=++latest;
+    st.textContent='{% translate "Menghitung…" %}';tb.innerHTML='';
+    let d;try{const r=await fetch("{% url 'prakiraan_uji' %}?sasaran="+sas.value+"&h="+hor.value);d=await r.json();if(current!==latest)return;if(!r.ok)throw new Error(d.galat);}catch(e){if(current!==latest)return;st.textContent=e.message||'{% translate "Gagal memuat." %}';SinyalCharts.clear('grafik-uji');return;}
+    st.textContent='Model: '+d.model+'. '+(d.lolos?'{% translate "Horizon ini lolos uji dan ditampilkan sebagai prakiraan." %}':'{% translate "Horizon ini TIDAK lolos uji; ditampilkan di sini hanya untuk dinilai." %}');
+    SinyalCharts.hindcast(d);
+    const isi=(r,k,u)=>r&&r[k]!==null?r[k]+u:'–';
+    tb.innerHTML='<tr><th>{% translate "Ukuran" %}</th><th>{% translate "2 tahun terakhir" %}</th><th>{% translate "Semua riwayat" %}</th></tr>'+baris.map(([j,k,u])=>'<tr><td>'+j+'</td><td>'+isi(d.dua_tahun,k,u)+'</td><td>'+isi(d.semua,k,u)+'</td></tr>').join('')
+      +'<tr><td class="kecil muted">{% translate "Cara sederhana pembanding terberat" %}</td><td class="kecil muted">'+(d.dua_tahun&&d.dua_tahun.pembanding||'–')+'</td><td class="kecil muted">'+(d.semua&&d.semua.pembanding||'–')+'</td></tr>';
+  }
+  sas.onchange=muat;hor.onchange=muat;muat();
+})();
+</script>{% endif %}{% endblock %}

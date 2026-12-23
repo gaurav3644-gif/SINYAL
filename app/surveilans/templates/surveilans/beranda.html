@@ -1,0 +1,150 @@
+{% extends "surveilans/base.html" %}{% load i18n %}
+{% load static %}
+{% block judul %}{% translate "Beranda" %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'surveilans/beranda.css' %}">
+<script defer src="{% static 'vendor/alpine-3.14.9.min.js' %}"></script>
+{% endblock %}
+{% block isi %}
+{% static 'vendor/lucide-home.svg' as icons %}
+<div class="home" id="beranda">
+  {% if not user.is_authenticated %}
+  <header class="home-bar frame" x-data="{ menu: false }" @keydown.escape="menu = false; $refs.toggle.focus()" @click.outside="menu = false">
+    <a class="wordmark" href="#beranda"><svg aria-hidden="true"><use href="#logo"/></svg>SINYAL</a>
+    <button class="toggle" x-ref="toggle" aria-label="{% translate "Menu navigasi" %}" aria-controls="home-links" :aria-expanded="menu" @click="menu = !menu">
+      <svg aria-hidden="true"><use href="{{ icons }}#menu"/></svg><svg aria-hidden="true"><use href="{{ icons }}#x"/></svg>
+    </button>
+    <nav id="home-links" aria-label="{% translate "Navigasi beranda" %}" :class="{ expanded: menu }" @click="menu = false">
+      <a href="#beranda">{% translate "Beranda" %}</a>
+      <a href="#sektor">{% translate "Sektor pemantauan" %}</a>
+      <a href="#cara">{% translate "Cara kerja" %}</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    {% include "surveilans/_language.html" %}
+    <a class="action" href="{% url 'login' %}"><svg aria-hidden="true"><use href="{{ icons }}#log-in"/></svg> {% translate "Masuk" %}</a>
+  </header>
+  {% endif %}
+
+  <section class="landscape" aria-labelledby="headline">
+    <div class="frame intro">
+      <div class="copy">
+        <div class="badge"><svg aria-hidden="true"><use href="{{ icons }}#activity"/></svg> {% translate "Sistem Kewaspadaan Dini One Health" %}</div>
+        <h1 id="headline">{% translate "Deteksi dini." %}<br><span>{% translate "Respons terpadu." %}</span></h1>
+        <p>{% translate "SINYAL menghubungkan data kesehatan manusia, hewan, dan lingkungan untuk mengenali risiko lebih awal dan mengoordinasikan tindak lanjut lintas sektor." %}</p>
+        <div class="actions">
+          {% if user.is_authenticated %}
+          <a class="action" href="{% url 'peta' %}">{% translate "Buka dasbor" %} <svg aria-hidden="true"><use href="{{ icons }}#arrow-right"/></svg></a>
+          {% else %}
+          <a class="action" href="{% url 'login' %}">{% translate "Masuk ke dasbor" %} <svg aria-hidden="true"><use href="{{ icons }}#arrow-right"/></svg></a>
+          {% endif %}
+          <a class="action secondary" href="#cara"><svg aria-hidden="true"><use href="{{ icons }}#circle-arrow-down"/></svg> {% translate "Lihat cara kerja" %}</a>
+        </div>
+      </div>
+      <div class="network" aria-label="{% translate "Jelajahi tiga sektor" %}" x-data>
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 57 15 L 11 65 L 85 89 Z" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <a class="pin manusia" href="#manusia" @click="document.getElementById('manusia').open = true"><span><svg aria-hidden="true"><use href="{{ icons }}#heart-pulse"/></svg> {% translate "Manusia" %}</span></a>
+        <a class="pin hewan" href="#hewan" @click="document.getElementById('hewan').open = true"><span><svg aria-hidden="true"><use href="{{ icons }}#paw-print"/></svg> {% translate "Hewan" %}</span></a>
+        <a class="pin lingkungan" href="#lingkungan" @click="document.getElementById('lingkungan').open = true"><span><svg aria-hidden="true"><use href="{{ icons }}#leaf"/></svg> {% translate "Lingkungan" %}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame sectors" id="sektor">
+    <h2>{% translate "Tiga sektor pemantauan" %}</h2>
+    <div class="sector-grid">
+      <details class="manusia" id="manusia">
+        <summary>
+          <span class="tile"><svg aria-hidden="true"><use href="{{ icons }}#heart-pulse"/></svg></span>
+          <strong>{% translate "Kesehatan manusia" %}</strong>
+          <svg aria-hidden="true"><use href="{{ icons }}#plus"/></svg>
+          <span class="description">{% translate "Tren penyakit mirip influenza (ILI) dan infeksi saluran pernapasan akut berat (SARI)." %}</span>
+        </summary>
+        <p>{% translate "SINYAL membandingkan jumlah kasus mingguan dengan pola musiman setempat. Minggu tanpa laporan tetap ditandai sebagai data kosong." %}</p>
+      </details>
+      <details class="hewan" id="hewan">
+        <summary>
+          <span class="tile"><svg aria-hidden="true"><use href="{{ icons }}#paw-print"/></svg></span>
+          <strong>{% translate "Kesehatan hewan" %}</strong>
+          <svg aria-hidden="true"><use href="{{ icons }}#plus"/></svg>
+          <span class="description">{% translate "Laporan kematian mendadak dan hasil laboratorium positif pada hewan." %}</span>
+        </summary>
+        <p>{% translate "Analis juga melihat kejadian di kabupaten atau kota tetangga dan waktu kejadiannya untuk menilai kaitan antarwilayah." %}</p>
+      </details>
+      <details class="lingkungan" id="lingkungan">
+        <summary>
+          <span class="tile"><svg aria-hidden="true"><use href="{{ icons }}#leaf"/></svg></span>
+          <strong>{% translate "Lingkungan" %}</strong>
+          <svg aria-hidden="true"><use href="{{ icons }}#plus"/></svg>
+          <span class="description">{% translate "Perubahan curah hujan dan suhu udara dibandingkan dengan pola lokal." %}</span>
+        </summary>
+        <p>{% translate "SINYAL menandai nilai yang jauh di atas atau di bawah kondisi biasanya. Analis dapat memeriksa kapan perubahan itu terjadi terhadap kenaikan kasus." %}</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="cara" class="process">
+    <div class="frame">
+      <div><span class="overline">{% translate "Cara kerja" %}</span><h2>{% translate "Dari data hingga" %} <br>{% translate "tindak lanjut" %}</h2></div>
+      <div>
+        <details name="langkah" open>
+          <summary><img src="{% static 'surveilans/img/cara/01-sumber.webp' %}" width="42" height="42" loading="lazy" alt="">{% translate "Pengumpulan data" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+          <p>{% translate "Data dari sumber publik dan unggahan instansi disusun menurut wilayah dan periode pelaporan." %}</p>
+        </details>
+        <details name="langkah">
+          <summary><img src="{% static 'surveilans/img/cara/02-validasi.webp' %}" width="42" height="42" loading="lazy" alt="">{% translate "Validasi laporan" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+          <p>{% translate "Sistem memeriksa kolom, kode wilayah, periode, dan nilai sebelum menyimpan laporan." %}</p>
+        </details>
+        <details name="langkah">
+          <summary><img src="{% static 'surveilans/img/cara/03-triangulasi.webp' %}" width="42" height="42" loading="lazy" alt="">{% translate "Triangulasi sinyal" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+          <p>{% translate "SINYAL menandai kabupaten atau kota untuk ditinjau ketika sedikitnya dua sektor menunjukkan sinyal pada minggu yang sama." %}</p>
+        </details>
+        <details name="langkah">
+          <summary><img src="{% static 'surveilans/img/cara/04-tinjauan.webp' %}" width="42" height="42" loading="lazy" alt="">{% translate "Tinjauan dan koordinasi" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+          <p>{% translate "Analis memeriksa kelengkapan data dan alasan setiap sinyal, lalu mencatat keputusan dan mengoordinasikan tindak lanjut." %}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="frame questions">
+    <div><span class="overline">FAQ</span><h2>{% translate "Pertanyaan umum" %}</h2></div>
+    <div>
+      <details>
+        <summary>{% translate "Apakah sinyal berarti sudah terjadi wabah?" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+        <p>{% translate "Sinyal menunjukkan bahwa suatu indikator melewati ambang pemantauan. Analis perlu memverifikasi temuan sebelum menentukan tindakan." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Seberapa sering data diperbarui?" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+        <p>{% translate "Peta menampilkan data per minggu ISO. Waktu pembaruan berbeda untuk setiap sumber. Periksa tanggal pelaporan yang tertera di dasbor." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Apakah SINYAL menampilkan data pribadi?" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+        <p>{% translate "Dasbor menyajikan data agregat per kabupaten atau kota dan minggu, tanpa identitas pasien." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Bagaimana cara mendapatkan akses?" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+        <p>{% translate "Pilih Masuk, lalu Daftar untuk membuat akun. Administrator instansi Anda perlu mengaktifkan akun sebelum Anda dapat membuka dasbor." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Apa arti istilah dalam dasbor?" %}<svg aria-hidden="true"><use href="{{ icons }}#chevron-down"/></svg></summary>
+        <p>{% translate "ILI berarti penyakit mirip influenza dan SARI berarti infeksi saluran pernapasan akut berat. SKDR adalah Sistem Kewaspadaan Dini dan Respons. iSIKHNAS adalah Sistem Informasi Kesehatan Hewan Nasional. Satu sel mewakili satu kabupaten atau kota pada satu minggu ISO." %}</p>
+      </details>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block footer_credit %}
+<div class="home-credit">
+  <div class="home-credit-inner">
+    <div class="home-credit-heading">
+      <span class="home-credit-label">{% translate "Dibuat dan dikelola oleh" %}</span>
+      <img src="{% static 'surveilans/img/pitensor_logo_green.svg' %}" width="104" height="28" alt="PiTensor">
+    </div>
+    {% get_current_language as credit_language %}
+    <p>{% if credit_language == "en" %}PiTensor supports the design, development, and ongoing operation of SINYAL.{% else %}PiTensor mendukung perancangan, pengembangan, dan pengelolaan SINYAL secara berkelanjutan.{% endif %}</p>
+  </div>
+</div>
+{% endblock %}

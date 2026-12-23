@@ -1,0 +1,62 @@
+# Konfigurasi produksi (belum diuji di box prototipe karena Docker tidak tersedia di sana).
+# Pakai: cp .env.example .env && (isi) && docker compose up -d --build
+#        docker compose exec web python manage.py migrate
+#        docker compose exec web python manage.py muat_wilayah
+#        docker compose exec web python manage.py createsuperuser
+# collectstatic dijalankan otomatis oleh deploy/entrypoint.sh setiap container web start.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 5
+  web:
+    build: .
+    env_file: .env
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+    expose: ["8000"]
+    environment:
+      DJANGO_MEDIA_ROOT: /app/media_privat
+    volumes:
+      - static:/app/staticfiles
+      - media:/app/media_privat   # file asli unggahan format bebas (privat, persisten)
+  # Setiap Senin 06:00 WIB: hitung ulang skor; bila KONEKTOR_PUBLIK=1 di .env, tarik data publik dulu
+  # (WHO, PKH, NASA POWER, CHIRPS v3, SKDR PDF). Bawaan 0 sampai izin tertulis PHEOC & Ditjen PKH didapat.
+  # Kegagalan satu konektor tidak menghentikan yang lain. (Alternatif ringan pengganti Celery beat.)
+  scheduler:
+    build: .
+    env_file: .env
+    depends_on: [web]
+    restart: unless-stopped
+    environment:
+      COLLECTSTATIC: "0"   # hanya layanan web yang memperbarui volume statis
+      DJANGO_MEDIA_ROOT: /app/media_privat
+    volumes:
+      - media:/app/media_privat   # arsip berkas asli sumber publik (SHA-256) ikut persisten
+    command: >
+      sh -c 'while true; do
+        if [ "$$(TZ=Asia/Jakarta date +%u%H)" = "106" ]; then
+          if [ "$${KONEKTOR_PUBLIK:-0}" = "1" ]; then python manage.py tarik_data_publik --pemicu jadwal || true;
+          else python manage.py hitung_skor; fi;
+          if [ "$${RINGKASAN_EMAIL:-0}" = "1" ]; then python manage.py kirim_ringkasan --kirim || true; fi;
+          sleep 3600; fi;
+        sleep 600; done'
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on: [web]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static:/static:ro
+      - ./deploy/certs:/etc/nginx/certs:ro   # sertifikat TLS (mis. dari Let's Encrypt / CA BRIN)
+    restart: unless-stopped
+volumes:
+  pgdata:
+  static:
+  media:

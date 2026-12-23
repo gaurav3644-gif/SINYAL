@@ -1,0 +1,37 @@
+# Override untuk VPS demo: ganti Nginx (butuh sertifikat manual) dengan Caddy (HTTPS otomatis),
+# dan simpan file asli unggahan di volume persisten.
+# Dipakai otomatis bila .env berisi:
+#   COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.caddy.yml
+# Path relatif di file ini dihitung dari folder proyek (lokasi docker-compose.yml).
+services:
+  web:
+    environment:
+      DJANGO_MEDIA_ROOT: /app/media_privat
+    volumes:
+      - media:/app/media_privat
+
+  # Nginx bawaan dinonaktifkan (hanya jalan bila profil "nginx-manual" diaktifkan).
+  nginx:
+    profiles: ["nginx-manual"]
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on: [web]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?isi DOMAIN di .env, mis. onehealth.contoh.id}
+      ACME_EMAIL: ${ACME_EMAIL:?isi ACME_EMAIL di .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/static:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  media:
+  caddy_data:
+  caddy_config:

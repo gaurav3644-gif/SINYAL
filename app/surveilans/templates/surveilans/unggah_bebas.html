@@ -1,0 +1,21 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Unggah format bebas" %}{% endblock %}
+{% block isi %}
+<p class="kecil"><a href="{% url 'unggah' %}">{% translate "← Unggah dengan templat" %}</a></p>
+<h1>{% translate "Unggah format bebas" %}</h1>
+<p class="sub">{% translate "Unggah ekspor/rekap apa adanya: CSV atau Excel (.xlsx/.xls), boleh ada judul di atas tabel, header bertingkat, sel gabungan, baris total, format per laporan (panjang) atau minggu sebagai kolom (lebar). Kolom dipetakan otomatis dengan aturan (kamus sinonim + kemiripan teks + pola isi) — tanpa AI. Anda meninjau dan mengoreksi pemetaan sebelum data divalidasi." %}</p>
+<div class="grid2" style="grid-template-columns:460px 1fr">
+<div class="kartu"><h2 style="margin-top:0">{% translate "Pilih file" %}</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<p><label>{% translate "File (maks. 10 MB)" %}<br><input type="file" name="file" accept=".csv,.txt,.xlsx,.xlsm,.xls" required></label></p>
+<p><label>{% translate "Sumber data" %}<br><select name="sumber" style="width:100%"><option value="otomatis">{% translate "Otomatis (tebak dari kolom)" %}</option>
+{% for k, s in sumber.items %}<option value="{{ k }}">{{ s.nama }}</option>{% endfor %}</select></label></p>
+<p><label>{% translate "Tahun bawaan (opsional, bila tahun tidak ada di file)" %}<br><input type="text" name="tahun_default" inputmode="numeric" placeholder="{% translate "mis. 2026" %}" style="width:120px"></label></p>
+<button class="btn">{% translate "Unggah dan analisis" %}</button></form>
+<p class="muted">{% translate "File asli disimpan (privat, dengan hash SHA-256) agar dapat diproses ulang bila pemetaan dikoreksi. Kolom yang tampak berisi data pribadi tidak pernah diimpor; sebaiknya minta ekspor agregat." %}</p></div>
+<div class="kartu"><h2 style="margin-top:0">{% translate "Riwayat file format bebas" %}</h2>
+<table><tr><th>#</th><th>{% translate "Waktu" %}</th><th>File</th><th>{% translate "Oleh" %}</th><th>{% translate "Format dikenali" %}</th><th>Status</th></tr>
+{% for b in riwayat %}<tr><td><a href="{% url 'berkas_detail' b.pk %}">{{ b.pk }}</a></td><td class="kecil">{{ b.waktu|date:"d M Y H:i" }}</td>
+<td><a href="{% url 'berkas_detail' b.pk %}">{{ b.nama_file }}</a></td><td>{{ b.pengunggah.username|default:"-" }}</td>
+<td>{% if b.pemetaan_format %}<span class="tag simpan">{% translate "ya · dipakai" %} {{ b.pemetaan_format.jumlah_pakai }}×</span>{% else %}<span class="muted">{% translate "baru" %}</span>{% endif %}</td>
+<td>{{ b.get_status_display }}</td></tr>{% empty %}<tr><td colspan="6" class="muted">{% translate "Belum ada." %}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

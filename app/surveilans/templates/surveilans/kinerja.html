@@ -1,0 +1,19 @@
+{% extends "surveilans/base.html" %}{% load i18n %}{% block judul %}{% translate "Evaluasi surveilans" %}{% endblock %}
+{% block isi %}
+<h1>{% translate "Evaluasi surveilans" %}</h1>
+<p class="sub">{% translate "Dinilai menurut model logika surveilans One Health:" %} <b>{% translate "masukan" %}</b>, <b>{% translate "aktivitas" %}</b>, <b>{% translate "keluaran" %}</b>, <b>{% translate "hasil" %}</b>{% translate ", lalu" %} <b>{% translate "dampak" %}</b>{% translate ". Tiap indikator diberi status keterukuran. Yang belum bisa diukur ditulis apa adanya dan tidak diisi angka perkiraan, terutama pada dampak." %}</p>
+<ol class="rantai-logika">{% for t in tahap %}<li><a href="#{{ t.kode }}"><b>{% translate t.judul %}</b><span>{{ t.n_terukur }} {% translate "dari" %} {{ t.n_total }} {% translate "terukur" %}</span></a></li>{% endfor %}</ol>
+{% for t in tahap %}<section class="kartu" id="{{ t.kode }}"><h2 style="margin-top:0">{{ forloop.counter }}. {% translate t.judul %}</h2><p class="muted" style="margin-top:0">{% translate t.ket %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Indikator" %}</th><th>{% translate "Nilai" %}</th><th>Status</th><th>{% translate "Catatan" %}</th></tr>
+{% for i in t.indikator %}<tr><td><b>{% if i.tautan %}<a href="{% url i.tautan %}">{% translate i.nama %}</a>{% else %}{% translate i.nama %}{% endif %}</b></td><td>{{ i.nilai }}</td>
+<td><span class="kes kes-{% if i.status == 'terukur' %}baik{% elif i.status == 'sebagian' %}catatan{% else %}perhatian{% endif %}">{% translate i.status|capfirst %}</span></td>
+<td class="kecil muted">{{ i.catatan }}</td></tr>{% endfor %}</table></div></section>{% endfor %}
+<section class="kartu" id="keputusan"><h2 style="margin-top:0">{% translate "Pertanyaan keputusan" %}</h2><p class="muted" style="margin-top:0">{% translate "Data hanya berguna bila menjawab pertanyaan konkret. Berikut pertanyaan yang ingin dijawab tiap pemangku kepentingan dan halaman yang menjawabnya." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Pemangku kepentingan" %}</th><th>{% translate "Pertanyaan" %}</th><th>{% translate "Dijawab di" %}</th></tr>
+{% for siapa, tanya, url, nama in pertanyaan %}<tr><td><b>{% translate siapa %}</b></td><td>{% translate tanya %}</td><td><a href="{% url url %}">{% translate nama %}</a></td></tr>{% endfor %}</table></div></section>
+<section class="kartu" id="pemakaian"><h2 style="margin-top:0">{% translate "Pemakaian halaman (30 hari terakhir)" %}</h2><p class="muted" style="margin-top:0">{% translate "Jumlah kunjungan per halaman, anonim: tidak mencatat pengguna, alamat IP, maupun isi pencarian. Halaman dengan nol kunjungan adalah kandidat untuk digabung atau dihapus." %}</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Halaman" %}</th><th>{% translate "Kunjungan" %}</th></tr>{% for nama, n in pemakaian %}<tr><td>{% translate nama %}</td><td>{{ n }}</td></tr>{% endfor %}</table></div></section>
+<section class="kartu" id="saran"><h2 style="margin-top:0">{% translate "Saran narasumber dan status penerapan" %}</h2><p class="muted" style="margin-top:0">{% translate "Dari presentasi narasumber (HISP, Bluesquare, FAO, Frontiers). Status:" %} <b>{% translate "sudah" %}</b>, <b>{% translate "sebagian" %}</b>, <b>{% translate "rencana" %}</b>{% translate ", atau" %} <b>{% translate "belum" %}</b>.</p>
+<div class="tabel-gulir"><table class="tabel-aturan"><tr><th>{% translate "Saran" %}</th><th>Status</th><th>{% translate "Keadaan di SINYAL" %}</th></tr>
+{% for saran, status, ket in saran %}<tr><td>{% translate saran %}</td><td><span class="kes kes-{% if status == 'sudah' %}baik{% elif status == 'sebagian' or status == 'rencana' %}catatan{% else %}perhatian{% endif %}">{% translate status|capfirst %}</span></td><td class="kecil muted">{% translate ket %}</td></tr>{% endfor %}</table></div></section>
+{% endblock %}

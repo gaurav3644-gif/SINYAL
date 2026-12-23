@@ -1,0 +1,3385 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SINYAL\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"\"Metadata terverifikasi\" berarti judul, penulis, tahun, jurnal, volume, "
+"dan halaman sudah dicocokkan dengan Crossref atau situs penerbit pada "
+"tanggal itu. Isi tiap rujukan belum dibaca ulang untuk setiap klaim di kolom"
+" \"Dipakai untuk\". Ini alat bantu surveilans yang belum ditinjau pakar; "
+"bukan untuk keputusan klinis atau penetapan KLB."
+msgstr ""
+"Verified metadata means that the title, authors, year, journal, volume and "
+"page numbers were checked against Crossref or the publisher on the stated "
+"date. Individual claims have not all been rechecked against the full text. "
+"This surveillance tool awaits expert review. Do not use it to make clinical "
+"decisions or declare an outbreak."
+
+msgid "% flu positif"
+msgstr "Flu positivity"
+
+msgid "&lsaquo; Sebelumnya"
+msgstr "&lsaquo; Previous"
+
+msgid ""
+"(CSV). Aplikasi memetakan kolom, memvalidasi per baris, lalu menampilkan "
+"pratinjau sebelum diimpor. Tidak ada entri ulang oleh petugas lapangan."
+msgstr ""
+"(CSV). SINYAL maps columns, validates rows and shows a preview before "
+"import. Field staff do not need to re-enter data."
+
+msgid "(Windows portabel: jalankan"
+msgstr "(Windows portable version: run"
+
+msgid "(ada)"
+msgstr "(available)"
+
+msgid ""
+"(dapat diatur); penyakit lain informasi saja. Baris gabungan = sel sumber "
+"memuat beberapa kab/kota sekaligus; angka tidak dapat dibagi."
+msgstr ""
+"(configurable). Other diseases provide context only. Combined rows cover "
+"multiple districts or cities with inseparable totals."
+
+msgid "(dari judul:"
+msgstr "(from title:"
+
+msgid ""
+"(laporan situasi Ditjen PKH/iSIKHNAS): satu kejadian kab/kota pada bulan B "
+"menjadi jendela kejadian yang mencakup semua minggu ISO yang beririsan "
+"dengan bulan B (jumlah tidak dibagi ke minggu). Jendela ±"
+msgstr ""
+"(PKH/iSIKHNAS situation reports): an event covers every ISO week overlapping"
+" its calendar month. Counts are not divided among weeks. The ±"
+
+msgid "(maks jam)"
+msgstr "(hourly max)"
+
+msgid "(nonaktif)"
+msgstr "(inactive)"
+
+msgid "(pakai arsip)."
+msgstr "(use archives)."
+
+msgid "(pilihan di bilah atas bila tersedia):"
+msgstr "(select in the top bar when available):"
+
+msgid "(rerata)"
+msgstr "(mean)"
+
+msgid "(sementara)"
+msgstr "(provisional)"
+
+msgid "(tertunda"
+msgstr "(lag of"
+
+msgid "(tetangga)"
+msgstr "(neighbor)"
+
+msgid "(tidak ada data kab/kota)"
+msgstr "(no district or city data)"
+
+msgid "(tidak ada data)"
+msgstr "(no data)"
+
+msgid ""
+"(tidak dipecah ke kab/kota). Mingguan = selisih angka kumulatif dua laporan "
+"PDF berurutan (kasus yang masuk ke SKDR antar-laporan, termasuk laporan "
+"terlambat). Titik kosong = celah laporan atau selisih negatif (koreksi)."
+msgstr ""
+"(no district or city breakdown). Weekly figures are differences between "
+"consecutive cumulative PDF reports and include delayed submissions. Gaps "
+"indicate missing reports or negative corrections."
+
+msgid "(tidak dipecah ke kab/kota). Positivitas terakhir:"
+msgstr "(no district or city breakdown). Latest positivity:"
+
+msgid "(tidak melapor)"
+msgstr "(no reports)"
+
+msgid "(tidak menambah sektor bersinyal)"
+msgstr "(excluded from sector count)"
+
+msgid "(tingkat provinsi, bukan kab/kota)."
+msgstr "(provincial level only)."
+
+msgid ") (semua sumber, lalu hitung ulang sinyal). Di Docker, layanan"
+msgstr ") to fetch all sources and recalculate signals. In Docker, the"
+
+msgid ""
+") atau hasil lab zoonosis positif di wilayah itu atau wilayah tetangga dalam"
+" ±"
+msgstr ""
+") or a positive zoonosis test are reported locally or in a neighboring "
+"region within ±"
+
+msgid "). Sinyal dan prakiraan mungkin belum mencerminkan minggu terbaru."
+msgstr "). Signals and forecasts may be missing the latest week."
+
+msgid "); ILI/SARI FluID s.d."
+msgstr "); ILI/SARI FluID through"
+
+msgid "); penyakit lain ditampilkan sebagai informasi."
+msgstr "). Other diseases provide context."
+
+msgid ", Sistem Informasi Notifikasi dan Analisis Lintas Sektor"
+msgstr ", Cross-Sector Notification and Analysis System"
+
+msgid ", atau"
+msgstr ", or"
+
+msgid ", cakupan"
+msgstr ", covering"
+
+msgid ", dan"
+msgstr ", and"
+
+msgid ", dan lainnya"
+msgstr ", and others"
+
+msgid ", dan lembar \"Sumber dan lisensi\" pada Excel)."
+msgstr "and in the Excel sheet “Sumber dan lisensi”."
+
+msgid ""
+", dan tidak memicu notifikasi. Hanya model yang lolos uji di bawah yang "
+"boleh menghasilkan prakiraan; saat ini belum ada prakiraan yang ditampilkan "
+"pada grafik."
+msgstr ""
+"or trigger notifications. Only models passing the tests below qualify. No "
+"forecast is currently shown."
+
+msgid ", gagal"
+msgstr ", failed"
+
+msgid ", lalu"
+msgstr ", then"
+
+msgid ", masalah ditampilkan lebih dulu"
+msgstr ", issues first"
+
+msgid ", resolusi"
+msgstr ", resolution"
+
+msgid ", semua kab/kota"
+msgstr ", all districts and cities"
+
+msgid ""
+", tidak memengaruhi sektor bersinyal, dan hanya ditampilkan bila modelnya "
+"lolos uji. Hasilnya belum ditinjau pakar."
+msgstr ""
+", do not affect sector counts and appear only when the model passes "
+"evaluation. These results await expert review."
+
+msgid ", tidak terbit"
+msgstr ", unpublished"
+
+msgid ". Celah pada garis = minggu tanpa laporan (bukan nol)."
+msgstr ""
+". Gaps indicate missing weekly reports. They do not represent zero cases."
+
+msgid ". Itu bukan data surveilans nyata."
+msgstr ". These are simulated records."
+
+msgid ". Kode diawali “?” = wilayah belum cocok."
+msgstr ". A code starting with “?” indicates an unmatched region."
+
+msgid ". Lolos uji protokol"
+msgstr ". Passed protocol"
+
+msgid ""
+". Penerapan M4 perlu ditinjau kembali sebelum dipakai sebagai dasar "
+"tindakan."
+msgstr ". Review M4 before using it as the basis for action."
+
+msgid ". Periksa kesehatan sumber kapan saja dengan"
+msgstr ". Check source health at any time with"
+
+msgid ""
+". Sinyal dihitung ulang. Baris yang kemudian ditimpa unggahan lain tidak "
+"disentuh. Tindakan ini tercatat di log audit dan tidak dapat dibatalkan."
+msgstr ""
+". Signals will be recalculated. Rows overwritten by later uploads will stay "
+"unchanged. This action is logged and cannot be undone."
+
+msgid ". Sumber:"
+msgstr ". Source:"
+
+msgid ""
+". Tiap indikator diberi status keterukuran. Yang belum bisa diukur ditulis "
+"apa adanya dan tidak diisi angka perkiraan, terutama pada dampak."
+msgstr ""
+". Each indicator shows whether it can be measured. Missing measurements, "
+"especially impact, are left unestimated."
+
+msgid ". Tidak memengaruhi sektor bersinyal. Lolos uji protokol"
+msgstr ". Forecasts do not affect sector signals. Passed protocol"
+
+msgid "0 sektor aktif"
+msgstr "0 active sectors"
+
+msgid "1 baris"
+msgstr "1 row"
+
+msgid "1 sektor"
+msgstr "1 sector"
+
+msgid "1. Struktur file"
+msgstr "1. File structure"
+
+msgid "12 minggu"
+msgstr "12 weeks"
+
+msgid "2 (perlu ditinjau)"
+msgstr "2 (review needed)"
+
+msgid "2 atau lebih"
+msgstr "2 or more"
+
+msgid "2 baris (gabungan)"
+msgstr "2 rows (merged)"
+
+msgid "2 perlu ditinjau"
+msgstr "2 review needed"
+
+msgid "2 tahun terakhir"
+msgstr "Last two years"
+
+msgid "2. Pemetaan kolom"
+msgstr "2. Column mapping"
+
+msgid "24 jam"
+msgstr "24 hours"
+
+msgid "26 minggu"
+msgstr "26 weeks"
+
+msgid "3 (prioritas)"
+msgstr "3 (priority)"
+
+msgid "3 prioritas"
+msgstr "3 priority"
+
+msgid "3. Wilayah belum cocok"
+msgstr "3. Unmatched regions"
+
+msgid "4 minggu"
+msgstr "4 weeks"
+
+msgid "4. Contoh hasil penyeragaman (10 dari"
+msgstr "4. Sample standardized results (10 of"
+
+msgid "48 jam"
+msgstr "48 hours"
+
+msgid "52 minggu"
+msgstr "52 weeks"
+
+msgid "6 dari"
+msgstr "6 of"
+
+msgid "72 jam"
+msgstr "72 hours"
+
+msgid "8 minggu"
+msgstr "8 weeks"
+
+msgid ": baris per laporan diagregasi per kab/kota × minggu ISO"
+msgstr ": individual reports grouped by district or city and ISO week"
+
+msgid ": kolom minggu diubah menjadi baris"
+msgstr ": weekly columns converted to rows"
+
+msgid ""
+": positivitas influenza nasional (WHO FluNet) di atas rata-rata + 2 SD "
+"minggu yang sama ±2 minggu pada tahun-tahun sebelumnya ditampilkan pada sel "
+"atau sinyal sebagai konteks."
+msgstr ""
+": the cell or signal shows when national influenza positivity (WHO FluNet) "
+"exceeds the historical mean plus two standard deviations for the same week "
+"±2 weeks."
+
+msgid ""
+": satu kab/kota pada satu minggu dengan dua sektor bersinyal atau lebih. "
+"Sinyal hanya alat penyaring; analis memutuskan tindak lanjut."
+msgstr ""
+"for a district or city in a week when at least two sectors had signals. "
+"Signals support screening. Analysts decide how to respond."
+
+msgid "; bukan data wilayah ini."
+msgstr ". These figures cover the whole country."
+
+msgid "; dilewati:"
+msgstr ", skipped:"
+
+msgid ""
+"; pada perhitungan sinyal, minggu tanpa laporan dianggap “tidak ada data”, "
+"bukan nol."
+msgstr ". SINYAL treats weeks without reports as missing data."
+
+msgid "; selisih negatif"
+msgstr ", negative differences"
+
+msgid "API (hanya baca, perlu masuk)"
+msgstr "API (read-only, sign-in required)"
+
+msgid "Abaikan baris ini"
+msgstr "Ignore this row"
+
+msgid "Ada sumber yang perlu perhatian"
+msgstr "Some sources need attention"
+
+msgid "Adaptasi"
+msgstr "Adapted"
+
+msgid "Administrator perlu mengaktifkan akun Anda sebelum Anda dapat masuk."
+msgstr "An administrator must activate your account before you can sign in."
+
+msgid "Akses"
+msgstr "Access"
+
+msgid "Akses Google belum diaktifkan oleh administrator."
+msgstr "Your administrator has not enabled Google sign-in."
+
+msgid "Aksi"
+msgstr "Action"
+
+msgid "Aktif"
+msgstr "Active"
+
+msgid "Aktif bila ada laporan mati mendadak (sedikitnya"
+msgstr "Active when sudden deaths (at least"
+
+msgid "Aktif bila curah hujan atau suhu rata-rata menyimpang lebih dari"
+msgstr "Active when rainfall or mean temperature differs by more than"
+
+msgid "Aktif bila jumlah ILI atau SARI (per sumber) melebihi ambang"
+msgstr "Active when ILI or SARI cases from a source exceed the threshold"
+
+msgid "Akun Anda hanya dapat membaca."
+msgstr "Your account has read-only access."
+
+msgid ""
+"Akun menunggu aktivasi. Hubungi administrator instansi Anda sebelum masuk."
+msgstr ""
+"Your account is awaiting activation. Contact your organization’s "
+"administrator before signing in."
+
+msgid "Alasan"
+msgstr "Reasons"
+
+msgid "Ambang historis adalah rata-rata +"
+msgstr "The historical threshold is the mean +"
+
+msgid "Ambil sekarang"
+msgstr "Fetch now"
+
+msgid "Ambil semua sekarang"
+msgstr "Fetch all now"
+
+msgid "Analis"
+msgstr "Analyst"
+
+msgid ""
+"Analis juga melihat kejadian di kabupaten atau kota tetangga dan waktu "
+"kejadiannya untuk menilai kaitan antarwilayah."
+msgstr ""
+"Analysts compare the timing of events in neighboring districts and cities to"
+" identify possible links."
+
+msgid ""
+"Analis memeriksa kelengkapan data dan alasan setiap sinyal, lalu mencatat "
+"keputusan dan mengoordinasikan tindak lanjut."
+msgstr ""
+"Analysts check reporting completeness and the reasons for each signal, "
+"record decisions and coordinate follow-up."
+
+msgid "Anda melihat semua sektor (Analis dan Admin)."
+msgstr "You can view all sectors as an analyst or administrator."
+
+msgid "Apa arti istilah dalam dasbor?"
+msgstr "What do the dashboard terms mean?"
+
+msgid "Apakah SINYAL menampilkan data pribadi?"
+msgstr "Does SINYAL show personal data?"
+
+msgid "Apakah sinyal berarti sudah terjadi wabah?"
+msgstr "Does a signal mean there is an outbreak?"
+
+msgid ""
+"Aplikasi mengambil data publik asli (bukan sintetis) dari sumber di bawah, "
+"secara terjadwal atau manual. Kegagalan satu sumber tidak menghentikan yang "
+"lain."
+msgstr ""
+"SINYAL retrieves public data from the sources below on a schedule or "
+"manually. A failure in one source does not stop the others."
+
+msgid "Arah"
+msgstr "Direction"
+
+msgid ""
+"Arahkan atau klik wilayah pada peta, atau pilih dari daftar di atas, untuk "
+"melihat sektor yang aktif dan alasannya."
+msgstr ""
+"Hover over a region, click the map or select a region above to see which "
+"sectors have signals and why."
+
+msgid "Arti istilah"
+msgstr "Glossary"
+
+msgid "Asumsi dan keterbatasan"
+msgstr "Assumptions and limitations"
+
+msgid "Aturan"
+msgstr "Rule"
+
+msgid ""
+"Aturan di bawah dikutip dari dokumen resmi, tetapi belum menentukan sinyal. "
+"Alasannya dicantumkan."
+msgstr ""
+"These official rules are not yet used to trigger signals. The table explains"
+" why."
+
+msgid "Bagaimana cara mendapatkan akses?"
+msgstr "How do I get access?"
+
+msgid "Baris"
+msgstr "Rows"
+
+msgid ""
+"Baris dengan wilayah yang belum dipetakan akan ditolak saat validasi. "
+"Pilihan Anda disimpan sebagai alias dan dipakai otomatis pada unggahan "
+"berikutnya."
+msgstr ""
+"Validation rejects rows with unmapped regions. Selected aliases are saved "
+"and reused on future uploads."
+
+msgid "Baris header (terdeteksi:"
+msgstr "Header row (detected:"
+
+msgid ""
+"Baris kuning = keyakinan &lt; 70%. Keyakinan = gabungan skor nama kolom "
+"(kamus sinonim Indonesia/Inggris, rapidfuzz) dan skor isi (pola kode "
+"wilayah, nama kab/kota, tanggal, minggu, angka, spesies)."
+msgstr ""
+"Yellow rows indicate confidence below 70%. Confidence combines column name "
+"similarity (Indonesian and English synonyms, RapidFuzz) with data patterns "
+"such as region codes, names, dates, weeks, numbers and species."
+
+msgid "Baris:"
+msgstr "Rows:"
+
+msgid "Baru"
+msgstr "New"
+
+msgid "Batalkan"
+msgstr "Cancel"
+
+msgid ""
+"Batas kab/kota: geoBoundaries gbOpen IDN ADM2 (BPS/WFP/OCHA ROAP, 2020; CC "
+"BY 3.0 IGO), disederhanakan; kode dan nama Kemendagri (Kepmendagri "
+"300.2.2-2138/2025, via github.com/cahyadsn/wilayah, MIT). Bukan batas resmi."
+msgstr ""
+"District and city boundaries are simplified from geoBoundaries gbOpen IDN "
+"ADM2 (BPS/WFP/OCHA ROAP, 2020, CC BY 3.0 IGO). Ministry of Home Affairs "
+"codes and names follow Kepmendagri 300.2.2-2138/2025 via "
+"github.com/cahyadsn/wilayah (MIT). Boundaries are unofficial."
+
+msgid "Batas:"
+msgstr "Boundaries:"
+
+msgid "Belum"
+msgstr "Pending"
+
+msgid "Belum ada catatan untuk minggu ini."
+msgstr "No notes for this week."
+
+msgid "Belum ada data"
+msgstr "No data"
+
+msgid ""
+"Belum ada data ILI/SARI, hewan, atau lingkungan di tingkat kab/kota ini pada"
+" mode data yang dipilih. Konteks provinsi dan nasional ada di bagian bawah "
+"halaman."
+msgstr ""
+"No district or city ILI/SARI, animal or environmental data are available in "
+"this mode. See provincial and national context below."
+
+msgid ""
+"Belum ada data PM2.5 untuk wilayah ini. Penarikan Open-Meteo CAMS dilakukan "
+"bertahap sesuai kuota harian; stasiun OpenAQ belum terdaftar."
+msgstr ""
+"No PM2.5 data yet. Open-Meteo CAMS imports run in stages within daily "
+"quotas. No OpenAQ station has been registered."
+
+msgid "Belum ada data kab/kota pada mode ini."
+msgstr "No district or city data in this mode."
+
+msgid "Belum ada data."
+msgstr "No data yet."
+
+msgid ""
+"Belum ada hasil perhitungan untuk ditinjau. Tarik data dan hitung ulang "
+"terlebih dulu."
+msgstr "No results to review. Import data and recalculate first."
+
+msgid ""
+"Belum ada model yang lolos uji untuk data terbaru, jadi tidak ada prakiraan "
+"yang ditampilkan."
+msgstr ""
+"No model passed evaluation for the latest data. No forecast is available."
+
+msgid "Belum ada notifikasi. Semua sektor sudah tertangani."
+msgstr "No pending notifications. All sectors have been covered."
+
+msgid "Belum ada sektor aktif."
+msgstr "No sectors with signals yet."
+
+msgid "Belum ada temuan untuk"
+msgstr "No findings for"
+
+msgid "Belum ada unggahan."
+msgstr "No uploads yet."
+
+msgid "Belum ada."
+msgstr "No records yet."
+
+msgid "Belum ditinjau"
+msgstr "Awaiting review"
+
+msgid "Belum diverifikasi"
+msgstr "Unverified"
+
+msgid "Belum punya akun?"
+msgstr "New to SINYAL?"
+
+msgid "Belum terbit:"
+msgstr "Not yet published:"
+
+msgid "Benar (kejadian atau kasus ditemukan)"
+msgstr "Confirmed (event or case found)"
+
+msgid "Beranda"
+msgstr "Home"
+
+msgid "Berikutnya &rsaquo;"
+msgstr "Next &rsaquo;"
+
+msgid "Buat akun SINYAL"
+msgstr "Create a SINYAL account"
+
+msgid "Buka dasbor"
+msgstr "Open dashboard"
+
+msgid "Buka di email"
+msgstr "Open email"
+
+msgid "Buka tinjauan temuan"
+msgstr "Review findings"
+
+msgid "Buka unggah format bebas"
+msgstr "Open custom upload"
+
+msgid "Bukan berarti"
+msgstr "What it excludes"
+
+msgid "Bukan lokasi sentinel ILI/SARI."
+msgstr "Outside the ILI/SARI sentinel network."
+
+msgid "Bukti per sektor"
+msgstr "Evidence by sector"
+
+msgid "Bulan"
+msgstr "Month"
+
+msgid "Buletin surveilans mingguan (Word)"
+msgstr "Weekly surveillance bulletin (Word)"
+
+msgid "Buletin surveilans mingguan dalam format Word"
+msgstr "Weekly surveillance bulletin in Word format"
+
+msgid "CSV atau format bebas"
+msgstr "CSV or custom format"
+
+msgid "Cakupan 80%"
+msgstr "80% coverage"
+
+msgid "Cakupan wilayah"
+msgstr "Regions covered"
+
+msgid "Cara kerja"
+msgstr "How it works"
+
+msgid "Cara membaca sektor bersinyal"
+msgstr "How to interpret sector signals"
+
+msgid "Cara sederhana pembanding terberat"
+msgstr "Strongest simple benchmark"
+
+msgid "Cari kab/kota"
+msgstr "Find district or city"
+
+msgid "Cari kota atau kabupaten"
+msgstr "Find a district or city"
+
+msgid "Catatan"
+msgstr "Notes"
+
+msgid "Catatan / teks sumber"
+msgstr "Notes / source text"
+
+msgid "Catatan analis"
+msgstr "Analyst notes"
+
+msgid "Catatan dan keputusan rapat"
+msgstr "Meeting notes and decisions"
+
+msgid "Catatan kualitas data"
+msgstr "Data quality notes"
+
+msgid "Catatan tindakan pengguna"
+msgstr "User activity history"
+
+msgid ""
+"Catatan yang hanya bisa ditambah, tidak dapat diubah atau dihapus: masuk ke "
+"aplikasi, unggahan, impor, perubahan status sinyal, dan ekspor."
+msgstr ""
+"This append-only log records sign-ins, uploads, imports, signal status "
+"changes and exports. Entries cannot be edited or deleted."
+
+msgid "Catatan, keputusan, dan ringkasan untuk dikirim"
+msgstr "Notes, decisions and summary to share"
+
+msgid "Catatan:"
+msgstr "Notes:"
+
+msgid ""
+"Catatan: data contoh sintetis hasil generator (untuk uji coba) juga dimuat "
+"dan hanya tampil pada mode"
+msgstr ""
+"Note: computer-generated test data are also loaded and are visible only in "
+"mode"
+
+msgid "Contoh"
+msgstr "Example"
+
+msgid "Contoh nilai"
+msgstr "Sample value"
+
+msgid "Contoh sektor bersinyal"
+msgstr "Example of sector signals"
+
+msgid "Daftar"
+msgstr "Sign up"
+
+msgid "Dari data hingga"
+msgstr "From data to"
+
+msgid "Dari presentasi narasumber (HISP, Bluesquare, FAO, Frontiers). Status:"
+msgstr "From expert presentations (HISP, Bluesquare, FAO, Frontiers). Status:"
+
+msgid "Dari sektor"
+msgstr "From sector"
+
+msgid "Dari sektor…"
+msgstr "From sector…"
+
+msgid "Dasar"
+msgstr "Basis"
+
+msgid ""
+"Dasbor menyajikan data agregat per kabupaten atau kota dan minggu, tanpa "
+"identitas pasien."
+msgstr ""
+"The dashboard shows weekly totals by district or city without identifying "
+"patients."
+
+msgid ""
+"Data dari sumber publik dan unggahan instansi disusun menurut wilayah dan "
+"periode pelaporan."
+msgstr ""
+"SINYAL organizes public data and agency uploads by region and reporting "
+"period."
+
+msgid ""
+"Data hanya berguna bila menjawab pertanyaan konkret. Berikut pertanyaan yang"
+" ingin dijawab tiap pemangku kepentingan dan halaman yang menjawabnya."
+msgstr ""
+"These are the questions each stakeholder needs to answer and the pages that "
+"address them."
+
+msgid "Data lingkungan dibatasi ke provinsi"
+msgstr "Environmental data limited to provinces"
+
+msgid ""
+"Data nasional dan provinsi (WHO FluID/FluNet, SKDR PDF) tidak pernah dipecah"
+" ke sel kab/kota."
+msgstr ""
+"National and provincial data (WHO FluID/FluNet, SKDR PDF) are never split "
+"into district or city cells."
+
+msgid "Data perlu perhatian:"
+msgstr "Data needs attention:"
+
+msgid "Data yang dipakai seluruh halaman"
+msgstr "Data used throughout the dashboard"
+
+msgid "Definisi dan parameter"
+msgstr "Definition and parameters"
+
+msgid "Definisi menurut rujukan"
+msgstr "Reference definition"
+
+msgid "Definisi operasional dan sumbernya"
+msgstr "Operational definitions and sources"
+
+msgid "Definisi resmi"
+msgstr "Official definition"
+
+msgid "Definisi sinyal kewaspadaan dan kamus indikator"
+msgstr "Early warning signals and indicator definitions"
+
+msgid "Desa"
+msgstr "Villages"
+
+msgid "Detail"
+msgstr "Details"
+
+msgid "Detail wilayah"
+msgstr "Region details"
+
+msgid "Deteksi A(H5) pada periode grafik:"
+msgstr "A(H5) detections in this period:"
+
+msgid "Deteksi dini."
+msgstr "Early detection."
+
+msgid "Diabaikan"
+msgstr "Dismissed"
+
+msgid "Dibatalkan"
+msgstr "Canceled"
+
+msgid "Diimpor"
+msgstr "Imported"
+
+msgid "Dijawab di"
+msgstr "Where to find the answer"
+
+msgid "Dinilai menurut model logika surveilans One Health:"
+msgstr "Evaluation follows the One Health surveillance logic model:"
+
+msgid "Dipakai untuk:"
+msgstr "Used for:"
+
+msgid "Dipetakan ke"
+msgstr "Mapped to"
+
+msgid "Diprakirakan berapa minggu sebelumnya"
+msgstr "Weeks ahead"
+
+msgid "Diproses"
+msgstr "Processed"
+
+msgid "Disarankan mingguan (Senin pagi WIB, setelah data minggu lalu terbit):"
+msgstr ""
+"Weekly updates are recommended on Monday morning WIB after publication of "
+"the previous week’s data. Run"
+
+msgid "Diskusi lintas sektor ("
+msgstr "Cross-sector discussion ("
+
+msgid "Ditanggapi"
+msgstr "Answered"
+
+msgid "Ditarik kembali"
+msgstr "Withdrawn"
+
+msgid "Diteruskan"
+msgstr "Forwarded"
+
+msgid "Ditinjau"
+msgstr "Reviewed"
+
+msgid "Divalidasi (belum diimpor)"
+msgstr "Validated (awaiting import)"
+
+msgid "Dokumen yang dibutuhkan"
+msgstr "Required documents"
+
+msgid "Draf, belum matang"
+msgstr "Early draft"
+
+msgid "Eksperimental"
+msgstr "Experimental"
+
+msgid "Eksperimental, rapuh"
+msgstr "Experimental, may fail"
+
+msgid "Ekspor data"
+msgstr "Export data"
+
+msgid "Ekspor…"
+msgstr "Export…"
+
+msgid ""
+"Email ini sudah digunakan. Masuk dengan nama pengguna atau hubungi "
+"administrator."
+msgstr ""
+"This email is in use. Sign in with your username or contact your "
+"administrator."
+
+msgid "Empat jenis sinyal di SINYAL"
+msgstr "Four types of SINYAL signals"
+
+msgid "Evaluasi surveilans"
+msgstr "Surveillance evaluation"
+
+msgid "Excel (.xlsx atau .xls) dan CSV, maksimal 10 MB."
+msgstr "Excel (.xlsx or .xls) and CSV, up to 10 MB."
+
+msgid "File (maks. 10 MB)"
+msgstr "File (up to 10 MB)"
+
+msgid "File CSV (maks. 5 MB, data agregat saja)"
+msgstr "CSV file (up to 5 MB, aggregate data only)"
+
+msgid ""
+"File asli disimpan (privat, dengan hash SHA-256) agar dapat diproses ulang "
+"bila pemetaan dikoreksi. Kolom yang tampak berisi data pribadi tidak pernah "
+"diimpor; sebaiknya minta ekspor agregat."
+msgstr ""
+"The original file is stored privately with a SHA-256 hash for reprocessing "
+"after corrections. Columns that appear to contain personal information are "
+"excluded. Request aggregate exports whenever possible."
+
+msgid "Format (terdeteksi:"
+msgstr "Format (detected:"
+
+msgid "Format dikenali"
+msgstr "Recognized format"
+
+msgid "Gabungan"
+msgstr "Combined"
+
+msgid "Gagal memuat."
+msgstr "Unable to load."
+
+msgid "Galat dibanding cara paling sederhana (di bawah 1 = lebih baik)"
+msgstr "Error relative to the simplest method (below 1 is better)"
+
+msgid "Garis putus-putus dan pita (50% dan 80%) adalah prakiraan"
+msgstr "Dashed lines and shaded bands (50% and 80%) show forecasts for"
+
+msgid "Geser pendorong (lag)"
+msgstr "Shift drivers (lag)"
+
+msgid "Glosarium"
+msgstr "Glossary"
+
+msgid "Grafiknya ada pada panel PM2.5 di grafik utama di atas."
+msgstr "See the PM2.5 panel in the main chart above."
+
+msgid "Hak akses"
+msgstr "Access rights"
+
+msgid "Halaman"
+msgstr "Page"
+
+msgid "Halaman daftar"
+msgstr "List navigation"
+
+msgid "Hasil uji"
+msgstr "Test results"
+
+msgid "Hasil validasi"
+msgstr "Validation results"
+
+msgid "Hasil verifikasi"
+msgstr "Verification result"
+
+msgid "Hewan"
+msgstr "Animal"
+
+msgid "Hewan tidak aktif"
+msgstr "Animal health inactive"
+
+msgid "Hewan: mati mendadak"
+msgstr "Animals: sudden deaths"
+
+msgid ""
+"Hijau ≥ 90%, kuning 50–89%, merah &lt; 50%. “Tidak melapor” bisa berarti "
+"sumber memang tidak mencakup wilayah itu (mis. tidak ada sentinel) — cek "
+"dengan pengelola sistem."
+msgstr ""
+"Green ≥ 90%, yellow 50–89%, red &lt; 50%. Missing reports may mean the "
+"source does not cover the area, for example where there is no sentinel site."
+" Check with the system owner."
+
+msgid "Horizon 1 sampai 4 minggu. Uji dengan"
+msgstr "Forecast horizon of 1 to 4 weeks. Testing uses a"
+
+msgid "Horizon ini TIDAK lolos uji; ditampilkan di sini hanya untuk dinilai."
+msgstr "This horizon failed evaluation and is shown for assessment only."
+
+msgid "Horizon ini lolos uji dan ditampilkan sebagai prakiraan."
+msgstr "This horizon passed evaluation and is shown in the forecast."
+
+msgid "Hujan"
+msgstr "Rainfall"
+
+msgid "Hujan (mm)"
+msgstr "Rainfall (mm)"
+
+msgid "ILI SKDR provinsi (bukan kab/kota)"
+msgstr "Provincial SKDR ILI (province only)"
+
+msgid ""
+"ILI berarti penyakit mirip influenza dan SARI berarti infeksi saluran "
+"pernapasan akut berat. SKDR adalah Sistem Kewaspadaan Dini dan Respons. "
+"iSIKHNAS adalah Sistem Informasi Kesehatan Hewan Nasional. Satu sel mewakili"
+" satu kabupaten atau kota pada satu minggu ISO."
+msgstr ""
+"ILI means influenza-like illness and SARI means severe acute respiratory "
+"infection. SKDR is the Early Warning and Response System. iSIKHNAS is the "
+"National Animal Health Information System. A cell represents one district or"
+" city in one ISO week."
+
+msgid "ILI nasional"
+msgstr "National ILI"
+
+msgid "ILI provinsi"
+msgstr "Provincial ILI"
+
+msgid "Impor"
+msgstr "Import"
+
+msgid "Indikator"
+msgstr "Indicator"
+
+msgid "Isi"
+msgstr "Contents"
+
+msgid "Izin"
+msgstr "Permission"
+
+msgid "Izin berlaku"
+msgstr "Effective permissions"
+
+msgid "Izin penggunaan data:"
+msgstr "Data usage rights:"
+
+msgid "Jadwal pengambilan otomatis"
+msgstr "Scheduled updates"
+
+msgid "Jelajahi tiga sektor"
+msgstr "Explore the three sectors"
+
+msgid "Jenis sinyal"
+msgstr "Signal type"
+
+msgid ""
+"Jumlah kunjungan per halaman, anonim: tidak mencatat pengguna, alamat IP, "
+"maupun isi pencarian. Halaman dengan nol kunjungan adalah kandidat untuk "
+"digabung atau dihapus."
+msgstr ""
+"Anonymous visits per page. No usernames, IP addresses or search terms are "
+"logged. Pages with no visits may be candidates for merging or removal."
+
+msgid "Jumlah minggu diuji"
+msgstr "Weeks tested"
+
+msgid ""
+"Jumlah sektor bersinyal (0 sampai 3) adalah hasil penyaringan, bukan "
+"diagnosis, dan keputusan tetap pada analis. Minggu tanpa laporan tidak "
+"dihitung sebagai nol; lihat Kualitas data (tab Kelengkapan pelapor)."
+msgstr ""
+"The number of sectors with signals (0 to 3) supports screening. Analysts "
+"decide on follow-up. Missing reports do not count as zero. See Reporting "
+"completeness under Data quality."
+
+msgid "Kab/kota"
+msgstr "District or city"
+
+msgid "Kab/kota dan minggu"
+msgstr "District or city and week"
+
+msgid "Kamus indikator"
+msgstr "Indicator dictionary"
+
+msgid "Kandidat lain"
+msgstr "Other candidates"
+
+msgid "Kapan sebuah sektor dianggap aktif"
+msgstr "When a sector triggers a signal"
+
+msgid "Kasus"
+msgstr "Cases"
+
+msgid "Kasus dan iklim"
+msgstr "Cases and climate"
+
+msgid "Kasus dan sektor bersinyal"
+msgstr "Cases and sector signals"
+
+msgid "Kata sandi"
+msgstr "Password"
+
+msgid "Ke sektor"
+msgstr "To sector"
+
+msgid "Keadaan di SINYAL"
+msgstr "Current implementation"
+
+msgid "Kecenderungan (positif = terlalu tinggi)"
+msgstr "Bias (positive means overestimation)"
+
+msgid "Kejadian"
+msgstr "Events"
+
+msgid "Kejadian di dalam interval 50% (ideal 50%)"
+msgstr "Observations in the 50% interval (target 50%)"
+
+msgid "Kejadian di dalam interval 80% (ideal 80%)"
+msgstr "Observations in the 80% interval (target 80%)"
+
+msgid "Kejadian hewan bulanan"
+msgstr "Monthly animal events"
+
+msgid "Kejadian hewan bulanan (Sitrep PKH)"
+msgstr "Monthly animal events (PKH situation reports)"
+
+msgid ""
+"Kejadian penyakit hewan terkonfirmasi, laporan situasi Ditjen PKH (bulanan)"
+msgstr "Confirmed animal disease events from monthly PKH situation reports"
+
+msgid "Kelengkapan"
+msgstr "Completeness"
+
+msgid "Kelengkapan pelaporan"
+msgstr "Reporting completeness"
+
+msgid "Kelola"
+msgstr "Manage"
+
+msgid "Keluar"
+msgstr "Sign out"
+
+msgid "Kembali ke beranda"
+msgstr "Back to home"
+
+msgid "Keputusan dan tindak lanjut (siapa, apa, kapan)"
+msgstr "Decisions and follow-up (who, what, when)"
+
+msgid "Keputusan:"
+msgstr "Decisions:"
+
+msgid "Kesehatan"
+msgstr "Health"
+
+msgid "Kesehatan hewan"
+msgstr "Animal health"
+
+msgid "Kesehatan manusia"
+msgstr "Human health"
+
+msgid "Kesenjangan rujukan per sektor"
+msgstr "Reference gaps by sector"
+
+msgid "Keterbatasan"
+msgstr "Limitations"
+
+msgid ""
+"Keterbatasan: memakai angka akhir setelah revisi dan laporan terlambat, "
+"bukan angka yang tersedia saat itu, sehingga akurasi nyata kemungkinan lebih"
+" rendah. Model dipilih dari uji pada dua tahun yang sama, sehingga angka dua"
+" tahun terakhir cenderung optimistis. \"Semua riwayat\" mencakup masa "
+"pandemi. Ini bukan nowcasting."
+msgstr ""
+"Limitations include the use of final figures after revisions and late "
+"reporting. Real-time accuracy may be lower. Selecting the model on the same "
+"two years of data can overstate its performance. The full history includes "
+"the pandemic. This analysis does not provide nowcasts."
+
+msgid "Ketik nama lalu Enter"
+msgstr "Type a name and press Enter"
+
+msgid "Ketik nama, provinsi, atau kode"
+msgstr "Enter name, province or code"
+
+msgid "Keyakinan"
+msgstr "Confidence"
+
+msgid "Kirim ke"
+msgstr "Send to"
+
+msgid "Kirim ke diskusi"
+msgstr "Post to discussion"
+
+msgid "Kirim ke:"
+msgstr "Send to:"
+
+msgid "Kirim lewat WhatsApp"
+msgstr "Send via WhatsApp"
+
+msgid "Kirim notifikasi"
+msgstr "Send notification"
+
+msgid "Kirim notifikasi ke sektor lain"
+msgstr "Notify another sector"
+
+msgid "Kirim pesan"
+msgstr "Send message"
+
+msgid "Kirim tanggapan"
+msgstr "Send response"
+
+msgid "Kode"
+msgstr "Code"
+
+msgid "Kolom"
+msgstr "Columns"
+
+msgid "Kolom asli"
+msgstr "Original column"
+
+msgid ""
+"Kolom dipetakan otomatis, lalu Anda memeriksa pemetaannya sebelum data "
+"divalidasi."
+msgstr "Check the automatically mapped columns before validation."
+
+msgid "Konfirmasi dan lanjut ke validasi"
+msgstr "Confirm and validate"
+
+msgid "Konfirmasi kata sandi"
+msgstr "Confirm password"
+
+msgid "Konfirmasi pemetaan dan lanjut ke validasi"
+msgstr "Confirm mapping and validate"
+
+msgid "Konteks nasional"
+msgstr "National context"
+
+msgid "Konteks nasional (Indonesia), WHO FluID dan FluNet"
+msgstr "National context (Indonesia), WHO FluID and FluNet"
+
+msgid ""
+"Konteks nasional: ILI/SARI sentinel dan positivitas influenza (Indonesia)"
+msgstr ""
+"National context: sentinel ILI/SARI and influenza positivity in Indonesia"
+
+msgid "Koordinasi"
+msgstr "Coordination"
+
+msgid "Koordinasi di Tinjauan temuan"
+msgstr "Coordinate under Review findings"
+
+msgid "Koordinasi lintas sektor"
+msgstr "Cross-sector coordination"
+
+msgid ""
+"Korelasi bukan sebab. Data pendek dan satu kab/kota membuat angka ini tidak "
+"stabil; jangan memilih lag hanya karena nilainya paling tinggi."
+msgstr ""
+"Correlation does not imply causation. Short local series make estimates "
+"unstable. Do not select a lag solely because it gives the largest value."
+
+msgid "Korelasi peringkat (Spearman) pada lag"
+msgstr "Spearman rank correlation at lag"
+
+msgid "Kotak masuk"
+msgstr "Inbox"
+
+msgid "Kotak masuk koordinasi"
+msgstr "Coordination inbox"
+
+msgid "Kualitas data"
+msgstr "Data quality"
+
+msgid "Kunjungan"
+msgstr "Visits"
+
+msgid "Lab zoonosis positif"
+msgstr "Positive zoonosis test"
+
+msgid "Lainnya"
+msgstr "Other"
+
+msgid "Langkah menurut SOP yang disahkan"
+msgstr "Approved operating procedures"
+
+msgid "Laporan kematian mendadak dan hasil laboratorium positif pada hewan."
+msgstr "Reports of sudden animal deaths and positive laboratory tests."
+
+msgid "Laporan terlambat dapat mengubah sinyal"
+msgstr "Delayed reports may change signals"
+
+msgid "Laporan validasi #"
+msgstr "Validation report #"
+
+msgid "Laporan validasi unggahan #"
+msgstr "Upload validation report #"
+
+msgid "Lewat tenggat"
+msgstr "Overdue"
+
+msgid "Lihat Sumber publik"
+msgstr "View public sources"
+
+msgid "Lihat alasan"
+msgstr "View reasons"
+
+msgid "Lihat cara kerja"
+msgstr "How it works"
+
+msgid "Lihat rincian"
+msgstr "View details"
+
+msgid "Lihat semuanya di Tinjauan temuan"
+msgstr "View all findings"
+
+msgid "Lingkungan"
+msgstr "Environment"
+
+msgid "Lingkungan aktif"
+msgstr "Environment active"
+
+msgid "Lisensi / syarat"
+msgstr "License / terms"
+
+msgid "Log audit"
+msgstr "Audit log"
+
+msgid "Lokasi sentinel di provinsi ini:"
+msgstr "Sentinel sites in this province:"
+
+msgid "Lolos"
+msgstr "Passed"
+
+msgid "M4 memakai acuan historis Permenkes 1501/2010, yang telah dicabut oleh"
+msgstr "M4 uses the historical guidance in Permenkes 1501/2010, repealed by"
+
+msgid "Manusia"
+msgstr "Human"
+
+msgid "Manusia aktif"
+msgstr "Human health active"
+
+msgid "Manusia: kasus"
+msgstr "Human cases"
+
+msgid "Masih terbuka"
+msgstr "Open questions"
+
+msgid "Masuk"
+msgstr "Sign in"
+
+msgid "Masuk ke SINYAL untuk membuka dasbor."
+msgstr "Sign in to SINYAL to open your dashboard."
+
+msgid "Masuk ke dasbor"
+msgstr "Sign in to dashboard"
+
+msgid "Masukan sampai dampak"
+msgstr "From inputs to impact"
+
+msgid "Mati mendadak"
+msgstr "Sudden deaths"
+
+msgid "Membatalkan impor:"
+msgstr "Undo import:"
+
+msgid "Menampilkan"
+msgstr "Showing"
+
+msgid "Mengapa belum dipakai"
+msgstr "Reason for exclusion"
+
+msgid "Menghitung…"
+msgstr "Calculating…"
+
+msgid "Menu navigasi"
+msgstr "Navigation menu"
+
+msgid "Menu utama"
+msgstr "Main menu"
+
+msgid "Metadata terverifikasi"
+msgstr "Verified metadata"
+
+msgid "Metode"
+msgstr "Methods"
+
+msgid "Metode dan definisi triangulasi"
+msgstr "Triangulation methods and definitions"
+
+msgid "Metode dan keterbatasan"
+msgstr "Methods and limitations"
+
+msgid "Metode triangulasi"
+msgstr "Triangulation methods"
+
+msgid "Minggu"
+msgstr "Week"
+
+msgid "Minggu berikutnya"
+msgstr "Next week"
+
+msgid "Minggu dengan sektor aktif (15 terbaru)"
+msgstr "Most recent weeks with sector signals (up to 15)"
+
+msgid "Minggu sebelumnya"
+msgstr "Previous week"
+
+msgid "Minggu terbaru: laporan terlambat dapat mengubah sinyal"
+msgstr "Latest week: delayed reports may change signals"
+
+msgid "Minimal 10 karakter"
+msgstr "At least 10 characters"
+
+msgid "Mis. mohon periksa laporan kematian unggas di wilayah ini"
+msgstr "For example, please check reports of poultry deaths in this region"
+
+msgid "Mode data"
+msgstr "Data mode"
+
+msgid "Nama di file"
+msgstr "Name in file"
+
+msgid "Nama pengguna"
+msgstr "Username"
+
+msgid "Nama pengguna atau kata sandi salah, atau akun belum aktif."
+msgstr "The username or password is incorrect, or the account is inactive."
+
+msgid "Nama pengguna sudah digunakan."
+msgstr "This username is already in use."
+
+msgid "Navigasi beranda"
+msgstr "Homepage navigation"
+
+msgid "Nilai"
+msgstr "Value"
+
+msgid "Nilai kolom minggu ="
+msgstr "Week column value ="
+
+msgid "Notifikasi"
+msgstr "Notifications"
+
+msgid "Objek"
+msgstr "Object"
+
+msgid "Oleh"
+msgstr "By"
+
+msgid "Otomatis (tebak dari kolom)"
+msgstr "Automatic (infer from columns)"
+
+msgid "Otomatis →"
+msgstr "Automatic →"
+
+msgid "PDF terbaca"
+msgstr "PDFs read"
+
+msgid ""
+"PKH dan SKDR: lisensi tidak dinyatakan — mohon izin tertulis sebelum "
+"publikasi. WHO: atribusi wajib, bukan endorsement WHO."
+msgstr ""
+"PKH and SKDR do not specify a license. Request written permission before "
+"publication. WHO requires attribution and does not endorse this application."
+
+msgid "PM2.5, pembanding validasi"
+msgstr "PM2.5 validation comparison"
+
+msgid "Paket izin per peran"
+msgstr "Permissions by role"
+
+msgid "Panel ILI di grafik adalah SKDR provinsi"
+msgstr "The ILI panel uses provincial SKDR data for"
+
+msgid "Pasangan uji"
+msgstr "Test pairs"
+
+msgid "Pemakaian halaman (30 hari terakhir)"
+msgstr "Page usage (last 30 days)"
+
+msgid "Pemangku kepentingan"
+msgstr "Stakeholder"
+
+msgid "Pembaca"
+msgstr "Viewer"
+
+msgid "Pembanding: minggu yang sama ±"
+msgstr "Comparison period is the same week ±"
+
+msgid "Pemetaan kolom ·"
+msgstr "Column mapping ·"
+
+msgid "Pemetaan tersimpan untuk format ini diterapkan otomatis (dipakai"
+msgstr "Saved mapping automatically applied (used"
+
+msgid ""
+"Pemisah koma atau titik-koma; UTF-8. Kode wilayah = kode Kemendagri 4 digit "
+"(contoh 3201 atau 32.01). Minggu = minggu ISO."
+msgstr ""
+"Use UTF-8 with commas or semicolons. Region codes use four Ministry of Home "
+"Affairs digits (e.g. 3201 or 32.01). Use ISO weeks."
+
+msgid "Pendaftaran dan akses Google belum diaktifkan."
+msgstr "Google sign-in and registration are unavailable."
+
+msgid ""
+"Pendorong (hujan, suhu, titik panas, PM2.5) digeser maju: nilai minggu T "
+"tampil di minggu T+lag, sejajar dengan kasus yang mungkin dipengaruhinya. "
+"Sumbu waktu satu untuk semua panel; arahkan kursor untuk melihat tanggal "
+"data aslinya."
+msgstr ""
+"Rainfall, temperature, hotspots and PM2.5 move forward by the selected "
+"number of weeks to align with cases they might influence. All panels share "
+"the same timeline. Hover for original dates."
+
+msgid "Penduduk"
+msgstr "Population"
+
+msgid "Pengambilan terakhir"
+msgstr "Last retrieval"
+
+msgid ""
+"Pengertian \"sinyal\" untuk tiap indikator, apa yang bukan artinya, dan "
+"pertanyaan yang masih terbuka sebelum pengertian itu dianggap matang. Belum "
+"ditinjau pakar."
+msgstr ""
+"What each indicator signal means, what it excludes and which questions "
+"remain open. Expert review is pending."
+
+msgid "Pengguna"
+msgstr "User"
+
+msgid "Pengguna ("
+msgstr "Users ("
+
+msgid "Pengumpulan data"
+msgstr "Data collection"
+
+msgid "Penyakit"
+msgstr "Disease"
+
+msgid "Penyakit hewan lain (informasi, tidak menghitung sektor bersinyal) —"
+msgstr "Other animal diseases (for information only) —"
+
+msgid "Penyakit hewan yang mengaktifkan sektor hewan:"
+msgstr "Diseases that trigger animal health signals:"
+
+msgid "Penyakit relevan ("
+msgstr "Relevant diseases ("
+
+msgid "Penyelidikan epidemiologi dan hasilnya"
+msgstr "Epidemiological investigation and results"
+
+msgid "Per minggu"
+msgstr "By week"
+
+msgid "Peran"
+msgstr "Role"
+
+msgid ""
+"Peran, sektor, cakupan wilayah, dan izin setiap pengguna. Peran hanyalah "
+"paket izin bawaan; izin tambahan dapat diberikan per pengguna atau per grup "
+"lewat halaman admin ("
+msgstr ""
+"Roles, sectors, geographic coverage and permissions by user. Roles provide "
+"default permissions. Administrators can grant additional permissions to "
+"users or groups in the admin portal ("
+
+msgid "Peran, sektor, dan izin"
+msgstr "Roles, sectors and permissions"
+
+msgid "Peran:"
+msgstr "Role:"
+
+msgid "Periksa contoh hasil di bawah, lalu:"
+msgstr "Review the sample below, then"
+
+msgid "Periode"
+msgstr "Period"
+
+msgid ""
+"Perkiraan beberapa minggu ke depan dari model sederhana, lengkap dengan "
+"rentang kemungkinannya. Prakiraan"
+msgstr "Estimates for upcoming weeks include prediction intervals. Forecasts"
+
+msgid "Perkiraan penduduk"
+msgstr "Estimated population"
+
+msgid "Perlu ditinjau"
+msgstr "Review needed"
+
+msgid "Perlu perhatian"
+msgstr "Needs attention"
+
+msgid "Perlu tindak lanjut"
+msgstr "Follow-up needed"
+
+msgid "Permenkes No. 1 Tahun 2026"
+msgstr "Permenkes No. 1 of 2026"
+
+msgid "Persentase minggu yang"
+msgstr "Percentage of weeks"
+
+msgid "Pertanyaan"
+msgstr "Question"
+
+msgid "Pertanyaan keputusan"
+msgstr "Decision questions"
+
+msgid "Pertanyaan umum"
+msgstr "Frequently asked questions"
+
+msgid "Pertanyaan verifikasi (draf, bukan SOP)"
+msgstr "Verification questions (draft only)"
+
+msgid "Perubahan curah hujan dan suhu udara dibandingkan dengan pola lokal."
+msgstr "Changes in rainfall and temperature compared with local patterns."
+
+msgid "Pesan"
+msgstr "Message"
+
+msgid "Pesan baru ke sektor lain"
+msgstr "New message to another sector"
+
+msgid "Pesan validasi"
+msgstr "Validation message"
+
+msgid "Peserta"
+msgstr "Participants"
+
+msgid "Peserta:"
+msgstr "Participants:"
+
+msgid "Peta"
+msgstr "Map"
+
+msgid "Peta Sinyal"
+msgstr "Signal map"
+
+msgid ""
+"Peta menampilkan data per minggu ISO. Waktu pembaruan berbeda untuk setiap "
+"sumber. Periksa tanggal pelaporan yang tertera di dasbor."
+msgstr ""
+"The map shows data by ISO week. Each source has its own update schedule. "
+"Check the reporting dates on the dashboard."
+
+msgid "Peta sinyal"
+msgstr "Signal map"
+
+msgid "Petakan ke (disimpan sebagai alias)"
+msgstr "Map to (saved as an alias)"
+
+msgid "Petugas input"
+msgstr "Data entry officer"
+
+msgid ""
+"Pilih Masuk, lalu Daftar untuk membuat akun. Administrator instansi Anda "
+"perlu mengaktifkan akun sebelum Anda dapat membuka dasbor."
+msgstr ""
+"Select Sign in, then Sign up to create an account. Your organization’s "
+"administrator must activate your account before you can open the dashboard."
+
+msgid "Pilih file"
+msgstr "Choose file"
+
+msgid "Pilih kab/kota…"
+msgstr "Select a district or city…"
+
+msgid "Pilih minggu"
+msgstr "Select week"
+
+msgid "Pilih minggu lain di Tinjauan"
+msgstr "Select a different week in Review"
+
+msgid "Pilih panel grafik"
+msgstr "Select chart panels"
+
+msgid "Pilih…"
+msgstr "Select…"
+
+msgid ""
+"Pita gelap = interval 50%, pita terang = interval 80%. Horizon yang tidak "
+"berurutan digambar terpisah. Data nasional WHO FluID; bukan prakiraan untuk "
+"kab/kota."
+msgstr ""
+"Dark bands show 50% intervals and light bands show 80% intervals. Separate "
+"segments indicate gaps in forecast horizons. These national WHO FluID "
+"forecasts do not apply to individual districts or cities."
+
+msgid ""
+"Pita ungu pada panel Hewan = bulan dengan kejadian terkonfirmasi (Sitrep "
+"PKH, resolusi bulanan; jendela = semua minggu ISO bulan itu)."
+msgstr ""
+"Purple bands in the animal panel mark months with confirmed events in PKH "
+"situation reports. Each band includes all ISO weeks overlapping the month."
+
+msgid "Prakiraan"
+msgstr "Forecast"
+
+msgid "Prakiraan ILI dan SARI nasional"
+msgstr "National ILI and SARI forecasts"
+
+msgid ""
+"Prakiraan adalah perkiraan beberapa minggu ke depan dari sebuah model, "
+"lengkap dengan rentang kemungkinannya. Prakiraan"
+msgstr ""
+"Forecasts estimate upcoming weeks with a range of possible outcomes. "
+"Forecasts"
+
+msgid ""
+"Prakiraan beberapa minggu ke depan dari model sederhana, selalu berlabel "
+"eksperimental, tidak memengaruhi sektor bersinyal, dan hanya ditampilkan "
+"bila lolos uji. Protokol, metode, hasil uji, dan rujukannya ada di"
+msgstr ""
+"Short-term forecasts use simple models. They are experimental, do not affect"
+" sector signals and appear only after passing evaluation. See the protocol, "
+"methods, test results and references on the"
+
+msgid "Prakiraan vs kejadian (uji retrospektif)"
+msgstr "Forecasts vs. observations (retrospective test)"
+
+msgid "Pratinjau pemetaan kolom"
+msgstr "Preview column mapping"
+
+msgid "Prioritas"
+msgstr "Priority"
+
+msgid "Proses masuk dengan Google dibatalkan."
+msgstr "Google sign-in was canceled."
+
+msgid "Protokol (versi"
+msgstr "Protocol (version"
+
+msgid "Prototipe"
+msgstr "Prototype"
+
+msgid "Provinsi"
+msgstr "Province"
+
+msgid "Publik asli"
+msgstr "Public"
+
+msgid "Putusan"
+msgstr "Decision"
+
+msgid "Rancangan SINYAL"
+msgstr "SINYAL design"
+
+msgid "Rata-rata meleset (kasus per minggu)"
+msgstr "Mean absolute error (weekly cases)"
+
+msgid "Rata-rata meleset terhadap rata-rata kejadian"
+msgstr "Mean absolute error relative to mean observations"
+
+msgid "Rencana tindak lanjut"
+msgstr "Follow-up plan"
+
+msgid "Rencana:"
+msgstr "Plan:"
+
+msgid "Rentang data"
+msgstr "Data range"
+
+msgid ""
+"Rerata mingguan (µg/m³, hari lokal WIB; minggu dengan kurang dari 5 hari "
+"lengkap tidak ditampilkan). Garis putus = nilai per jam tertinggi dalam "
+"minggu."
+msgstr ""
+"Weekly averages in µg/m³ using local WIB days. Weeks with fewer than five "
+"complete days are hidden. The dotted line shows the highest hourly reading "
+"each week."
+
+msgid "Resmi"
+msgstr "Official"
+
+msgid "Respons terpadu."
+msgstr "United response."
+
+msgid "Rincian dan lisensi"
+msgstr "Details and licenses"
+
+msgid "Rincian lain"
+msgstr "More details"
+
+msgid "Rincian mingguan untuk sumber"
+msgstr "Weekly details for source"
+
+msgid "Rincian mingguan:"
+msgstr "Weekly details:"
+
+msgid "Ringkasan per sumber"
+msgstr "Summary by source"
+
+msgid "Ringkasan siap kirim"
+msgstr "Summary to share"
+
+msgid ""
+"Ringkasan, situasi nasional, temuan, tindak lanjut, kualitas data, dan "
+"metode dalam satu dokumen A4 yang bisa disunting. Mengikuti cakupan wilayah "
+"Anda."
+msgstr ""
+"An editable A4 document covering the national situation, findings, follow-"
+"up, data quality and methods for your assigned regions."
+
+msgid "Riwayat file format bebas"
+msgstr "Custom upload history"
+
+msgid "Riwayat perubahan protokol"
+msgstr "Protocol history"
+
+msgid "Riwayat unggahan"
+msgstr "Upload history"
+
+msgid "Ruang koordinasi"
+msgstr "Coordination center"
+
+msgid "Rujukan"
+msgstr "References"
+
+msgid "Rujukan resmi yang sudah dibaca tetapi belum dipakai ("
+msgstr "Official references reviewed but not yet applied ("
+
+msgid "SARI nasional"
+msgstr "National SARI"
+
+msgid "SD dari minggu yang sama ±"
+msgstr "standard deviations for the same week ±"
+
+msgid "SD dari riwayat wilayah itu sendiri."
+msgstr "standard deviations from local history."
+
+msgid ""
+"SINYAL membandingkan jumlah kasus mingguan dengan pola musiman setempat. "
+"Minggu tanpa laporan tetap ditandai sebagai data kosong."
+msgstr ""
+"SINYAL compares weekly cases with local seasonal patterns. Weeks without "
+"reports are marked as missing."
+
+msgid ""
+"SINYAL menandai kabupaten atau kota untuk ditinjau ketika sedikitnya dua "
+"sektor menunjukkan sinyal pada minggu yang sama."
+msgstr ""
+"SINYAL flags a district or city for review when at least two sectors show "
+"signals in the same week."
+
+msgid ""
+"SINYAL menandai nilai yang jauh di atas atau di bawah kondisi biasanya. "
+"Analis dapat memeriksa kapan perubahan itu terjadi terhadap kenaikan kasus."
+msgstr ""
+"SINYAL flags unusually high or low values. Analysts can compare the timing "
+"of these changes with increases in cases."
+
+msgid ""
+"SINYAL menghubungkan data kesehatan manusia, hewan, dan lingkungan untuk "
+"mengenali risiko lebih awal dan mengoordinasikan tindak lanjut lintas "
+"sektor."
+msgstr ""
+"SINYAL connects human, animal and environmental health data to identify "
+"risks early and coordinate action across sectors."
+
+msgid ""
+"SINYAL menilai tiap kab/kota per minggu dengan cara triangulasi, yaitu "
+"menyilangkan data tiga sektor (manusia, hewan, lingkungan) untuk melihat "
+"apakah sinyalnya muncul bersamaan. Semakin banyak sektor yang bersinyal, "
+"semakin layak kab/kota itu ditinjau. Temuan lintas sektor adalah kab/kota "
+"pada satu minggu dengan dua sektor bersinyal atau lebih."
+msgstr ""
+"SINYAL compares human, animal and environmental signals for each district or"
+" city every week. More sectors with signals indicate higher priority for "
+"review. A cross-sector finding means at least two sectors have signals in "
+"the same district or city and week."
+
+msgid "Saat ini"
+msgstr "Currently"
+
+msgid ""
+"Salin ke email atau WhatsApp untuk sektor yang tidak memakai SINYAL. Hanya "
+"agregat, tanpa data individu."
+msgstr ""
+"Copy to email or WhatsApp for sectors outside SINYAL. Share aggregate data "
+"only."
+
+msgid "Salin ringkasan"
+msgstr "Copy summary"
+
+msgid "Saran"
+msgstr "Recommendation"
+
+msgid "Saran narasumber dan status penerapan"
+msgstr "Expert recommendations and implementation status"
+
+msgid "Saran tindak lanjut"
+msgstr "Suggested follow-up"
+
+msgid "Saring"
+msgstr "Filter"
+
+msgid "Sasaran"
+msgstr "Target"
+
+msgid "Sasaran:"
+msgstr "Targets:"
+
+msgid "Satu"
+msgstr "One"
+
+msgid "Satu baris adalah satu"
+msgstr "Each row shows one"
+
+msgid "Satu sektor bersinyal"
+msgstr "One sector with a signal"
+
+msgid "Seberapa sering data diperbarui?"
+msgstr "How often is the data updated?"
+
+msgid "Sektor"
+msgstr "Sector"
+
+msgid "Sektor Anda:"
+msgstr "Your sector:"
+
+msgid "Sektor bersinyal"
+msgstr "Sectors with signals"
+
+msgid "Sektor dan alasan"
+msgstr "Sectors and reasons"
+
+msgid "Sektor pemantauan"
+msgstr "Sectors"
+
+msgid "Selamat datang kembali"
+msgstr "Welcome back"
+
+msgid "Selesai"
+msgstr "Completed"
+
+msgid "Semua"
+msgstr "All"
+
+msgid "Semua aksi"
+msgstr "All actions"
+
+msgid "Semua kab/kota"
+msgstr "All districts and cities"
+
+msgid "Semua minggu"
+msgstr "All weeks"
+
+msgid "Semua nama/kode wilayah cocok dengan referensi Kemendagri."
+msgstr "All names and codes match the Ministry of Home Affairs reference."
+
+msgid "Semua pengguna"
+msgstr "All users"
+
+msgid "Semua provinsi"
+msgstr "All provinces"
+
+msgid "Semua riwayat"
+msgstr "Full history"
+
+msgid "Semua sel (kab/kota per minggu)"
+msgstr "All cells (district or city by week)"
+
+msgid "Semua status"
+msgstr "All statuses"
+
+msgid "Senin"
+msgstr "Monday"
+
+msgid ""
+"Seri CAMS adalah keluaran model atmosfer (resolusi asal sekitar 0,4°), bukan"
+" pengukuran di wilayah ini;"
+msgstr ""
+"CAMS provides atmospheric model output at about 0.4° native resolution. It "
+"does not measure local conditions directly."
+
+msgid "Seri konteks nasional/provinsi (WHO, SKDR PDF)"
+msgstr "National and provincial context series (WHO, SKDR PDF)"
+
+msgid "Sesi Google tidak valid atau kedaluwarsa. Silakan coba lagi."
+msgstr "Your Google session is invalid or expired. Please try again."
+
+msgid ""
+"Setiap aturan di bawah dipakai menentukan sinyal. Statusnya menyatakan asal "
+"definisi:"
+msgstr ""
+"The following rules determine signals. The status identifies the source of "
+"each definition:"
+
+msgid ""
+"Setiap berkas asli disimpan dengan sidik SHA-256 dan setiap pengambilan "
+"dicatat di log audit."
+msgstr ""
+"SINYAL stores each original file with a SHA-256 fingerprint and logs each "
+"retrieval."
+
+msgid "Siapa yang melapor, siapa belum"
+msgstr "Who has submitted a report?"
+
+msgid "Simpan"
+msgstr "Save"
+
+msgid "Simpan tindak lanjut"
+msgstr "Save follow-up"
+
+msgid "Sintetis"
+msgstr "Synthetic"
+
+msgid "Sinyal"
+msgstr "Signal"
+
+msgid "Sinyal berarti"
+msgstr "Signal meaning"
+
+msgid ""
+"Sinyal di satu kab/kota diteruskan ke sektor lain agar diperiksa bersama. "
+"Setiap pesan punya tenggat tanggapan."
+msgstr ""
+"Forward local signals to other sectors for joint review. Each message has a "
+"response deadline."
+
+msgid ""
+"Sinyal menunjukkan bahwa suatu indikator melewati ambang pemantauan. Analis "
+"perlu memverifikasi temuan sebelum menentukan tindakan."
+msgstr ""
+"A signal means an indicator crossed a monitoring threshold. Analysts verify "
+"findings before deciding how to respond."
+
+msgid "Sistem (otomatis)"
+msgstr "System (automatic)"
+
+msgid "Sistem Kewaspadaan Dini One Health"
+msgstr "One Health Early Warning System"
+
+msgid ""
+"Sistem memeriksa kolom, kode wilayah, periode, dan nilai sebelum menyimpan "
+"laporan."
+msgstr ""
+"The system checks columns, region codes, dates and values before saving "
+"reports."
+
+msgid "Sitasi"
+msgstr "Citation"
+
+msgid "Status dan catatan analis"
+msgstr "Status and analyst notes"
+
+msgid "Status dan tanggapan"
+msgstr "Status and response"
+
+msgid "Status sumber dan pembaruan terakhir"
+msgstr "Source status and latest updates"
+
+msgid "Sudah"
+msgstr "Done"
+
+msgid "Sudah bersumber rujukan"
+msgstr "Supported by references"
+
+msgid "Sudah dibaca"
+msgstr "Read"
+
+msgid "Sudah punya akun?"
+msgstr "Already have an account?"
+
+msgid "Suhu"
+msgstr "Temperature"
+
+msgid "Suhu (°C)"
+msgstr "Temperature (°C)"
+
+msgid "Sumber"
+msgstr "Source"
+
+msgid "Sumber (tebakan:"
+msgstr "Source (inferred:"
+
+msgid "Sumber dan lisensi data ("
+msgstr "Data sources and licenses ("
+
+msgid "Sumber dan lisensi pada mode ini"
+msgstr "Sources and licenses in this mode"
+
+msgid "Sumber data"
+msgstr "Data source"
+
+msgid "Sumber data publik"
+msgstr "Public data sources"
+
+msgid "Sumber data publik dan lisensi"
+msgstr "Public data sources and licenses"
+
+msgid "Sumber:"
+msgstr "Source:"
+
+msgid "Sumber: Data contoh sintetis buatan komputer (bukan data nyata)."
+msgstr "Source: Computer-generated synthetic examples."
+
+msgid ""
+"Sumber: Sitrep Ditjen PKH Kementan (data iSIKHNAS, diagnosa definitif). "
+"Lisensi tidak dinyatakan; mohon izin tertulis sebelum publikasi."
+msgstr ""
+"Source: Ministry of Agriculture PKH situation reports (confirmed diagnoses "
+"from iSIKHNAS). License unspecified. Request written permission before "
+"publication."
+
+msgid "Syarat tampil: sedikitnya"
+msgstr "Display criteria include at least"
+
+msgid "Tahun"
+msgstr "Year"
+
+msgid "Tahun bawaan"
+msgstr "Default year"
+
+msgid "Tahun bawaan (opsional, bila tahun tidak ada di file)"
+msgstr "Default year (optional if missing from the file)"
+
+msgid ""
+"Tambahan dari pedoman resmi: SARI naik 2× dari minggu sebelumnya (M3) dan "
+"ILI atau SARI naik 3 minggu berturut-turut (M4). Rincian dan sumbernya ada "
+"pada tabel di bawah."
+msgstr ""
+"Additional criteria from official guidance include SARI doubling from the "
+"previous week (M3) and ILI or SARI rising for three consecutive weeks (M4). "
+"See details and references below."
+
+msgid "Tampilan kualitas data"
+msgstr "Data quality views"
+
+msgid "Tampilan peta sinyal"
+msgstr "Signal map views"
+
+msgid "Tampilan tinjauan"
+msgstr "Review views"
+
+msgid "Tampilkan kata sandi"
+msgstr "Show password"
+
+msgid "Tampilkan:"
+msgstr "Show:"
+
+msgid "Tandai dibaca"
+msgstr "Mark as read"
+
+msgid "Tandai selesai"
+msgstr "Mark as complete"
+
+msgid "Tanggapan atau tindak lanjut sektor Anda…"
+msgstr "Your sector’s response or follow-up…"
+
+msgid "Tarik kembali unggahan"
+msgstr "Withdraw upload"
+
+msgid "Tarik kembali unggahan ini"
+msgstr "Withdraw this upload"
+
+msgid "Templat CSV per sumber"
+msgstr "CSV templates by source"
+
+msgid "Temuan (dua sektor bersinyal atau lebih) + status analis"
+msgstr "Findings (two or more sectors with signals) and analyst status"
+
+msgid "Temuan bersumber rujukan ("
+msgstr "Findings supported by reference sources ("
+
+msgid "Temuan eksperimental, belum bersumber rujukan resmi ("
+msgstr "Experimental findings without official references ("
+
+msgid "Temuan minggu"
+msgstr "Findings for week"
+
+msgid "Temuan minggu lain yang belum ditinjau ("
+msgstr "Unreviewed findings from other weeks ("
+
+msgid "Tenggat"
+msgstr "Deadline"
+
+msgid "Tenggat tanggapan"
+msgstr "Response deadline"
+
+msgid "Terakhir diperbarui"
+msgstr "Last updated"
+
+msgid "Terapkan koreksi dan pratinjau ulang"
+msgstr "Apply corrections and preview again"
+
+msgid "Terkirim"
+msgstr "Sent"
+
+msgid "Tersalin"
+msgstr "Copied"
+
+msgid "Tetangga (untuk sinyal hewan):"
+msgstr "Neighbors used for animal signals:"
+
+msgid ""
+"Tiap kab/kota per minggu ISO diberi jumlah sektor bersinyal (0 sampai 3): "
+"manusia, hewan, lingkungan. Geser bilah untuk berpindah minggu."
+msgstr ""
+"Each district or city shows how many sectors have signals for the selected "
+"ISO week, from zero to three. Move the slider to change weeks."
+
+msgid "Tidak"
+msgstr "No"
+
+msgid "Tidak ada catatan untuk saringan ini."
+msgstr "No records match this filter."
+
+msgid "Tidak ada deteksi A(H5) pada periode grafik."
+msgstr "No A(H5) detections in this period."
+
+msgid ""
+"Tidak ada kab/kota dengan dua sektor bersinyal atau lebih pada minggu ini."
+msgstr "No district or city has signals in two or more sectors this week."
+
+msgid "Tidak ada kasus ILI/SARI tingkat kab/kota untuk"
+msgstr "No district or city ILI/SARI case data for"
+
+msgid ""
+"Tidak ada kejadian penyakit relevan di wilayah ini maupun tetangganya sejak "
+"Sitrep tersedia (Mei 2025)."
+msgstr ""
+"No relevant disease events recorded in this region or its neighbors since "
+"reporting began in May 2025."
+
+msgid "Tidak ada sektor bersinyal"
+msgstr "No sectors with signals"
+
+msgid "Tidak ada sinyal untuk filter ini."
+msgstr "No signals match these filters."
+
+msgid "Tidak aktif"
+msgstr "Inactive"
+
+msgid "Tidak benar (data salah atau alarm palsu)"
+msgstr "Invalid data or false alarm"
+
+msgid ""
+"Tidak dapat masuk dengan Google. Silakan coba lagi atau gunakan nama "
+"pengguna."
+msgstr "Google sign-in failed. Try again or use your username."
+
+msgid "Tidak memengaruhi sektor bersinyal"
+msgstr "Does not affect sector signals"
+
+msgid "Tiga sektor pemantauan"
+msgstr "Three sectors under surveillance"
+
+msgid "Tindak lanjut"
+msgstr "Follow-up"
+
+msgid "Tingkat"
+msgstr "Reporting level"
+
+msgid "Tingkat header"
+msgstr "Header levels"
+
+msgid "Tingkat:"
+msgstr "Level:"
+
+msgid ""
+"Tinjau bukti dan tindak lanjut untuk wilayah dan minggu yang dipilih. Temuan"
+" perlu diverifikasi."
+msgstr ""
+"Review evidence and follow-up for the selected region and week. Findings "
+"need verification."
+
+msgid "Tinjauan dan koordinasi"
+msgstr "Review and coordination"
+
+msgid "Tinjauan temuan"
+msgstr "Review findings"
+
+msgid "Titik panas"
+msgstr "Hotspots"
+
+msgid "Titik panas (FIRMS)"
+msgstr "Hotspots (FIRMS)"
+
+msgid "Titik panas (NASA FIRMS):"
+msgstr "Hotspots (NASA FIRMS):"
+
+msgid "Tren SKDR provinsi"
+msgstr "Provincial SKDR trends for"
+
+msgid ""
+"Tren penyakit mirip influenza (ILI) dan infeksi saluran pernapasan akut "
+"berat (SARI)."
+msgstr ""
+"Trends in influenza-like illness (ILI) and severe acute respiratory "
+"infection (SARI)."
+
+msgid "Triangulasi sinyal"
+msgstr "Signal triangulation"
+
+msgid ""
+"Triangulate Surveillance One Health. Hanya data agregat kab/kota per minggu "
+"ISO, tanpa data individu."
+msgstr ""
+"Triangulate Surveillance One Health. Weekly district and city totals only. "
+"No individual records."
+
+msgid "Tulis catatan…"
+msgstr "Write a note…"
+
+msgid "Tulis temuan lapangan, pertanyaan, atau permintaan ke sektor lain"
+msgstr "Share field findings, questions or requests with other sectors"
+
+msgid "Ubah pemetaan / struktur"
+msgstr "Edit mapping / structure"
+
+msgid "Uji belum dijalankan. Jalankan"
+msgstr "Tests have not run yet. Run"
+
+msgid "Ukuran"
+msgstr "Measure"
+
+msgid ""
+"Ukuran: skor interval tertimbang (WIS) dan cakupan interval 80%. Interval "
+"dibentuk dari sebaran galat historis model itu sendiri (empiris)."
+msgstr ""
+"Measures include weighted interval score (WIS) and 80% interval coverage. "
+"Intervals use the empirical distribution of each model’s historical errors."
+
+msgid "Ulangi kata sandi"
+msgstr "Repeat password"
+
+msgid "Unduh CSV"
+msgstr "Download CSV"
+
+msgid "Unduh Excel (.xlsx)"
+msgstr "Download Excel (.xlsx)"
+
+msgid "Unduh buletin (Word)"
+msgstr "Download bulletin (Word)"
+
+msgid "Unduh buletin minggu terbaru (.docx)"
+msgstr "Download latest weekly bulletin (.docx)"
+
+msgid "Unduh data dan hasil"
+msgstr "Download data and results"
+
+msgid ""
+"Unduh hasil penilaian sinyal untuk diskusi kelompok terarah (FGD) atau rapat"
+" lintas sektor. Setiap ekspor dicatat di log audit. Kolom"
+msgstr ""
+"Download signal assessments for focus groups and cross-sector meetings. Each"
+" export is logged. The"
+
+msgid "Unggah dan analisis"
+msgstr "Upload and analyze"
+
+msgid "Unggah data"
+msgstr "Upload data"
+
+msgid "Unggah dengan templat"
+msgstr "Upload with template"
+
+msgid "Unggah ekspor mingguan dari sistem sumber"
+msgstr "Upload weekly exports from the source system"
+
+msgid ""
+"Unggah ekspor/rekap apa adanya: CSV atau Excel (.xlsx/.xls), boleh ada judul"
+" di atas tabel, header bertingkat, sel gabungan, baris total, format per "
+"laporan (panjang) atau minggu sebagai kolom (lebar). Kolom dipetakan "
+"otomatis dengan aturan (kamus sinonim + kemiripan teks + pola isi) — tanpa "
+"AI. Anda meninjau dan mengoreksi pemetaan sebelum data divalidasi."
+msgstr ""
+"Upload CSV or Excel (.xlsx/.xls) reports with titles, multiple headers, "
+"merged cells, totals or weeks in separate columns. Rules use synonyms, text "
+"similarity and content patterns to map fields automatically without AI. "
+"Review and correct the mapping before validation."
+
+msgid "Unggah format bebas"
+msgstr "Custom upload"
+
+msgid ""
+"Unggahan ini diimpor sebelum fitur tarik kembali, jadi nilai lama yang "
+"pernah ditimpa tidak tersimpan: semua baris yang masih berasal dari unggahan"
+" ini akan dihapus, termasuk yang dulu sudah ada."
+msgstr ""
+"This import predates withdrawal tracking. Earlier values were not saved. All"
+" rows still linked to this upload will be removed, including previously "
+"existing rows."
+
+msgid "Unit analisis"
+msgstr "Unit of analysis"
+
+msgid ""
+"Untuk file Excel atau CSV yang formatnya lain: ada judul di atas tabel, "
+"header bertingkat, format per laporan, atau minggu sebagai kolom."
+msgstr ""
+"Use this for Excel or CSV files with titles above the table, multiple header"
+" rows, one report per row or one week per column."
+
+msgid ""
+"Untuk menanyakan atau meminta sesuatu pada sektor lain di satu kab/kota, "
+"tanpa harus ada sinyal. Pesan tercatat di log audit dan punya tenggat "
+"tanggapan seperti notifikasi lain."
+msgstr ""
+"Contact another sector in a district or city even when no signal is present."
+" SINYAL records each message in the audit log and sets a response deadline."
+
+msgid ""
+"Untuk tiap minggu, garis putus-putus menunjukkan apa yang akan diprakirakan "
+"model sekian minggu sebelumnya, hanya dengan data sampai saat itu. "
+"Bandingkan dengan garis kejadian."
+msgstr ""
+"The dashed line shows the prediction made for each week using only data "
+"available up to the forecast date. Compare it with the observed line."
+
+msgid "Upaya yang telah dilakukan"
+msgstr "Actions taken"
+
+msgid "Upaya:"
+msgstr "Actions:"
+
+msgid "Validasi file"
+msgstr "Validate file"
+
+msgid "Validasi laporan"
+msgstr "Report validation"
+
+msgid "Verifikasi dan respons"
+msgstr "Verification and response"
+
+msgid "Verifikasi:"
+msgstr "Verification:"
+
+msgid "WIS relatif"
+msgstr "Relative WIS"
+
+msgid ""
+"WIS relatif di bawah 1 berarti lebih baik daripada pembanding terberat. "
+"Provinsi (SKDR) baru punya sekitar 35 titik per provinsi, terlalu pendek "
+"untuk model musiman."
+msgstr ""
+"Relative WIS below 1 indicates better performance than the strongest "
+"benchmark. SKDR has about 35 observations per province, too few for seasonal"
+" models."
+
+msgid "Waktu"
+msgstr "Time"
+
+msgid "Waktu (WIB)"
+msgstr "Time (WIB)"
+
+msgid "Wilayah"
+msgstr "Region"
+
+msgid "Wilayah ini dan tetangganya. Penyakit yang menyalakan lapisan Hewan:"
+msgstr ""
+"This region and its neighbors. Diseases that trigger the animal sector:"
+
+msgid "Ya"
+msgstr "Yes"
+
+msgid "Yang diminta"
+msgstr "Requested action"
+
+msgid "Yang terlihat"
+msgstr "Observations"
+
+msgid "adalah data contoh, dan"
+msgstr "contains sample data, and"
+
+msgid ""
+"adalah keduanya (seri sintetis diberi label [sintetis]). Sinyal dihitung "
+"terpisah per mode."
+msgstr ""
+"includes both, with synthetic series labeled [sintetis]. Each mode "
+"calculates signals separately."
+
+msgid ""
+"adalah satu kab/kota (kode Kemendagri) pada satu minggu ISO. Semua sumber "
+"dipetakan ke sel ini, dan hanya data agregat yang dipakai."
+msgstr ""
+"represents one district or city (Ministry of Home Affairs code) in one ISO "
+"week. All sources map to this unit using aggregate data only."
+
+msgid "adalah semua data non-sintetis (sumber publik dan unggahan asli),"
+msgstr ""
+"includes all non-synthetic data from public sources and actual uploads,"
+
+msgid "aktivitas"
+msgstr "activities"
+
+msgid "apa adanya"
+msgstr "as supplied"
+
+msgid "arsip."
+msgstr "archived."
+
+msgid "asal bergulir"
+msgstr "rolling origin"
+
+msgid "atau"
+msgstr "or"
+
+msgid "aturan resmi pada data yang berbeda,"
+msgstr "an official rule applied to different data,"
+
+msgid "baca saja"
+msgstr "read only"
+
+msgid "baris"
+msgstr "rows"
+
+msgid "baris (lolos + peringatan)"
+msgstr "rows (passed and warnings)"
+
+msgid "baris data dibaca"
+msgstr "data rows read"
+
+msgid "baris dibaca →"
+msgstr "rows read →"
+
+msgid "baris kab/kota-minggu."
+msgstr "district or city weeks."
+
+msgid "baris yang dibuat unggahan ini dihapus"
+msgstr "rows created by this upload will be removed"
+
+msgid "baris yang sebelumnya ditimpa dikembalikan ke nilai lamanya"
+msgstr "previously overwritten rows will revert to their earlier values"
+
+msgid "baris)"
+msgstr "rows)"
+
+msgid "baris, skor"
+msgstr "rows, score"
+
+msgid "baru"
+msgstr "new"
+
+msgid "belum"
+msgstr "pending"
+
+msgid "belum ada data"
+msgstr "no data"
+
+msgid "belum diverifikasi"
+msgstr "unverified"
+
+msgid "belum pernah"
+msgstr "never"
+
+msgid "belum tersedia"
+msgstr "unavailable"
+
+msgid "bukan sinyal"
+msgstr "are separate from signals"
+
+msgid "dampak"
+msgstr "impact"
+
+msgid "dan"
+msgstr "and"
+
+msgid "dari"
+msgstr "of"
+
+msgid "dari model"
+msgstr "using the model"
+
+msgid "dari simpanan,"
+msgstr "cached,"
+
+msgid "data pribadi?"
+msgstr "personal data?"
+
+msgid "data tumpang-tindih terlalu sedikit"
+msgstr "too few overlapping records"
+
+msgid "dengan Google"
+msgstr "with Google"
+
+msgid "diambil,"
+msgstr "retrieved,"
+
+msgid "dihitung"
+msgstr "counted"
+
+msgid "dihitung sebagai sektor bersinyal (ubah dengan"
+msgstr "counted as a sector (change with"
+
+msgid ""
+"diimpor tetapi sebaiknya diverifikasi ke pengelola sistem sumber (umpan "
+"balik ke daerah). Menampilkan"
+msgstr ""
+"are imported but should be verified with the source administrator. Showing"
+
+msgid "dijalankan"
+msgstr "run on"
+
+msgid "dikutip dari dokumen resmi,"
+msgstr "quoted from an official document,"
+
+msgid "dilaporkan"
+msgstr "reported"
+
+msgid "ditanggapi"
+msgstr "answered"
+
+msgid "ditolak"
+msgstr "rejected"
+
+msgid "diunduh,"
+msgstr "downloaded,"
+
+msgid "dua sektor bersinyal"
+msgstr "two sectors with signals"
+
+msgid "gabungan"
+msgstr "combined"
+
+msgid "halaman Prakiraan"
+msgstr "Forecast page"
+
+msgid "hasil"
+msgstr "outcomes"
+
+msgid "hujan"
+msgstr "rainfall"
+
+msgid "ilustrasi, bukan data nyata"
+msgstr "illustrative data only"
+
+msgid "jiwa ("
+msgstr "people ("
+
+msgid "kab/kota"
+msgstr "districts or cities"
+
+msgid "kab/kota dengan satu sektor aktif"
+msgstr "districts or cities with one active sector"
+
+msgid "kab/kota perlu ditinjau (2 sektor bersinyal)"
+msgstr "districts or cities to review (2 sectors)"
+
+msgid "kab/kota prioritas (3 sektor bersinyal)"
+msgstr "priority districts or cities (3 sectors)"
+
+msgid "kasus."
+msgstr "cases."
+
+msgid "keluaran"
+msgstr "outputs"
+
+msgid "keyakinan rendah — mohon dicek"
+msgstr "low confidence — check mapping"
+
+msgid "kolom minggu →"
+msgstr "week column →"
+
+msgid "lainnya"
+msgstr "more"
+
+msgid "lewat tenggat"
+msgstr "overdue"
+
+msgid "lewat tenggat belum ditanggapi"
+msgstr "overdue responses"
+
+msgid "lolos"
+msgstr "passed"
+
+msgid "masukan"
+msgstr "inputs"
+
+msgid ""
+"menandai data contoh; setiap ekspor membawa sumber dan catatan lisensi "
+"(kolom"
+msgstr ""
+"column identifies sample data. Every export includes sources and licensing "
+"notes in"
+
+msgid ""
+"menjalankannya otomatis; di VPS tanpa Docker gunakan cron atau systemd timer"
+" (lihat README dan DEPLOY_VPS.md). Opsi:"
+msgstr ""
+"service runs automatically. On a VPS without Docker, use cron or a systemd "
+"timer (see README and DEPLOY_VPS.md). Options:"
+
+msgid "mgg"
+msgstr "wk"
+
+msgid "minggu"
+msgstr "weeks"
+
+msgid "minggu dan aturan tetangga tetap berlaku. Hanya penyakit"
+msgstr "week window and neighboring region rules still apply. Only diseases"
+
+msgid "minggu di tahun sebelumnya. Cadangan: riwayat 3 tahun."
+msgstr "weeks in prior years. The fallback uses three years of data."
+
+msgid "minggu pada tahun-tahun sebelumnya (minimal"
+msgstr "weeks in previous years (at least"
+
+msgid "minggu setelah"
+msgstr "weeks after"
+
+msgid "minggu terakhir (asal tiap"
+msgstr "weeks (one origin every"
+
+msgid "minggu)"
+msgstr "weeks)"
+
+msgid "minggu). Wilayah yang tidak melapor"
+msgstr "weeks). Missing reports"
+
+msgid "minggu); hanya data yang sudah ada pada saat asal yang dipakai."
+msgstr "weeks). Each forecast only uses information available at its origin."
+
+msgid "minggu."
+msgstr "weeks."
+
+msgid "mis. 2026"
+msgstr "e.g. 2026"
+
+msgid "model lolos."
+msgstr "models passed."
+
+msgid "nama wilayah belum cocok."
+msgstr "unmatched region names."
+
+msgid "nasional"
+msgstr "national"
+
+msgid "nasional pada horizon"
+msgstr "at national level,"
+
+msgid "notifikasi baru untuk Anda"
+msgstr "new notifications for you"
+
+msgid "notifikasi lewat tenggat"
+msgstr "overdue notifications"
+
+msgid "notifikasi otomatis"
+msgstr "automatic notifications"
+
+msgid "oleh"
+msgstr "by"
+
+msgid "pada"
+msgstr "over the last"
+
+msgid ""
+"pada kejadian asap ekstrem dapat menyimpang jauh dari pengukuran sensor."
+msgstr ""
+"During severe smoke events estimates may differ substantially from sensor "
+"readings."
+
+msgid "pada minggu ini."
+msgstr "this week."
+
+msgid "pada mode data ini, jadi panelnya tidak ditampilkan."
+msgstr "in this mode. The panel is hidden."
+
+msgid ""
+"pasangan uji; WIS lebih kecil daripada pembanding terberat pada horizon 1 "
+"dan 4 minggu; cakupan interval 80% antara"
+msgstr ""
+"test pairs, lower WIS than the strongest benchmark at weeks 1 and 4, and 80%"
+" interval coverage between"
+
+msgid "per sumber per kab/kota, periode"
+msgstr "by source and district or city for"
+
+msgid "peringatan"
+msgstr "warnings"
+
+msgid "perlu ditinjau"
+msgstr "review needed"
+
+msgid "pesan"
+msgstr "messages"
+
+msgid "pesan manual"
+msgstr "manual messages"
+
+msgid "peta dasar tidak tersedia"
+msgstr "base map unavailable"
+
+msgid "prioritas"
+msgstr "priority"
+
+msgid "provinsi"
+msgstr "provincial"
+
+msgid "provinsi dapat diuji;"
+msgstr "provinces could be tested."
+
+msgid ""
+"rancangan sendiri yang belum ditinjau pakar dan bukan kriteria Kemenkes atau"
+" WHO. Kode aturan juga tertera pada alasan setiap sinyal."
+msgstr ""
+"a locally designed rule awaiting expert review. These rules are separate "
+"from Ministry of Health and WHO criteria. Rule codes accompany each signal "
+"explanation."
+
+msgid "rencana"
+msgstr "planned"
+
+msgid "sampai"
+msgstr "to"
+
+msgid "satu kab/kota pada satu minggu ISO"
+msgstr "one district or city in one ISO week"
+
+msgid "satu sektor bersinyal"
+msgstr "one sector with a signal"
+
+msgid "sebagai tambahan sektor bersinyal (+1, maksimal 3;"
+msgstr "as an additional sector (+1, maximum 3,"
+
+msgid "sebagian"
+msgstr "partial"
+
+msgid "sebelumnya:"
+msgstr "previously:"
+
+msgid "sedang berjalan"
+msgstr "running"
+
+msgid "sedikitnya"
+msgstr "at least"
+
+msgid "sekali; hasilnya dicatat di"
+msgstr "once. Results are logged in"
+
+msgid "sektor bersinyal"
+msgstr "sectors with signals"
+
+msgid "sel"
+msgstr "cell"
+
+msgid "sementara"
+msgstr "provisional"
+
+msgid "semua"
+msgstr "all"
+
+msgid "sinyal."
+msgstr "signals."
+
+msgid "sistem"
+msgstr "system"
+
+msgid "status masih baru"
+msgstr "status still new"
+
+msgid "sudah"
+msgstr "implemented"
+
+msgid "sudah dikoordinasikan"
+msgstr "coordination started"
+
+msgid "suhu"
+msgstr "temperature"
+
+msgid "sumber ("
+msgstr "sources ("
+
+msgid "tahun). Bila riwayat belum cukup, dipakai"
+msgstr "years). When history is insufficient, the fallback is"
+
+msgid "temuan"
+msgstr "findings"
+
+msgid "temuan lintas sektor"
+msgstr "cross-sector finding"
+
+msgid "temuan lintas sektor untuk ditinjau"
+msgstr "cross-sector findings to review"
+
+msgid "terhadap"
+msgstr "vs."
+
+msgid "terhadap pembanding terberat, cakupan interval 80%"
+msgstr "against the strongest benchmark, 80% interval coverage"
+
+msgid "terhadap pembanding terberat; cakupan interval 80%"
+msgstr "against the strongest benchmark, 80% interval coverage"
+
+msgid "tersimpan"
+msgstr "saved"
+
+msgid "tersimpan di basis data. Berkas:"
+msgstr "saved in database. Files:"
+
+msgid "terukur"
+msgstr "measurable"
+
+msgid "tidak"
+msgstr "not"
+
+msgid "tidak ada data"
+msgstr "no data"
+
+msgid "tidak ada sektor bersinyal"
+msgstr "no sectors with signals"
+
+msgid "tidak boleh dibaca sebagai nol kasus"
+msgstr "do not imply zero cases"
+
+msgid "tidak diimpor. Baris"
+msgstr "are excluded. Rows"
+
+msgid "tidak melapor"
+msgstr "no report"
+
+msgid "tidak memengaruhi sektor bersinyal"
+msgstr "do not affect sector signals"
+
+msgid "tiga sektor bersinyal"
+msgstr "three sectors with signals"
+
+msgid "tindak lanjut"
+msgstr "action"
+
+msgid "titik dalam 4 minggu sampai"
+msgstr "hotspots in the four weeks ending"
+
+msgid "unduh"
+msgstr "download"
+
+msgid "unduh file asli"
+msgstr "download original file"
+
+msgid "validasi #"
+msgstr "validation #"
+
+msgid "ya · dipakai"
+msgstr "yes · used"
+
+msgid "yang mengaktifkan sektor hewan (pengaturan"
+msgstr "can activate the animal health sector (setting"
+
+msgid "· Verifikasi:"
+msgstr "· Verification:"
+
+msgid "· dari file format bebas"
+msgstr "· from custom file"
+
+msgid "· data terakhir"
+msgstr "· latest data"
+
+msgid "· ditarik"
+msgstr "· retrieved"
+
+msgid "· header baris"
+msgstr "· header row"
+
+msgid "· saran:"
+msgstr "· suggestion:"
+
+msgid "· sektor"
+msgstr "· sector"
+
+msgid "· sidik format"
+msgstr "· format fingerprint"
+
+msgid "· sumber"
+msgstr "· source"
+
+msgid "· tenggat"
+msgstr "· due"
+
+msgid "× rata-rata 4 minggu sebelumnya (naik lebih dari 50%)."
+msgstr "× the mean of the previous four weeks (over 50% higher)."
+
+msgid "× spesies"
+msgstr "× species"
+
+msgid "×, terakhir"
+msgstr "×, last"
+
+msgid "— lapisan"
+msgstr "— sector"
+
+msgid "— master wilayah + tetangga"
+msgstr "— regions and their neighbors"
+
+msgid "— pilih —"
+msgstr "— select —"
+
+msgid "— sel kab/kota per minggu"
+msgstr "— weekly district and city cells"
+
+msgid "— status sinyal"
+msgstr "— signal status"
+
+msgid "— ubah pemetaan dan proses ulang"
+msgstr "— edit mapping and reprocess"
+
+msgid "← Peta"
+msgstr "← Map"
+
+msgid "← Unggah data"
+msgstr "← Upload data"
+
+msgid "← Unggah dengan templat"
+msgstr "← Upload with template"
+
+msgid "← Unggah format bebas"
+msgstr "← Custom upload"
+
+msgid "✓ Format dikenali"
+msgstr "✓ Recognized format"
+
+msgid "Sistem sumber data aktif dan sehat"
+msgstr "Active and healthy data sources"
+
+msgid "Kab/kota dengan penanggung jawab sektor"
+msgstr "Districts and cities with sector leads"
+
+msgid "Pengguna aktif"
+msgstr "Active users"
+
+msgid "Dukungan pemerintah daerah, pendanaan, logistik"
+msgstr "Local government support, funding and logistics"
+
+msgid "Pelatihan dan peningkatan kapasitas"
+msgstr "Training and capacity building"
+
+msgid "Penarikan data dari sumber (30 hari)"
+msgstr "Data retrieval from sources (30 days)"
+
+msgid "Perhitungan skor triangulasi"
+msgstr "Triangulation score calculation"
+
+msgid "Notifikasi koordinasi lintas sektor (30 hari)"
+msgstr "Cross-sector notifications (30 days)"
+
+msgid "Unggahan data dari petugas, diimpor (30 hari)"
+msgstr "Staff uploads imported (30 days)"
+
+msgid ""
+"Rapat koordinasi multisektor, konsultasi pemangku kepentingan, kampanye "
+"kesadaran"
+msgstr ""
+"Multisector meetings, stakeholder consultations and awareness campaigns"
+
+msgid "Platform surveilans One Health beroperasi"
+msgstr "Operational One Health surveillance platform"
+
+msgid "Cakupan data 12 minggu terakhir (kab/kota)"
+msgstr "District and city data coverage over the last 12 weeks"
+
+msgid "Sinyal dihasilkan (12 minggu)"
+msgstr "Signals generated (12 weeks)"
+
+msgid "Prakiraan eksperimental yang lolos uji"
+msgstr "Experimental forecasts that passed validation"
+
+msgid "Izin atau perjanjian penggunaan data antarsektor jelas"
+msgstr "Clear permissions or agreements for cross-sector data use"
+
+msgid "Tenaga terlatih dan sesi sosialisasi"
+msgstr "Trained staff and outreach sessions"
+
+msgid "Keterlambatan data (median, minggu)"
+msgstr "Data delay (median weeks)"
+
+msgid "Kelengkapan pelaporan sentinel (12 minggu)"
+msgstr "Sentinel reporting completeness (12 weeks)"
+
+msgid "Notifikasi ditanggapi (90 hari)"
+msgstr "Notifications answered (90 days)"
+
+msgid "Waktu tanggapan (median, jam)"
+msgstr "Response time (median hours)"
+
+msgid "Ditanggapi sebelum tenggat (90 hari)"
+msgstr "Responses before the deadline (90 days)"
+
+msgid "Notifikasi lewat tenggat belum ditanggapi"
+msgstr "Overdue notifications awaiting a response"
+
+msgid "Temuan lintas sektor yang sudah ditinjau (12 minggu)"
+msgstr "Cross-sector findings reviewed (12 weeks)"
+
+msgid "Respons alert: temuan yang sudah diverifikasi (12 minggu)"
+msgstr "Alert response, verified findings (12 weeks)"
+
+msgid "Hasil verifikasi: benar dan tidak benar (12 minggu)"
+msgstr "Verification results, confirmed and false signals (12 weeks)"
+
+msgid "Kesadaran komunitas dan praktik aman"
+msgstr "Community awareness and safe practices"
+
+msgid "Beban penyakit lebih rendah"
+msgstr "Lower disease burden"
+
+msgid "Sistem kesehatan lebih tangguh dan tanggap"
+msgstr "More resilient and responsive health systems"
+
+msgid "Model dapat direplikasi dan diskalakan"
+msgstr "Replicable and scalable model"
+
+msgid "Masukan"
+msgstr "Inputs"
+
+msgid "Aktivitas"
+msgstr "Activities"
+
+msgid "Keluaran"
+msgstr "Outputs"
+
+msgid "Hasil"
+msgstr "Outcomes"
+
+msgid "Dampak"
+msgstr "Impact"
+
+msgid ""
+"Kolaborasi antarsektor, sistem surveilans, infrastruktur, kapasitas, "
+"dukungan daerah."
+msgstr ""
+"Cross-sector collaboration, surveillance systems, infrastructure, capacity "
+"and local support."
+
+msgid ""
+"Konsultasi pemangku kepentingan, sistem surveilans berjalan, rapat "
+"koordinasi, kampanye kesadaran."
+msgstr ""
+"Stakeholder consultation, surveillance operations, coordination meetings and"
+" awareness campaigns."
+
+msgid ""
+"Platform operasional, data prevalensi dan penularan, tenaga terlatih, "
+"perjanjian antarsektor."
+msgstr ""
+"An operational platform, prevalence and transmission data, trained staff and"
+" cross-sector agreements."
+
+msgid ""
+"Deteksi dan pelaporan dini, data real-time untuk keputusan, kesadaran "
+"komunitas."
+msgstr ""
+"Early detection and reporting, real-time data for decisions and community "
+"awareness."
+
+msgid ""
+"Beban penyakit lebih rendah, sistem tangguh, model yang dapat direplikasi."
+msgstr "Lower disease burden, resilient systems and a replicable model."
+
+msgid "Dinas kesehatan"
+msgstr "Health department"
+
+msgid ""
+"Kab/kota mana yang perlu ditinjau minggu ini, dan apa penyebab sinyalnya?"
+msgstr ""
+"Which districts or cities need review this week, and what triggered their "
+"signals?"
+
+msgid "Peta sinyal: Perlu perhatian"
+msgstr "Signal map, areas needing attention"
+
+msgid "Dinas peternakan"
+msgstr "Livestock department"
+
+msgid ""
+"Apakah ada kematian mendadak atau lab zoonosis positif di wilayah saya atau "
+"tetangga?"
+msgstr ""
+"Have there been sudden deaths or positive zoonotic disease tests in my area "
+"or nearby?"
+
+msgid "Tinjauan temuan (sektor hewan)"
+msgstr "Review animal sector findings"
+
+msgid "Dinas lingkungan / BMKG"
+msgstr "Environment department / BMKG"
+
+msgid ""
+"Apakah ada anomali hujan, suhu, atau asap yang mendahului lonjakan kasus?"
+msgstr "Did unusual rainfall, temperature or smoke precede a surge in cases?"
+
+msgid "Peta sinyal dan detail wilayah"
+msgstr "Signal map and regional details"
+
+msgid "Koordinator lintas sektor"
+msgstr "Cross-sector coordinator"
+
+msgid "Sinyal mana yang belum ditanggapi sektor lain dan sudah lewat tenggat?"
+msgstr "Which signals are overdue for a response from another sector?"
+
+msgid "Pimpinan / peneliti"
+msgstr "Leaders / researchers"
+
+msgid "Seberapa lengkap dan tepat waktu data yang mendasari sinyal ini?"
+msgstr "How complete and timely are the data behind this signal?"
+
+msgid "Kualitas data (kelengkapan pelapor dan kesehatan sumber)"
+msgstr "Data quality, reporting completeness and source health"
+
+msgid ""
+"Repositori data One Health nasional: integrasi DHIS2, sistem veteriner, dan "
+"sumber iklim (ERA5)"
+msgstr ""
+"National One Health repository integrating DHIS2, veterinary systems and "
+"ERA5 climate data"
+
+msgid ""
+"Konektor DHIS2 baca saja, kontrak data baku, Open-Meteo ERA5, Sitrep PKH. "
+"Belum: iSIKHNAS langsung dan data satwa liar KLHK."
+msgstr ""
+"Read-only DHIS2 connector, standard data contracts, Open-Meteo ERA5 and PKH "
+"situation reports. Direct iSIKHNAS and KLHK wildlife data are pending."
+
+msgid ""
+"Dasbor interaktif real-time dan lapisan GIS dengan indikator iklim dan data "
+"lab"
+msgstr ""
+"Interactive real-time dashboard and GIS layers with climate indicators and "
+"lab data"
+
+msgid ""
+"Peta sinyal, grafik wilayah dengan hujan, suhu, titik panas, PM2.5, dan lab "
+"zoonosis."
+msgstr ""
+"Signal map and regional charts with rainfall, temperature, hotspots, PM2.5 "
+"and zoonotic disease tests."
+
+msgid "Alat stratifikasi risiko multisektor"
+msgstr "Multisector risk stratification"
+
+msgid "Jumlah sektor bersinyal (0-3) dengan alasan dan kode aturan bersumber."
+msgstr ""
+"Number of sectors with signals (0–3), reasons and rule codes with "
+"references."
+
+msgid "Alur digital dari notifikasi sampai respons"
+msgstr "Digital workflow from notification to response"
+
+msgid "Notifikasi lintas sektor, tenggat, eskalasi manual, status selesai."
+msgstr ""
+"Cross-sector notifications, deadlines, manual escalation and completion "
+"status."
+
+msgid ""
+"Surveilans berbasis kejadian (event-based) dan pelaporan lapangan lewat "
+"ponsel"
+msgstr "Event-based surveillance and mobile field reporting"
+
+msgid ""
+"Formulir laporan kejadian (kejadian atau rumor) yang ramah ponsel; tidak "
+"memengaruhi sektor bersinyal. Menutup celah flu burung 1 kasus dan klaster "
+"tidak lazim."
+msgstr ""
+"Mobile forms for incidents or rumors would cover single avian influenza "
+"cases and unusual clusters without changing sector signal counts."
+
+msgid "Integrasi variabel iklim dengan data epidemiologi"
+msgstr "Integration of climate variables and epidemiological data"
+
+msgid ""
+"Hujan, suhu, titik panas, PM2.5; hujan dan suhu menjadi sinyal penyerta, "
+"sisanya konteks."
+msgstr ""
+"Rainfall and temperature provide supporting signals. Hotspots and PM2.5 "
+"provide context."
+
+msgid ""
+"Variabel penggunaan lahan sebagai pendorong, di samping hujan dan suhu "
+"(Bluesquare)"
+msgstr "Land use alongside rainfall and temperature (Bluesquare)"
+
+msgid ""
+"Belum ada tutupan lahan atau indeks vegetasi (mis. NDVI/EVI) sebagai "
+"konteks. Relevan untuk deforestasi dan perubahan habitat (slide 4, 52)."
+msgstr ""
+"Land cover and vegetation indices such as NDVI/EVI are still missing. These "
+"help explain deforestation and habitat change (slides 4 and 52)."
+
+msgid "Akuntabilitas alur digital: siapa melakukan apa dan kapan (Bluesquare)"
+msgstr "Tracking who did what and when (Bluesquare)"
+
+msgid ""
+"Log audit yang tidak dapat diubah, riwayat status, dan pencatatan penanggap "
+"notifikasi."
+msgstr ""
+"Immutable audit log, status history and records of notification responders."
+
+msgid ""
+"Model prediktif dan identifikasi hotspot; AI hanya bila metode klasik tidak "
+"cukup"
+msgstr ""
+"Predictive models and hotspot identification, using AI only if classical "
+"methods fall short"
+
+msgid ""
+"Prakiraan sederhana dengan backtest dan syarat tampil, berlabel "
+"eksperimental. Hotspot dan model lanjutan belum."
+msgstr ""
+"Simple experimental forecasts with backtesting and display criteria. Hotspot"
+" detection and advanced models are pending."
+
+msgid "Kerangka penilaian risiko selaras WHO"
+msgstr "WHO-aligned risk assessment"
+
+msgid "Belum dipetakan ke kerangka penilaian risiko WHO (mis. TIPRA)."
+msgstr "Mapping to a WHO framework such as TIPRA is pending."
+
+msgid "Skenario dan dasbor peringatan dini untuk perencanaan"
+msgstr "Scenarios and early warning dashboards for planning"
+
+msgid "Belum ada pembanding skenario."
+msgstr "Scenario comparison is pending."
+
+msgid "Mengatasi tantangan: data terfragmentasi"
+msgstr "Addressing fragmented data"
+
+msgid "Kontrak data baku dan konektor banyak sumber."
+msgstr "Standard data contracts and connectors for multiple sources."
+
+msgid "Mengatasi tantangan: peringatan terlambat"
+msgstr "Addressing late warnings"
+
+msgid ""
+"Penjadwalan mingguan dan kesehatan konektor; notifikasi otomatis. "
+"Keterlambatan sumber resmi di luar kendali."
+msgstr ""
+"Weekly scheduling, connector health checks and automatic notifications. "
+"Delays at official sources are beyond our control."
+
+msgid "Mengatasi tantangan: koordinasi antarsektor lemah"
+msgstr "Improving cross-sector coordination"
+
+msgid ""
+"Ruang koordinasi dengan penanggung jawab per sektor dan daerah; ruang "
+"diskusi dan keputusan rapat ada di Tinjauan temuan."
+msgstr ""
+"Coordination by sector and region. Discussions and meeting decisions appear "
+"under Review findings."
+
+msgid "Mengatasi tantangan: tata kelola dan keamanan data"
+msgstr "Data governance and security"
+
+msgid ""
+"Log audit, izin halus, akses hierarkis, status izin data per sumber. Belum: "
+"perjanjian berbagi data tertulis per sumber."
+msgstr ""
+"Audit logs, detailed permissions, hierarchical access and permission status "
+"by source. Written sharing agreements for each source are pending."
+
+msgid "Menyiapkan kebutuhan keputusan sebelum model (Bluesquare)"
+msgstr "Identify decision needs before modeling (Bluesquare)"
+
+msgid ""
+"Pertanyaan keputusan per pemangku kepentingan di bawah; belum diuji dengan "
+"pengguna."
+msgstr "The stakeholder questions below still need user testing."
+
+msgid ""
+"Pipeline otomatis yang dipelihara, versi dan dapat ditinjau (Bluesquare)"
+msgstr "Maintain automated, versioned and reviewable pipelines (Bluesquare)"
+
+msgid ""
+"Pemetaan dan aturan berbentuk berkas bersumber, uji otomatis, jadwal dan "
+"kesehatan konektor. Belum: runbook pemeliharaan."
+msgstr ""
+"File-based mappings and rules with references, automated tests, scheduling "
+"and connector health checks. Maintenance instructions are pending."
+
+msgid "Narasi otomatis yang mudah dibaca pengambil keputusan (Bluesquare)"
+msgstr "Generate readable summaries for decision makers (Bluesquare)"
+
+msgid ""
+"Ringkasan naratif berbasis aturan (bukan model bahasa) per kab/kota dan "
+"minggu, untuk Tinjauan temuan."
+msgstr ""
+"Planned rule-based summaries by district or city and week for Review "
+"findings, without a language model."
+
+msgid "Umpan balik dari inti ke sistem sumber (HISP)"
+msgstr "Feedback to source systems (HISP)"
+
+msgid ""
+"Kualitas data (kelengkapan pelapor dan kesehatan sumber); belum ada umpan "
+"balik terstruktur ke pengelola sumber."
+msgstr ""
+"Reporting completeness and source health are available. Structured feedback "
+"to source managers is pending."
+
+msgid ""
+"Hak akses terperinci: peran, unit organisasi hierarkis, kelompok pengguna, "
+"berbagi per objek (HISP)"
+msgstr ""
+"Detailed permissions for roles, organizational hierarchies, user groups and "
+"individual objects (HISP)"
+
+msgid ""
+"Peran sebagai paket izin, izin halus, cakupan provinsi mewarisi kab/kota. "
+"Belum: kelompok pengguna dan berbagi per objek."
+msgstr ""
+"Role-based permission sets and detailed permissions. Provincial access "
+"includes districts and cities. User groups and per-object sharing are "
+"pending."
+
+msgid "Mengunggah data (CSV dan format bebas) dan melihat laporan validasinya"
+msgstr "Upload CSV or custom data and view validation reports"
+
+msgid "Mengimpor unggahan yang sudah divalidasi ke basis data"
+msgstr "Import validated uploads into the database"
+
+msgid "Mengubah status sinyal"
+msgstr "Change signal status"
+
+msgid "Menarik kembali unggahan yang sudah diimpor"
+msgstr "Withdraw imported uploads"
+
+msgid "Menjalankan penarikan data publik dan konektor"
+msgstr "Run public data retrieval and connectors"
+
+msgid "Melihat log audit"
+msgstr "View the audit log"
+
+msgid "Mengunduh berkas asli unggahan format bebas"
+msgstr "Download original custom-format uploads"
+
+msgid "Melihat ikhtisar hak akses semua pengguna"
+msgstr "View access rights for all users"
+
+msgid "Mencatat keputusan dan catatan Tinjauan temuan"
+msgstr "Record decisions and notes during findings reviews"
+
+msgid "semua kab/kota"
+msgstr "All districts and cities"
+
+msgid "semua kab/kota (baca saja)"
+msgstr "All districts and cities (read-only)"
+
+msgid "tidak ada yang cocok dengan master wilayah"
+msgstr "No matching districts or cities"
+
+msgid "Terukur"
+msgstr "Measured"
+
+msgid "Sebagian"
+msgstr "Partial"
+
+msgid "Belum terukur"
+msgstr "Not yet measured"
+
+msgid "Rencana"
+msgstr "Planned"
+
+msgid "Mis. kasus ILI naik dua minggu berturut-turut di"
+msgstr "For example, ILI cases increased for two consecutive weeks in"
+
+msgid "Dibuat dan dikelola oleh"
+msgstr "Created and managed by"

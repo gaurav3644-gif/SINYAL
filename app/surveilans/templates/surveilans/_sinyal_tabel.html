@@ -1,0 +1,12 @@
+{% load i18n %}<div class="rekap">
+  <div class="rekap-kartu r-merah"><b>{{ ringkas.prioritas }}</b><span>{% translate "Prioritas" %}</span><small>{% translate "tiga sektor bersinyal" %}</small></div>
+  <div class="rekap-kartu r-oranye"><b>{{ ringkas.ditinjau }}</b><span>{% translate "Perlu ditinjau" %}</span><small>{% translate "dua sektor bersinyal" %}</small></div>
+  <div class="rekap-kartu r-biru"><b>{{ ringkas.baru }}</b><span>{% translate "Belum ditinjau" %}</span><small>{% translate "status masih baru" %}</small></div>
+  <div class="rekap-kartu r-teal"><b>{{ ringkas.diteruskan }}</b><span>{% translate "Diteruskan" %}</span><small>{% translate "sudah dikoordinasikan" %}</small></div>
+</div>
+{% include "surveilans/_halaman.html" with hx_halaman=True %}
+{% if hal.jumlah <= 1 %}<p class="muted">{{ total }} {% translate "sinyal." %}</p>{% endif %}
+{% for s in baris %}{% if forloop.first and s.saran and not s.saran.langkah %}<p class="muted kecil">{{ s.saran.catatan }}</p>{% endif %}{% endfor %}
+<table><thead><tr><th>{% translate "Minggu" %}</th><th>{% translate "Wilayah" %}</th><th>{% translate "Sektor bersinyal" %}</th><th>{% translate "Sektor dan alasan" %}</th><th style="width:330px">{% translate "Status dan catatan analis" %}</th></tr></thead>
+<tbody>{% for s in baris %}{% include "surveilans/_sinyal_baris.html" %}{% empty %}<tr><td colspan="5" class="muted">{% translate "Tidak ada sinyal untuk filter ini." %}</td></tr>{% endfor %}</tbody></table>
+{% include "surveilans/_halaman.html" with hx_halaman=True %}

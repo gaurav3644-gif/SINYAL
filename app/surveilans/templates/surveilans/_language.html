@@ -1,0 +1,16 @@
+{% load i18n static %}{% get_current_language as lang %}
+<form class="language-switch" action="{% url 'switch_language' %}" method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <details class="language-menu">
+    <summary aria-label="{% if lang == 'en' %}English. Choose language{% else %}Bahasa Indonesia. Pilih bahasa{% endif %}" title="{% if lang == 'en' %}English{% else %}Bahasa Indonesia{% endif %}">
+      <img src="{% if lang == 'en' %}{% static 'surveilans/flags/gb.svg' %}{% else %}{% static 'surveilans/flags/id.svg' %}{% endif %}" alt="" width="26" height="17">
+      <svg class="language-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg>
+    </summary>
+    <div class="language-options" role="group" aria-label="{% if lang == 'en' %}Language{% else %}Bahasa{% endif %}">
+      <span class="language-options-title">{% if lang == 'en' %}LANGUAGE{% else %}BAHASA{% endif %}</span>
+      <button type="submit" name="language" value="en" lang="en" {% if lang == 'en' %}class="selected" aria-current="true"{% endif %}><img src="{% static 'surveilans/flags/gb.svg' %}" alt="" width="24" height="16"><span>English</span>{% if lang == 'en' %}<span class="language-check" aria-hidden="true">✓</span>{% endif %}</button>
+      <button type="submit" name="language" value="id" lang="id" {% if lang == 'id' %}class="selected" aria-current="true"{% endif %}><img src="{% static 'surveilans/flags/id.svg' %}" alt="" width="24" height="16"><span>Bahasa Indonesia</span>{% if lang == 'id' %}<span class="language-check" aria-hidden="true">✓</span>{% endif %}</button>
+    </div>
+  </details>
+</form>

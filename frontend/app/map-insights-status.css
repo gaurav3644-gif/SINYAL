@@ -1,0 +1,11 @@
+.week-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.week-report{border:1px solid #dce1df;padding:15px;display:flex;flex-direction:column;gap:7px;min-height:112px}
+.week-report strong{font-size:.94rem}
+.week-report span{font-size:.9rem;font-weight:700}
+.week-report small{color:#667375;line-height:1.4}
+.week-report-present{border-left:4px solid #18816a;background:#f5faf7}
+.week-report-present span{color:#23745d}
+.week-report-missing{border-left:4px solid #bb683e;background:#fff8f4}
+.week-report-missing span{color:#a24f2a}
+.region-freshness .source-history-title{margin-top:6px}
+@media(max-width:700px){.week-report-grid{grid-template-columns:1fr}}

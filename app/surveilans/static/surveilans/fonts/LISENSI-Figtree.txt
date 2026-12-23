@@ -1,0 +1,4 @@
+Figtree (c) The Figtree Project Authors (https://github.com/erikdkennedy/figtree).
+Dilisensikan di bawah SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Berkas diunduh dari Google Fonts (fonts.gstatic.com) dan disimpan di sini agar aplikasi tidak bergantung pada internet.
+Font boleh dipakai, disalin, dan didistribusikan ulang bersama aplikasi; nama "Figtree" tidak boleh dipakai untuk versi yang dimodifikasi.

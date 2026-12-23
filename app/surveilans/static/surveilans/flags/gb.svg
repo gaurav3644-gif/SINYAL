@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag">
+  <clipPath id="f"><rect width="60" height="36" rx="2"/></clipPath>
+  <g clip-path="url(#f)">
+    <path fill="#183776" d="M0 0h60v36H0z"/>
+    <path stroke="#fff" stroke-width="9" d="M-3-2 63 38M63-2-3 38"/>
+    <path stroke="#c8102e" stroke-width="4" d="M-3-2 63 38M63-2-3 38"/>
+    <path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/>
+    <path stroke="#c8102e" stroke-width="7" d="M30 0v36M0 18h60"/>
+  </g>
+</svg>
