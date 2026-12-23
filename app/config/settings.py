@@ -7,6 +7,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -40,9 +41,16 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or (
 if not SECRET_KEY:
     raise RuntimeError("DJANGO_SECRET_KEY wajib diisi bila DJANGO_DEBUG=false")
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if host.strip()]
+# Railway supplies the public hostname to the one-service deployment. Explicit
+# DJANGO_ALLOWED_HOSTS entries still work for custom domains.
+railway_host = os.environ.get("RAILWAY_PUBLIC_DOMAIN", "").strip()
+if railway_host and railway_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(railway_host)
 USE_X_FORWARDED_HOST = not DEBUG  # Next.js proxies public requests to the private Django service.
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+if railway_host:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{railway_host}")
 if DEBUG:
     CSRF_TRUSTED_ORIGINS.extend(["http://localhost:3000", "http://127.0.0.1:3000"])
 
@@ -93,15 +101,19 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-if os.environ.get("DB_ENGINE", "sqlite") == "postgres":
+database_url = os.environ.get("DATABASE_URL", "").strip()
+if database_url or os.environ.get("DB_ENGINE", "sqlite") == "postgres":
+    parsed_database = urlparse(database_url) if database_url else None
+    if parsed_database and parsed_database.scheme not in ("postgres", "postgresql"):
+        raise RuntimeError("DATABASE_URL harus memakai skema postgres atau postgresql")
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.environ.get("POSTGRES_DB", "onehealth"),
-            "USER": os.environ.get("POSTGRES_USER", "onehealth"),
-            "PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""),
-            "HOST": os.environ.get("POSTGRES_HOST", "db"),
-            "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+            "NAME": unquote(parsed_database.path.lstrip("/")) if parsed_database else os.environ.get("POSTGRES_DB", "onehealth"),
+            "USER": unquote(parsed_database.username or "") if parsed_database else os.environ.get("POSTGRES_USER", "onehealth"),
+            "PASSWORD": unquote(parsed_database.password or "") if parsed_database else os.environ.get("POSTGRES_PASSWORD", ""),
+            "HOST": parsed_database.hostname if parsed_database else os.environ.get("POSTGRES_HOST", "db"),
+            "PORT": parsed_database.port or "5432" if parsed_database else os.environ.get("POSTGRES_PORT", "5432"),
             "CONN_MAX_AGE": 60,
         }
     }

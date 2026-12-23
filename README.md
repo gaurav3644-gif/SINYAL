@@ -2,31 +2,16 @@
 
 ## Architecture
 
-SINYAL has two services. Next.js in `frontend/` owns the public homepage, Signal map, and Forecast pages. Django in `app/` owns authentication, administration, data, exports, and the remaining dashboard pages. Next.js forwards those backend routes on the same public origin so browser sessions and CSRF protection work across pages. PostgreSQL stores persistent application data.
+The root Dockerfile builds one deployable service. Next.js serves the public homepage, Signal map, and Forecast pages on the public port. Django serves sign-in, administration, data, exports, and the remaining dashboard pages on a loopback port inside the same container. The container applies database migrations before starting both servers.
 
 ## Deploy on Railway
 
-Create two services from this repository:
+You can keep the current GitHub repository and Railway service. Push this change, then set that service's **Root Directory** to `/` (the repository root). Clear any custom Dockerfile path, build command, and start command. Railway will detect the root `Dockerfile`. Keep the public domain on this one service; it will open the Next.js homepage.
 
-| Service | Root Directory | Dockerfile | Public domain |
-| --- | --- | --- | --- |
-| Frontend | `/frontend` | `frontend/Dockerfile` | Yes; use this as the SINYAL URL |
-| Backend | `/app` | `app/Dockerfile` | No; reachable on Railway's private network |
+Set `DJANGO_SECRET_KEY` to a long random value in the service's Variables tab. The container sets the other application defaults. Railway's assigned public hostname is automatically accepted by Django. If you use a custom domain, also set `DJANGO_ALLOWED_HOSTS` to that hostname and `DJANGO_CSRF_TRUSTED_ORIGINS` to its full `https://` origin.
 
-Clear any custom start command on both services. Name the backend service `sinyal-backend`, or substitute its actual service name below.
+For persistent accounts and data, add a Railway PostgreSQL database and set one variable on the SINYAL service: `DATABASE_URL=${{Postgres.DATABASE_URL}}` (replace `Postgres` with the database service's exact name). Without PostgreSQL, the container uses temporary SQLite data that disappears when Railway replaces it. Uploaded files also need persistent storage for production use.
 
-Set `DJANGO_ORIGIN=http://sinyal-backend.railway.internal:8000` on the **frontend** service. This value must be present when Railway builds the frontend because Next.js resolves route rewrites during its build. After changing it, redeploy the frontend.
+Remove old two-service variables such as `DJANGO_ORIGIN` and `FRONTEND_URL` from this service. The image connects Next.js to Django internally without either variable.
 
-Set these on the **backend** service:
-
-| Variable | Value |
-| --- | --- |
-| `DJANGO_DEBUG` | `false` |
-| `DJANGO_SECRET_KEY` | A long random secret kept out of Git |
-| `DJANGO_ALLOWED_HOSTS` | The frontend public hostname and `sinyal-backend.railway.internal` |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | The frontend public HTTPS origin |
-| `DJANGO_SSL_REDIRECT` | `false` (the internal Next.js to Django request uses HTTP) |
-
-Add a Railway PostgreSQL service. Set `DB_ENGINE=postgres` on the backend and map the database's `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `PGHOST`, and `PGPORT` to `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT`. `app/railway.toml` runs migrations before each backend deployment, and Django's existing entrypoint runs `collectstatic`. Uploaded files need persistent storage before production use.
-
-The local Windows launcher `MULAI_NEXT.bat` starts both services without Docker. Open `http://127.0.0.1:3000/` locally.
+To create the first administrator on a new database, open a shell in the deployed SINYAL service and run `python manage.py createsuperuser`. No default `admin/admin` account is created. The local Windows launcher `MULAI_NEXT.bat` still runs without Docker; open `http://127.0.0.1:3000/` locally.

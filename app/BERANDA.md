@@ -1,6 +1,6 @@
 # SINYAL homepage
 
-The public homepage lives in the Next.js frontend at `frontend/app/page.tsx`, with styles in `frontend/app/styles.css`. The sector content describes SINYAL's three monitoring inputs. Django does not render a public homepage. The Django service is private; its `/` route remains the legacy authenticated signal map, and `/beranda/` no longer exists.
+The public homepage lives in the Next.js frontend at `frontend/app/page.tsx`, with styles in `frontend/app/styles.css`. The sector content describes SINYAL's three monitoring inputs. Django does not render a public homepage. In the one-service deployment, Django listens only on loopback; its `/` route remains the legacy authenticated signal map, and `/beranda/` no longer exists.
 
 ## Hero artwork
 
