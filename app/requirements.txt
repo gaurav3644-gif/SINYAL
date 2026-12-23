@@ -12,3 +12,4 @@ gunicorn>=23
 python-docx>=1.1,<2     # buletin surveilans mingguan (.docx); tanpa paket ini hanya fitur buletin yang tidak tersedia
 
 Authlib>=1.9.12,<2
+whitenoise>=6.7,<7          # sajikan file statis saat DEBUG=false
