@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { Activity, ArrowRight, Database, HeartPulse, Leaf, PawPrint, ShieldCheck } from "lucide-react";
 import LanguagePicker from "@/components/LanguagePicker";
+import { HomeReveal, HomeSectorCard } from "@/components/HomeMotion";
 import WhatsAppLinks from "@/components/WhatsAppLinks";
 import type { Language } from "@/lib/types";
 
@@ -52,14 +53,16 @@ export default async function Home() {
       <div className="home-actions"><LanguagePicker language={language}/><Link className="button button-primary" href={signedIn ? "/peta/" : "/masuk/"}>{signedIn ? t.dashboard : t.login}<ArrowRight size={17}/></Link></div>
     </header>
     <section className="hero" id="top"><div className="hero-shade"><div className="hero-inner">
-      <span className="hero-badge"><Activity size={16}/>{t.badge}</span><h1>{t.title}<br/><em>{t.title2}</em></h1><p>{t.intro}</p>
-      <div className="hero-actions"><Link className="button button-primary" href="/peta/">{t.open}<ArrowRight size={19}/></Link><a className="button button-outline" href="#process">{t.how}</a></div>
+      <HomeReveal><span className="hero-badge"><Activity size={16}/>{t.badge}</span></HomeReveal>
+      <HomeReveal delay={0.1}><h1>{t.title}<br/><em>{t.title2}</em></h1></HomeReveal>
+      <HomeReveal delay={0.2}><p>{t.intro}</p></HomeReveal>
+      <HomeReveal delay={0.3}><div className="hero-actions"><Link className="button button-primary" href="/peta/">{t.open}<ArrowRight size={19}/></Link><a className="button button-outline" href="#process">{t.how}</a></div></HomeReveal>
     </div></div></section>
     <section className="home-section" id="sectors"><div className="wide"><h2>{t.sectors}</h2><div className="sector-cards">{t.sector.map((name, i) => {
-      const Icon = icons[i]; return <article className="sector-card" key={name}><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></article>;
+      const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
     })}</div></div></section>
-    <section className="home-section process-section" id="process"><div className="wide split"><div><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></div></section>
-    <section className="home-section" id="faq"><div className="wide split"><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></div></section>
+    <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
     <footer className="home-footer"><div className="credit"><strong>{t.credit}</strong><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>
   </div>;
 }
