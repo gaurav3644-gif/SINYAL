@@ -17,9 +17,16 @@ class Command(BaseCommand):
         parser.add_argument("--if-empty", action="store_true", help="Skip when district boundaries already exist")
 
     def handle(self, *args, **opts):
-        if opts["if_empty"] and Wilayah.objects.exists():
-            return
         fc = json.load(open(opts["file"], encoding="utf-8"))
+        if opts["if_empty"]:
+            stored = dict(Wilayah.objects.values_list("kode", "geojson"))
+            if all(
+                (geometry := stored.get(feature["properties"]["kode"]))
+                and geometry.get("type") in {"Polygon", "MultiPolygon"}
+                and geometry.get("coordinates")
+                for feature in fc["features"]
+            ):
+                return
         for f in fc["features"]:
             p = f["properties"]
             Wilayah.objects.update_or_create(kode=p["kode"], defaults={

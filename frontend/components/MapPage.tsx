@@ -51,8 +51,9 @@ function MapContent({ state }: { state: FrontendState }) {
     if (match >= 0) { setIndex(match); setDateInput(monday(weeks[match])); }
   }, [weeks]);
   useEffect(() => {
-    fetch("/peta/geo/", { credentials: "include" }).then(r => { if (!r.ok) throw Error(); return r.json(); })
-      .then(setGeo).catch(() => setError(en ? "Map boundaries could not be loaded." : "Batas peta tidak dapat dimuat."));
+    fetch("/peta/geo/", { credentials: "include", cache: "no-store" }).then(r => { if (!r.ok) throw Error(); return r.json(); })
+      .then(value => { if (!Array.isArray(value.features) || !value.features.length) throw Error(); setGeo(value); })
+      .catch(() => setError(en ? "District boundaries are missing. Ask an administrator to reload the region data." : "Batas kabupaten/kota belum tersedia. Minta administrator memuat ulang data wilayah."));
   }, [en]);
   useEffect(() => {
     if (!weeks.length) return;

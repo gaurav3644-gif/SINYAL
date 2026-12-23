@@ -129,7 +129,7 @@ def api_geo(request):
               "properties": {"kode": w.kode, "nama": w.nama, "provinsi": w.provinsi}}
              for w in Wilayah.objects.all()]
     resp = JsonResponse({"type": "FeatureCollection", "features": fitur})
-    resp["Cache-Control"] = "private, max-age=3600"
+    resp["Cache-Control"] = "private, no-store"
     return resp
 
 
