@@ -118,7 +118,13 @@ window.addEventListener('pageshow', event => {
   <aside class="sinyal-agent-panel" aria-label="SINYAL Agent">
     <div class="sinyal-agent-head"><div><strong>SINYAL Agent</strong><small>{% if language == 'en' %}Your dashboard guide{% else %}Panduan dasbor Anda{% endif %}</small></div><div><button type="button" data-agent-new aria-label="New chat">＋</button><button type="button" data-agent-close aria-label="Close">×</button></div></div>
     <div class="sinyal-agent-chat" data-agent-chat role="log" aria-live="polite"></div>
-    <form class="sinyal-agent-form" data-agent-form><label for="sinyal-agent-question">{% if language == 'en' %}Ask a question{% else %}Ajukan pertanyaan{% endif %}</label><div><textarea id="sinyal-agent-question" data-agent-question rows="3" maxlength="2000" placeholder="{% if language == 'en' %}What would you like to know?{% else %}Apa yang ingin Anda ketahui?{% endif %}"></textarea><button type="submit" aria-label="Send">↑</button></div><small>{% if language == 'en' %}Your question and relevant dashboard data are sent to OpenAI. Check original records before making decisions.{% else %}Pertanyaan dan data dasbor terkait dikirim ke OpenAI. Periksa catatan asli sebelum mengambil keputusan.{% endif %}</small></form>
+    <form class="sinyal-agent-form" data-agent-form>
+      <label for="sinyal-agent-question">{% if language == 'en' %}Ask a question{% else %}Ajukan pertanyaan{% endif %}</label>
+      <input type="file" data-agent-images accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <div class="sinyal-agent-pending" data-agent-pending></div>
+      <div class="sinyal-agent-input"><textarea id="sinyal-agent-question" data-agent-question rows="3" maxlength="2000" placeholder="{% if language == 'en' %}What would you like to know?{% else %}Apa yang ingin Anda ketahui?{% endif %}"></textarea><button type="button" data-agent-attach aria-label="{% if language == 'en' %}Attach images{% else %}Lampirkan gambar{% endif %}" title="{% if language == 'en' %}Attach images{% else %}Lampirkan gambar{% endif %}">▣</button><button type="submit" aria-label="Send">↑</button></div>
+      <small>{% if language == 'en' %}Your question, attached images, and relevant dashboard data are sent to OpenAI. Check original records before making decisions.{% else %}Pertanyaan, gambar terlampir, dan data dasbor terkait dikirim ke OpenAI. Periksa catatan asli sebelum mengambil keputusan.{% endif %}</small>
+    </form>
   </aside>
 </div><script src="{% static 'surveilans/agent.js' %}" defer></script>{% endif %}
 </body></html>
