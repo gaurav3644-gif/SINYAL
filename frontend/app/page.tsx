@@ -18,6 +18,7 @@ const copy = {
     faq: "Frequently asked questions", questions: ["Does a signal mean an outbreak has occurred?", "How often is data updated?", "Does SINYAL display personal data?", "How do I get access?"],
     answers: ["A signal means an indicator crossed a monitoring threshold. Analysts verify findings before action.", "The map uses ISO weeks. Each data source has its own reporting schedule.", "No. SINYAL shows aggregate district or city data, without patient identities.", "Create an account on the sign-in page. An administrator must activate it before dashboard access."],
     credit: "Created and managed by", creditText: "PiTensor supports the design, development, and ongoing operation of SINYAL.",
+    closing: "Ready to explore the signals?", closingAction: "Open SINYAL",
   },
   id: {
     nav: ["Beranda", "Sektor", "Cara kerja", "FAQ"], login: "Masuk", dashboard: "Dasbor", badge: "Sistem Kewaspadaan Dini One Health",
@@ -30,6 +31,7 @@ const copy = {
     faq: "Pertanyaan umum", questions: ["Apakah sinyal berarti sudah terjadi wabah?", "Seberapa sering data diperbarui?", "Apakah SINYAL menampilkan data pribadi?", "Bagaimana cara mendapatkan akses?"],
     answers: ["Sinyal berarti indikator melewati ambang pemantauan. Analis memverifikasi temuan sebelum bertindak.", "Peta memakai minggu ISO. Setiap sumber memiliki jadwal pelaporan sendiri.", "Tidak. SINYAL menyajikan data agregat kabupaten atau kota tanpa identitas pasien.", "Buat akun di halaman masuk. Administrator harus mengaktifkannya sebelum Anda dapat membuka dasbor."],
     credit: "Dibuat dan dikelola oleh", creditText: "PiTensor mendukung perancangan, pengembangan, dan pengelolaan SINYAL secara berkelanjutan.",
+    closing: "Siap menjelajahi sinyal?", closingAction: "Buka SINYAL",
   },
 };
 
@@ -58,11 +60,12 @@ export default async function Home() {
       <HomeReveal delay={0.2}><p>{t.intro}</p></HomeReveal>
       <HomeReveal delay={0.3}><div className="hero-actions"><Link className="button button-primary" href="/peta/">{t.open}<ArrowRight size={19}/></Link><a className="button button-outline" href="#process">{t.how}</a></div></HomeReveal>
     </div></div></section>
-    <section className="home-section" id="sectors"><div className="wide"><h2>{t.sectors}</h2><div className="sector-cards">{t.sector.map((name, i) => {
-      const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
+    <section className="home-section" id="sectors"><div className="wide"><span className="section-index">/0.1</span><h2>{t.sectors}</h2><div className="sector-cards">{t.sector.map((name, i) => {
+      const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className="sector-card-index">/0.{i + 1}</span><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
     })}</div></div></section>
-    <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
-    <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="section-index">/0.2</span><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-number">/0.{i + 1}</span><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="section-index">/0.3</span><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary><span className="step-number">/0.{i + 1}</span>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="closing-cta"><div><span className="section-index">/0.4</span><span>{t.closing}</span></div><Link href={signedIn ? "/peta/" : "/masuk/"}>{t.closingAction}<ArrowRight size={28}/></Link></section>
     <footer className="home-footer"><div className="credit"><strong>{t.credit}</strong><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>
   </div>;
 }

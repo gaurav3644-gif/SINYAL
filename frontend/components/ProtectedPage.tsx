@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Shell from "./Shell";
 import type { FrontendState } from "@/lib/types";
 
 export default function ProtectedPage({ page, children }: {
@@ -26,5 +25,5 @@ export default function ProtectedPage({ page, children }: {
   }, [page]);
   if (error) return <div className="loading-state">SINYAL could not reach the Django server. Start Django on port 8000 and reload.</div>;
   if (!state) return <div className="loading-state">Loading SINYAL…</div>;
-  return <Shell state={state} active={page}>{children(state)}</Shell>;
+  return <>{children(state)}</>;
 }

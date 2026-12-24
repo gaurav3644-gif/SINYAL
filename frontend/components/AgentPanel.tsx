@@ -6,7 +6,8 @@ import { useAgentPageContext } from "./AgentContext";
 import type { FrontendState } from "@/lib/types";
 
 type AttachedImage = { file: File; url: string };
-type Message = { role: "user" | "assistant"; content: string; sources?: string[]; images?: AttachedImage[] };
+type AnswerSegment = { text: string; url?: string; title?: string };
+type Message = { role: "user" | "assistant"; content: string; sources?: string[]; citations?: {url: string; title: string}[]; segments?: AnswerSegment[]; images?: AttachedImage[]; imageNames?: string[] };
 const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
@@ -16,6 +17,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
   const { pageContext } = useAgentPageContext();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [restored, setRestored] = useState(false);
   const [draft, setDraft] = useState("");
   const [images, setImages] = useState<AttachedImage[]>([]);
   const [busy, setBusy] = useState(false);
@@ -24,6 +26,28 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
   const field = useRef<HTMLTextAreaElement>(null);
   const imageInput = useRef<HTMLInputElement>(null);
   const imageUrls = useRef<string[]>([]);
+  const storageKey = `sinyal-agent-chat:${state.username}`;
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(saved)) setMessages(saved.slice(-20).filter((item): item is Message =>
+        item && (item.role === "user" || item.role === "assistant") && typeof item.content === "string"));
+      setOpen(sessionStorage.getItem(`${storageKey}:open`) === "1");
+    } catch { /* Ignore unavailable or invalid browser storage. */ }
+    setRestored(true);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(messages.slice(-20).map(({images: _images, ...item}) => item)));
+    } catch { /* The chat remains available until navigation. */ }
+  }, [messages, restored, storageKey]);
+  useEffect(() => {
+    if (!restored) return;
+    try { sessionStorage.setItem(`${storageKey}:open`, open ? "1" : "0"); } catch { /* Ignore unavailable storage. */ }
+  }, [open, restored, storageKey]);
 
   useEffect(() => () => { imageUrls.current.forEach(URL.revokeObjectURL); }, []);
 
@@ -70,7 +94,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
     if (!question || busy) return;
     const attachments = images;
     const history = messages.map(({ role, content }) => ({ role, content }));
-    setMessages(current => [...current, { role: "user", content: question, images: attachments }]);
+    setMessages(current => [...current, { role: "user", content: question, images: attachments, imageNames: attachments.map(item => item.file.name) }]);
     setDraft(""); setImages([]); setError(""); setBusy(true);
     try {
       const body = new FormData();
@@ -99,7 +123,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
         setMessages(current => current.slice(0, -1)); setDraft(value); setImages(attachments);
         return;
       }
-      setMessages(current => [...current, { role: "assistant", content: result.answer, sources: result.sources || [] }]);
+      setMessages(current => [...current, { role: "assistant", content: result.answer, sources: result.sources || [], citations: result.citations || [], segments: result.segments || [] }]);
     } catch {
       setError(en ? "Could not reach the agent. Please try again." : "Tidak dapat menghubungi agen. Coba lagi.");
       setMessages(current => current.slice(0, -1)); setDraft(value); setImages(attachments);
@@ -119,8 +143,8 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
         <div className="agent-head"><div className="agent-identity"><span className="agent-symbol"><Bot size={19}/></span><div><strong>SINYAL Agent</strong><small>{en ? "Your dashboard guide" : "Panduan dasbor Anda"}</small></div></div>
           <div className="agent-head-actions"><button type="button" title={en ? "New chat" : "Percakapan baru"} aria-label={en ? "New chat" : "Percakapan baru"} onClick={newChat}><Plus size={18}/></button><button type="button" title={en ? "Close" : "Tutup"} aria-label={en ? "Close" : "Tutup"} onClick={() => setOpen(false)}><X size={18}/></button></div></div>
         <div className="agent-chat" role="log" aria-live="polite">
-          {!messages.length && <div className="agent-empty"><span className="agent-empty-icon"><MessageCircle size={23}/></span><h2>{en ? "Ask about SINYAL" : "Tanyakan tentang SINYAL"}</h2><p>{en ? "I can explain the selected map, district reports, signal evidence, and forecasts using current SINYAL data." : "Saya dapat menjelaskan peta terpilih, laporan wilayah, bukti sinyal, dan prakiraan dengan data SINYAL saat ini."}</p><div className="agent-suggestions">{suggestions.map(item => <button key={item} type="button" onClick={() => void send(item)}>{item}</button>)}</div></div>}
-          {messages.map((message, index) => <div key={index} className={`agent-message agent-${message.role}`}><span className="agent-message-label">{message.role === "user" ? en ? "You" : "Anda" : "SINYAL Agent"}</span><p>{message.content}</p>{!!message.images?.length && <div className="agent-message-images">{message.images.map(item => <img key={item.url} src={item.url} alt={item.file.name}/>)}</div>}{!!message.sources?.length && <div className="agent-sources">{message.sources.filter(path => path.startsWith("/")).map(path => <a key={path} href={path}>{en ? "View source" : "Lihat sumber"} ↗</a>)}</div>}</div>)}
+          {!messages.length && <div className="agent-empty"><span className="agent-empty-icon"><MessageCircle size={23}/></span><h2>{en ? "Ask the SINYAL Agent" : "Tanyakan kepada Agen SINYAL"}</h2><p>{en ? "Ask about SINYAL data, images, or general topics. I can check current facts on the web." : "Tanyakan tentang data SINYAL, gambar, atau topik umum. Saya dapat memeriksa fakta terkini di web."}</p><div className="agent-suggestions">{suggestions.map(item => <button key={item} type="button" onClick={() => void send(item)}>{item}</button>)}</div></div>}
+          {messages.map((message, index) => <div key={index} className={`agent-message agent-${message.role}`}><span className="agent-message-label">{message.role === "user" ? en ? "You" : "Anda" : "SINYAL Agent"}</span><p>{message.segments?.length ? message.segments.map((part, partIndex) => part.url ? <a className="agent-inline-citation" key={partIndex} href={part.url} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a> : <span key={partIndex}>{part.text}</span>) : message.content}</p>{!!message.images?.length && <div className="agent-message-images">{message.images.map(item => <img key={item.url} src={item.url} alt={item.file.name}/>)}</div>}{!message.images?.length && !!message.imageNames?.length && <small className="agent-image-names">{message.imageNames.join(", ")}</small>}{!!message.sources?.length && <div className="agent-sources">{message.sources.filter(path => path.startsWith("/")).map(path => <a key={path} href={path}>{en ? "View source" : "Lihat sumber"} ↗</a>)}</div>}{!message.segments?.some(part => part.url) && !!message.citations?.length && <div className="agent-sources">{message.citations.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>)}</div>}</div>)}
           {busy && <div className="agent-thinking" role="status">{en ? "Checking SINYAL data…" : "Memeriksa data SINYAL…"}</div>}
           {error && <div className="agent-error" role="alert">{error}</div>}
           <div ref={bottom}/>
@@ -130,7 +154,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
           <input ref={imageInput} className="agent-file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={event => { addImages(event.target.files); event.target.value = ""; }}/>
           {!!images.length && <div className="agent-pending-images">{images.map(item => <div key={item.url}><img src={item.url} alt={item.file.name}/><button type="button" onClick={() => removeImage(item.url)} aria-label={en ? `Remove ${item.file.name}` : `Hapus ${item.file.name}`}><X size={13}/></button></div>)}</div>}
           <div className="agent-input-wrap"><textarea id="agent-question" ref={field} rows={3} maxLength={2000} value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(draft); } }} placeholder={en ? "What would you like to know?" : "Apa yang ingin Anda ketahui?"}/><button type="button" className="agent-attach" disabled={busy || images.length >= MAX_IMAGES} onClick={() => imageInput.current?.click()} aria-label={en ? "Attach images" : "Lampirkan gambar"} title={en ? "Attach images" : "Lampirkan gambar"}><ImagePlus size={19}/></button><button type="submit" disabled={(!draft.trim() && !images.length) || busy} aria-label={en ? "Send message" : "Kirim pesan"}><ArrowUp size={19}/></button></div>
-          <small>{en ? "Your question, attached images, and relevant dashboard data are sent to OpenAI. Check original records before making decisions." : "Pertanyaan, gambar terlampir, dan data dasbor terkait dikirim ke OpenAI. Periksa catatan asli sebelum mengambil keputusan."}</small>
+          <small>{en ? "Your question, attached images, and relevant dashboard data are sent to OpenAI. General questions may use web search. Check original records before making decisions." : "Pertanyaan, gambar terlampir, dan data dasbor terkait dikirim ke OpenAI. Pertanyaan umum dapat menggunakan pencarian web. Periksa catatan asli sebelum mengambil keputusan."}</small>
         </form>
       </aside></>}
   </>;
