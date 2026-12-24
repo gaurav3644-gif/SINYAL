@@ -114,7 +114,15 @@ p { line-height: 1.5; }
 .accordion p { color: var(--pal-muted); }
 .step-icon { color: var(--pal-ink); }
 .accordion .step-icon + * { margin-left: 0; }
-.home-footer { background: #fff; border-color: var(--pal-line); }
+.home-footer { background: #fff; border-color: var(--pal-line); padding: 12px 5vw 0; }
+.home-footer .credit { flex-wrap: nowrap; gap: 10px; }
+.home-footer .credit strong { padding: 5px 8px; white-space: nowrap; }
+.home-footer .credit p { width: auto; white-space: nowrap; }
+.home-footer .whatsapp-links { margin: 12px -5vw 0; padding: 12px 20px; }
+@media (max-width: 760px) {
+  .home-footer .credit { flex-wrap: wrap; }
+  .home-footer .credit p { width: 100%; white-space: normal; }
+}
 .language-options, .language-picker .language-options { border-color: var(--pal-line); }
 .language-options button:hover, .language-options button:focus-visible, .language-options button.selected { background: var(--pal-soft); color: var(--pal-ink); }
 .language-options button svg, .language-options .language-check { color: var(--pal-ink); }

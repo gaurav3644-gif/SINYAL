@@ -17,7 +17,7 @@ const copy = {
     stepText: ["Public and agency data are arranged by region and reporting period.", "Reports are checked for valid columns, regions, dates, and values.", "SINYAL flags districts or cities where multiple sectors show signals in the same week.", "Analysts review evidence and coordinate follow-up."],
     faq: "Frequently asked questions", questions: ["Does a signal mean an outbreak has occurred?", "How often is data updated?", "Does SINYAL display personal data?", "How do I get access?"],
     answers: ["A signal means an indicator crossed a monitoring threshold. Analysts verify findings before action.", "The map uses ISO weeks. Each data source has its own reporting schedule.", "No. SINYAL shows aggregate district or city data, without patient identities.", "Create an account on the sign-in page. An administrator must activate it before dashboard access."],
-    credit: "Created and managed by", creditText: "PiTensor supports the design, development, and ongoing operation of SINYAL.",
+    credit: "Created and managed by", creditText: "Design, development and operation of SINYAL",
     closing: "Ready to explore the signals?", closingAction: "Open SINYAL",
   },
   id: {
@@ -30,7 +30,7 @@ const copy = {
     stepText: ["Data publik dan instansi disusun menurut wilayah dan periode pelaporan.", "Laporan diperiksa menurut kolom, wilayah, tanggal, dan nilai.", "SINYAL menandai kabupaten atau kota ketika beberapa sektor menunjukkan sinyal pada minggu yang sama.", "Analis memeriksa bukti dan mengoordinasikan tindak lanjut."],
     faq: "Pertanyaan umum", questions: ["Apakah sinyal berarti sudah terjadi wabah?", "Seberapa sering data diperbarui?", "Apakah SINYAL menampilkan data pribadi?", "Bagaimana cara mendapatkan akses?"],
     answers: ["Sinyal berarti indikator melewati ambang pemantauan. Analis memverifikasi temuan sebelum bertindak.", "Peta memakai minggu ISO. Setiap sumber memiliki jadwal pelaporan sendiri.", "Tidak. SINYAL menyajikan data agregat kabupaten atau kota tanpa identitas pasien.", "Buat akun di halaman masuk. Administrator harus mengaktifkannya sebelum Anda dapat membuka dasbor."],
-    credit: "Dibuat dan dikelola oleh", creditText: "PiTensor mendukung perancangan, pengembangan, dan pengelolaan SINYAL secara berkelanjutan.",
+    credit: "Dibuat dan dikelola oleh", creditText: "Perancangan, pengembangan, dan pengelolaan SINYAL",
     closing: "Siap menjelajahi sinyal?", closingAction: "Buka SINYAL",
   },
 };
