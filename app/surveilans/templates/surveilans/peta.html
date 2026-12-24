@@ -4,7 +4,6 @@
 {% if panel %}{% include "surveilans/_grafik.html" %}{% endif %}{% endblock %}
 {% block isi %}
 <h1>{% translate "Peta sinyal" %} <span class="lencana-mode {{ mode_data }}">Data: {% translate label_mode %}</span></h1>
-{% include "surveilans/_tab_peta.html" with tab="peta" %}
 <p class="sub">{% if language == 'en' %}Each district or city shows how many sectors have signals in the selected ISO week, from zero to three. Choose a date to see its week.{% else %}Tiap kab/kota menunjukkan jumlah sektor bersinyal pada minggu ISO yang dipilih, dari nol sampai tiga. Pilih tanggal untuk melihat data pada minggu tersebut.{% endif %}</p>
 {% include "surveilans/_strip_koordinasi.html" %}
 <div class="kartu bar-peta">

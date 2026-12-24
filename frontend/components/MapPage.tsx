@@ -108,7 +108,6 @@ function MapContent({ state }: { state: FrontendState }) {
   ] : [], [national, en]);
   return <>
     <div className="page-banner map-banner"><span className="banner-icon"><MapPinned/></span><div><small>{en ? "ONE HEALTH SURVEILLANCE" : "SURVEILANS ONE HEALTH"}</small><h1>{en ? "Signal map" : "Peta sinyal"}</h1></div></div>
-    <div className="tab-row"><Link className="selected" href="/peta/">{en ? "Map" : "Peta"}</Link><Link href="/prakiraan/">{en ? "Forecast" : "Prakiraan"}<span className="experimental">{en ? "Experimental" : "Eksperimental"}</span></Link></div>
     <p className="intro-text">{en ? "Each district or city shows how many sectors have signals in the selected ISO week. Choose any date to view its Monday–Sunday week." : "Tiap kabupaten atau kota menunjukkan jumlah sektor bersinyal pada minggu ISO yang dipilih. Pilih tanggal untuk melihat minggu Senin–Minggu yang memuatnya."}</p>
     <section className="week-bar"><label htmlFor="map-date"><CalendarDays size={18}/>{en ? "Select a date" : "Pilih tanggal"}</label>
       <button aria-label={en ? "Previous week" : "Minggu sebelumnya"} disabled={index === 0 || !weeks.length} onClick={() => selectIndex(index - 1)}><ChevronLeft/></button>

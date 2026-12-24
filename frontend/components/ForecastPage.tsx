@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { Activity, MapPinned } from "lucide-react";
 import ProtectedPage from "./ProtectedPage";
 import IndonesiaMap from "./IndonesiaMap";
@@ -93,7 +92,6 @@ function ForecastContent({ state }: { state: FrontendState }) {
   }, [regional]);
   return <>
     <div className="page-banner forecast-banner"><span className="banner-icon"><Activity/></span><div><small>{en ? "EVALUATED PROJECTIONS" : "PROYEKSI TEREVALUASI"}</small><h1>{en ? "Forecast" : "Prakiraan"}</h1></div></div>
-    <div className="tab-row"><Link href="/peta/">{en ? "Map" : "Peta"}</Link><Link className="selected" href="/prakiraan/">{en ? "Forecast" : "Prakiraan"}<span className="experimental">{en ? "Experimental" : "Eksperimental"}</span></Link></div>
     <p className="intro-text">{en ? "Forecasts estimate possible outcomes for coming weeks. They are separate from sector signals and appear only when the model passes evaluation." : "Prakiraan memperkirakan kemungkinan beberapa minggu ke depan. Prakiraan terpisah dari sinyal sektor dan hanya tampil bila model lolos evaluasi."}</p>
     <section className="card province-picker"><div className="card-heading"><div><h2>{en ? "Explore forecasts by region" : "Jelajahi prakiraan menurut wilayah"}</h2><p>{en ? "Click a province on the map, or choose it from the list." : "Klik provinsi pada peta atau pilih dari daftar."}</p></div><div className="province-actions"><button className="button button-light" onClick={() => setSelected("")}>{en ? "All Indonesia" : "Seluruh Indonesia"}</button><label>{en ? "Province" : "Provinsi"}<select value={selected} onChange={e => setSelected(e.target.value)}><option value="">{en ? "Choose a province" : "Pilih provinsi"}</option>{provinces.map(p => <option key={p.code} value={p.code}>{p.name}</option>)}</select></label></div></div>
       <div className="province-map"><IndonesiaMap geo={geo} provinceMode availableProvinces={available} selected={selected} onSelect={code => { if (available.includes(code)) setSelected(code); }}/></div>

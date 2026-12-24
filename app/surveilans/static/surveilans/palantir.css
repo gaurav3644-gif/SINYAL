@@ -186,7 +186,17 @@ select, input[type=text], input[type=password], input[type=email], input[type=fi
 .ec-tooltip { border-radius: 2px !important; }
 
 /* Django operational pages and accounts */
-header.top { padding: 8px 4vw; }
+header.top { top: 0; width: 100%; margin: 0; padding: 15px max(4vw, calc((100vw - 1480px) / 2)); gap: 0 13px; }
+header.top .brand { margin-right: auto; padding: 0; }
+header.top .user { margin-left: 0; }
+header.top nav.main-nav { order: 10; flex: 1 0 100%; flex-wrap: nowrap; gap: 10px; margin-top: 10px; padding: 9px 0 0; border-top: 1px solid #ffffff25; overflow-x: auto; scrollbar-width: none; }
+header.top nav.main-nav::-webkit-scrollbar { display: none; }
+header.top nav.main-nav > a, header.top nav.main-nav > details > summary { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 10px 13px; border-radius: 2px; font-size: .94rem; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+header.top nav.main-nav > a svg, header.top nav.main-nav > details > summary svg:first-child { width: 16px; height: 16px; flex: none; }
+header.top nav.main-nav > a.on, header.top nav.main-nav > details.on > summary { background: #ffffff22; box-shadow: none; }
+header.top nav.main-nav .menu-lain-isi { min-width: 280px; }
+header.top nav.main-nav .menu-lain-isi a { color: var(--pal-ink); }
+header.top nav.main-nav .menu-lain-isi a:hover { color: var(--pal-ink); }
 header.top nav a.on svg, .menu-lain-isi a svg { color: currentColor; }
 .menu-lain-isi { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
 .menu-lain-isi a:hover, .menu-lain-isi a.on { background: var(--pal-soft); color: var(--pal-ink); }

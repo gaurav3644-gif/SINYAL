@@ -2,7 +2,6 @@
 {% block head %}{% include "surveilans/_grafik.html" %}<link rel="stylesheet" href="{% static 'vendor/leaflet.css' %}"><script src="{% static 'vendor/leaflet.js' %}"></script><link rel="stylesheet" href="{% static 'surveilans/prakiraan-map.css' %}">{% endblock %}
 {% block isi %}
 <h1>{% translate "Peta sinyal" %}</h1>
-{% include "surveilans/_tab_peta.html" with tab="prakiraan" %}
 <p class="sub">{% translate "Perkiraan beberapa minggu ke depan dari model sederhana, lengkap dengan rentang kemungkinannya. Prakiraan" %} <b>{% translate "bukan sinyal" %}</b>{% translate ", tidak memengaruhi sektor bersinyal, dan hanya ditampilkan bila modelnya lolos uji. Hasilnya belum ditinjau pakar." %}</p>
 <section class="kartu regional-picker" aria-labelledby="regional-title">
   <div class="regional-heading"><div><h2 id="regional-title">{% if language == "en" %}Explore forecasts by region{% else %}Jelajahi prakiraan menurut wilayah{% endif %}</h2>

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'surveilans/agent.css' %}">
-<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=3">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
 <body class="hal-{{ aktif }}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -21,6 +21,9 @@
     <circle cx="7.5" cy="23.5" r="3.4" fill="#aaaaaa" stroke="#fff" stroke-width="1.4"/>
     <circle cx="24.5" cy="23.5" r="3.4" fill="#2b5945" stroke="#fff" stroke-width="1.4"/></symbol>
   <symbol id="i-peta" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4zM8 2v16M16 6v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tren" viewBox="0 0 24 24"><path d="M2 12h4l3-8 4 16 3-8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-sinyal" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-koordinasi" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-lengkap" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -36,25 +39,22 @@
   <a class="brand" href="/" title="{% translate "Beranda" %}">
     <svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>
     <span class="teks"><span class="nama">SINYAL<em class="proto">{% translate "Prototipe" %}</em></span></span></a>
-  <nav aria-label="{% translate "Menu utama" %}">
-    <a class="menu-langsung{% if aktif == 'peta' or aktif == 'prakiraan' %} on{% endif %}" href="{% url 'peta' %}">{% translate "Peta sinyal" %}</a>
-    <a class="menu-langsung{% if aktif == 'tinjauan' or aktif == 'sinyal' %} on{% endif %}" href="{% url 'tinjauan' %}">{% translate "Tinjauan temuan" %}</a>
-    {% if bisa_koordinasi %}<a class="menu-langsung{% if aktif == 'koordinasi' %} on{% endif %}" href="{% url 'koordinasi' %}">{% translate "Koordinasi" %}{% if n_notif_baru %} <b class="lencana-menu">{{ n_notif_baru }}</b>{% endif %}</a>{% endif %}
-    <details class="menu-lain menu-grup{% if aktif == 'unggah' or aktif == 'sumber' or aktif == 'kelengkapan' or aktif == 'ekspor' %} on{% endif %}">
-      <summary>Data{% if kesehatan_spanduk %} <b class="titik-peringatan" title="{% translate "Ada sumber yang perlu perhatian" %}"></b>{% endif %} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <nav class="main-nav" aria-label="{% translate "Menu utama" %}">
+    <a class="menu-langsung{% if aktif == 'peta' %} on{% endif %}" href="{% url 'peta' %}"><svg aria-hidden="true"><use href="#i-peta"/></svg>{% translate "Peta sinyal" %}</a>
+    <a class="menu-langsung{% if aktif == 'prakiraan' %} on{% endif %}" href="{% url 'prakiraan' %}"><svg aria-hidden="true"><use href="#i-tren"/></svg>{% translate "Prakiraan" %}</a>
+    <a class="menu-langsung{% if aktif == 'tinjauan' or aktif == 'sinyal' %} on{% endif %}" href="{% url 'tinjauan' %}"><svg aria-hidden="true"><use href="#i-review"/></svg>{% translate "Tinjauan temuan" %}</a>
+    {% if bisa_koordinasi %}<a class="menu-langsung{% if aktif == 'koordinasi' %} on{% endif %}" href="{% url 'koordinasi' %}"><svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>{% translate "Koordinasi" %}{% if n_notif_baru %} <b class="lencana-menu">{{ n_notif_baru }}</b>{% endif %}</a>{% endif %}
+    <details class="menu-lain menu-grup{% if aktif == 'unggah' or aktif == 'sumber' or aktif == 'kelengkapan' or aktif == 'ekspor' or aktif == 'audit' or aktif == 'akses' or aktif == 'kinerja' %} on{% endif %}">
+      <summary><svg aria-hidden="true"><use href="#i-sumber"/></svg>{% if language == 'en' %}Data and manage{% else %}Data dan kelola{% endif %}{% if kesehatan_spanduk %} <b class="titik-peringatan" title="{% translate "Ada sumber yang perlu perhatian" %}"></b>{% endif %} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="menu-lain-isi">
         <a href="{% url 'kelengkapan' %}" class="{% if aktif == 'kelengkapan' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-lengkap"/></svg><span><b>{% translate "Kelengkapan pelaporan" %}</b><small>{% translate "Siapa yang melapor, siapa belum" %}</small></span></a>
         <a href="{% url 'sumber_publik' %}" class="{% if aktif == 'sumber' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-sumber"/></svg><span><b>{% translate "Sumber data publik" %}</b><small>{% translate "Status sumber dan pembaruan terakhir" %}</small></span></a>
         {% if bisa_unggah %}<a href="{% url 'unggah' %}" class="{% if aktif == 'unggah' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-unggah"/></svg><span><b>{% translate "Unggah data" %}</b><small>{% translate "CSV atau format bebas" %}</small></span></a>{% endif %}
         <a href="{% url 'ekspor' %}" class="{% if aktif == 'ekspor' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-ekspor"/></svg><span><b>{% translate "Ekspor data" %}</b><small>{% translate "Unduh data dan hasil" %}</small></span></a>
-      </div>
-    </details>
-    <details class="menu-lain menu-grup{% if aktif == 'audit' or aktif == 'akses' or aktif == 'kinerja' %} on{% endif %}">
-      <summary>{% translate "Kelola" %} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-      <div class="menu-lain-isi">
         <a href="{% url 'kinerja' %}" class="{% if aktif == 'kinerja' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-metode"/></svg><span><b>{% translate "Evaluasi surveilans" %}</b><small>{% translate "Masukan sampai dampak" %}</small></span></a>
         {% if bisa_audit %}<a href="{% url 'audit' %}" class="{% if aktif == 'audit' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-audit"/></svg><span><b>{% translate "Log audit" %}</b><small>{% translate "Catatan tindakan pengguna" %}</small></span></a>{% endif %}
         {% if bisa_kelola_akses %}<a href="{% url 'akses' %}" class="{% if aktif == 'akses' %}on{% endif %}"><svg aria-hidden="true"><use href="#i-audit"/></svg><span><b>{% translate "Hak akses" %}</b><small>{% translate "Peran, sektor, dan izin" %}</small></span></a>{% endif %}
+        {% if user.is_staff %}<a href="/admin/"><svg aria-hidden="true"><use href="#i-audit"/></svg><span><b>{% if language == 'en' %}Admin portal{% else %}Portal admin{% endif %}</b></span></a>{% endif %}
       </div>
     </details>
     <a class="menu-langsung{% if aktif == 'tentang' %} on{% endif %}" href="{% url 'tentang' %}">{% translate "Metode" %}</a>
