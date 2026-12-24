@@ -62,7 +62,7 @@ p { line-height: 1.5; }
   border-bottom: 1px solid var(--pal-line);
 }
 .home-nav .brand { color: var(--pal-ink); font-size: 1.35rem; }
-.home-nav .brand-icon { background: var(--pal-ink); border-radius: 3px; }
+.home-nav .brand-icon { background: var(--pal-ink); color: #fff; border-radius: 3px; }
 .home-nav nav a { color: var(--pal-ink); font-weight: 500; opacity: 1; }
 .home-nav nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
 .home-nav .button-primary { background: var(--pal-ink); color: #fff; border-color: var(--pal-ink); }
