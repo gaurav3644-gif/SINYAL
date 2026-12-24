@@ -16,7 +16,7 @@ export default function Shell({ state, active, children }: {
   return <AgentContextProvider page={active}><div className="app-shell">
     <header className="dashboard-header">
       <div className="header-top">
-        <Link href="/" className="brand"><span className="brand-icon"><Activity size={21} /></span><strong>SINYAL</strong><small>PROTOTYPE</small></Link>
+        <Link href="/" className="brand"><span className="brand-icon"><Activity size={21} /></span><strong>SINYAL</strong></Link>
         <div className="header-actions"><AgentPanel state={state}/><LanguagePicker language={language} /><span className="user-pill">{state.username.slice(0, 1).toUpperCase()}</span><span className="user-name">{state.username}</span>
           <form action="/keluar/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value={state.csrf_token}/><button className="logout" type="submit">{en ? "Sign out" : "Keluar"}</button></form></div>
       </div>

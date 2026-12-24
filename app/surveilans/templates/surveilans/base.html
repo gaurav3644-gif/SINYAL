@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'surveilans/agent.css' %}">
-<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=7">
+<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=8">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
 <body class="hal-{{ aktif }}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -38,7 +38,7 @@
 <header class="top">
   <a class="brand" href="/" title="{% translate "Beranda" %}">
     <svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="teks"><span class="nama">SINYAL<em class="proto">{% translate "Prototipe" %}</em></span></span></a>
+    <span class="teks"><span class="nama">SINYAL</span></span></a>
   <nav class="main-nav" aria-label="{% translate "Menu utama" %}">
     <a class="menu-langsung{% if aktif == 'peta' %} on{% endif %}" href="{% url 'peta' %}"><svg aria-hidden="true"><use href="#i-peta"/></svg>{% translate "Peta sinyal" %}</a>
     <a class="menu-langsung{% if aktif == 'prakiraan' %} on{% endif %}" href="{% url 'prakiraan' %}"><svg aria-hidden="true"><use href="#i-tren"/></svg>{% translate "Prakiraan" %}</a>

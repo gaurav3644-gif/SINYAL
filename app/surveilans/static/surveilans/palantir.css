@@ -272,6 +272,89 @@ body#admin, body.dashboard { font-family: var(--font); background: #fff; }
 div.breadcrumbs { background: var(--pal-soft); color: var(--pal-ink); }
 div.breadcrumbs a { color: var(--pal-ink); }
 
+/* Methods: editorial hierarchy, grayscale images, and reference tables. */
+.hal-tentang .kepala-hal {
+  background: var(--pal-soft);
+  border: 1px solid var(--pal-line);
+  border-radius: 2px;
+  box-shadow: none;
+  padding: clamp(28px, 4vw, 64px);
+  margin: 24px 0 70px;
+}
+.hal-tentang .kepala-teks h1 {
+  display: block;
+  margin: 0 0 22px;
+  padding: 0;
+  max-width: 12ch;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.075em;
+  color: var(--pal-ink);
+}
+.hal-tentang .kepala-teks h1::before { display: none !important; }
+.hal-tentang .kepala-teks .sub { max-width: 68ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--pal-muted); }
+.hal-tentang .kepala-gambar { display: none; }
+.hal-tentang .metode-bagian, .hal-tentang main > .kartu, .hal-tentang main > .bagian-lipat {
+  border-top: 1px solid var(--pal-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 36px 0 52px;
+  margin: 0;
+  background: #fff;
+}
+.hal-tentang .metode-bagian > h2, .hal-tentang main > .kartu > h2, .hal-tentang main > .bagian-lipat h2 {
+  max-width: 24ch;
+  margin: 0 0 20px;
+  font-size: clamp(32px, 3vw, 50px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+}
+.hal-tentang .metode-bagian > p { max-width: 80ch; font-size: 17px; color: var(--pal-muted); }
+.hal-tentang .pub-grid3 { gap: 0; border-block: 1px solid var(--pal-line); }
+.hal-tentang .pub-grid3 .pub-kartu {
+  min-width: 0;
+  padding: 0 24px 30px;
+  background: #fff;
+  border: 0;
+  border-right: 1px solid var(--pal-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.hal-tentang .pub-grid3 .pub-kartu:first-child { padding-left: 0; }
+.hal-tentang .pub-grid3 .pub-kartu:last-child { padding-right: 0; border-right: 0; }
+.hal-tentang .metode-ikon {
+  width: 100%;
+  height: clamp(180px, 18vw, 280px);
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  margin: 0 0 22px;
+  filter: grayscale(1);
+}
+.hal-tentang .pub-grid3 .pub-kartu h3 { margin: 0 0 14px; font-size: 28px; font-weight: 400; color: var(--pal-ink); }
+.hal-tentang .pub-grid3 .pub-kartu p { margin: 0 0 10px; line-height: 1.55; color: var(--pal-muted); }
+.hal-tentang .skor-baca { display: flex; flex-wrap: wrap; gap: 0; border-block: 1px solid var(--pal-line); }
+.hal-tentang .skor-baca li { flex: 1 1 190px; padding: 18px 14px; border-right: 1px solid var(--pal-line); }
+.hal-tentang .skor-baca li:last-child { border-right: 0; }
+.hal-tentang .pub-contoh { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; background: var(--pal-soft); }
+.hal-tentang .pub-contoh-sel { border-radius: 2px; background: #fff; }
+.hal-tentang .kartu { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
+.hal-tentang #kamus > .kartu { margin: 20px 0; padding: 28px; }
+.hal-tentang .tabel-gulir, .hal-tentang table { border-radius: 0; }
+.hal-tentang table th { background: var(--pal-soft); color: var(--pal-ink); border-block: 1px solid var(--pal-line); }
+.hal-tentang table td { border-bottom: 1px solid #d8d8d8; vertical-align: top; }
+.hal-tentang .tag, .hal-tentang .jenis, .hal-tentang .eksp { background: var(--pal-soft); border: 1px solid var(--pal-line); color: var(--pal-ink); border-radius: 2px; }
+.hal-tentang .bagian-lipat summary { color: var(--pal-ink); }
+@media (max-width: 900px) {
+  .hal-tentang .kepala-hal { margin-bottom: 42px; }
+  .hal-tentang .pub-grid3 { grid-template-columns: 1fr; }
+  .hal-tentang .pub-grid3 .pub-kartu, .hal-tentang .pub-grid3 .pub-kartu:first-child, .hal-tentang .pub-grid3 .pub-kartu:last-child { padding: 0 0 26px; border-right: 0; border-bottom: 1px solid var(--pal-line); }
+  .hal-tentang .pub-grid3 .pub-kartu:last-child { border-bottom: 0; }
+  .hal-tentang .metode-ikon { height: 260px; }
+}
+
 @media (max-width: 900px) {
   .home-nav { padding-inline: 5vw; }
   .hero::after { width: 100%; height: 33%; top: auto; bottom: 0; }

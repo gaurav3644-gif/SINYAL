@@ -1,5 +1,6 @@
 {% extends "surveilans/base.html" %}{% load i18n %}{% load static %}{% block judul %}{% translate "Metode" %}{% endblock %}
 {% block isi %}
+{% get_current_language as methods_language %}
 <h1>{% translate "Metode triangulasi" %}</h1>
 <p class="sub">{% translate "SINYAL menilai tiap kab/kota per minggu dengan cara triangulasi, yaitu menyilangkan data tiga sektor (manusia, hewan, lingkungan) untuk melihat apakah sinyalnya muncul bersamaan. Semakin banyak sektor yang bersinyal, semakin layak kab/kota itu ditinjau. Temuan lintas sektor adalah kab/kota pada satu minggu dengan dua sektor bersinyal atau lebih." %}</p>
 
@@ -11,13 +12,13 @@
 <section class="metode-bagian">
 <h2>{% translate "Kapan sebuah sektor dianggap aktif" %}</h2>
 <div class="pub-grid3">
-  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-manusia.webp' %}" alt="" loading="lazy"><h3>{% translate "Manusia" %}</h3>
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/methods/human.png' %}" alt="" loading="lazy"><h3>{% translate "Manusia" %}</h3>
     <p>{% translate "Aktif bila jumlah ILI atau SARI (per sumber) melebihi ambang" %} <b>{% translate "dan" %}</b> {% translate "sedikitnya" %} {{ t.MIN_KASUS }} {% translate "kasus." %}</p>
-    <p class="muted">{% translate "Ambang historis adalah rata-rata +" %} {{ t.Z_MANUSIA }} {% translate "SD dari minggu yang sama ±" %}{{ t.JENDELA_MUSIM }} {% translate "minggu pada tahun-tahun sebelumnya (minimal" %} {{ t.MIN_TAHUN_HISTORIS }} {% translate "tahun). Bila riwayat belum cukup, dipakai" %} {{ t.FAKTOR_TREN }} {% translate "× rata-rata 4 minggu sebelumnya (naik lebih dari 50%)." %}</p>
+    <p class="muted">{% translate "Ambang historis adalah rata-rata +" %} {{ t.Z_MANUSIA }} {% translate "SD dari minggu yang sama ±" %}{{ t.JENDELA_MUSIM }} {% translate "minggu pada tahun-tahun sebelumnya (minimal" %} {{ t.MIN_TAHUN_HISTORIS }} {% translate "tahun). Bila riwayat belum cukup, dipakai" %} {{ t.FAKTOR_TREN }} {% if methods_language == 'en' %}× the previous four-week average (a rise of more than 50%).{% else %}× rata-rata 4 minggu sebelumnya (naik lebih dari 50%).{% endif %}</p>
     <p class="muted">{% translate "Tambahan dari pedoman resmi: SARI naik 2× dari minggu sebelumnya (M3) dan ILI atau SARI naik 3 minggu berturut-turut (M4). Rincian dan sumbernya ada pada tabel di bawah." %}</p></div>
-  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-hewan.webp' %}" alt="" loading="lazy"><h3>{% translate "Hewan" %}</h3>
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/methods/animal.png' %}" alt="" loading="lazy"><h3>{% translate "Hewan" %}</h3>
     <p>{% translate "Aktif bila ada laporan mati mendadak (sedikitnya" %} {{ t.MIN_MATI_MENDADAK }}{% translate ") atau hasil lab zoonosis positif di wilayah itu atau wilayah tetangga dalam ±" %}{{ t.JENDELA_HEWAN_MINGGU }} {% translate "minggu." %}</p></div>
-  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/ikon-lingkungan.webp' %}" alt="" loading="lazy"><h3>{% translate "Lingkungan" %}</h3>
+  <div class="pub-kartu"><img class="metode-ikon" src="{% static 'surveilans/img/methods/environment.png' %}" alt="" loading="lazy"><h3>{% translate "Lingkungan" %}</h3>
     <p>{% translate "Aktif bila curah hujan atau suhu rata-rata menyimpang lebih dari" %} {{ t.Z_LINGKUNGAN }} {% translate "SD dari riwayat wilayah itu sendiri." %}</p>
     <p class="muted">{% translate "Pembanding: minggu yang sama ±" %}{{ t.JENDELA_MUSIM }} {% translate "minggu di tahun sebelumnya. Cadangan: riwayat 3 tahun." %}</p></div>
 </div>

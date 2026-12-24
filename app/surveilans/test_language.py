@@ -41,3 +41,19 @@ class LanguageTests(TestCase):
             self.assertEqual(self.choose("en", path).url, "/")
         self.assertEqual(self.choose("id", "/?tahun=2026&minggu=1#konteks-nasional").url,
                          "/?tahun=2026&minggu=1#konteks-nasional")
+
+    def test_methods_reference_content_uses_selected_language(self):
+        user = get_user_model().objects.create_user("methods_language_test", password="test-password")
+        self.client.force_login(user)
+        self.choose("en", "/tentang/")
+        english = self.client.get("/tentang/")
+        self.assertContains(english, "Above the local seasonal baseline")
+        self.assertContains(english, "Sentinel ILI cases at community health centers")
+        self.assertContains(english, "No data")
+        self.assertNotContains(english, "Di atas baseline musiman wilayah")
+        self.assertNotContains(english, "rata-rata 4 minggu sebelumnya")
+
+        self.choose("id", "/tentang/")
+        indonesian = self.client.get("/tentang/")
+        self.assertContains(indonesian, "Di atas baseline musiman wilayah")
+        self.assertNotContains(indonesian, "Above the local seasonal baseline")

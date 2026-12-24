@@ -843,12 +843,16 @@ def tentang(request):
     ada = any(m.objects.filter(is_sintetis=True).exists() for m in (DataManusia, DataHewan, DataLingkungan))
     from . import aturan as AT
     from . import kamus as KM
-    return render(request, "surveilans/tentang.html", {
+    context = {
         "aturan": AT.aturan_terpakai(triangulasi), "rujukan_belum": AT.rujukan_belum(),
         "definisi_sinyal": AT.DEFINISI_SINYAL, "jenis_sinyal": [(k, v[0], v[1]) for k, v in AT.JENIS_SINYAL.items()],
         "glosarium": KM.GLOSARIUM, "kamus": KM.KAMUS, "kesenjangan": AT.KESENJANGAN,
         "aktif": "tentang", "t": triangulasi, "ada_sintetis": ada, "relevan": settings.PENYAKIT_HEWAN_RELEVAN,
-        "konteks_masuk_skor": settings.KONTEKS_MASUK_SKOR, "sitasi": K.SITASI, "lisensi": K.LISENSI})
+        "konteks_masuk_skor": settings.KONTEKS_MASUK_SKOR, "sitasi": K.SITASI, "lisensi": K.LISENSI}
+    if request.LANGUAGE_CODE == "en":
+        from .methods_english import localize
+        context = localize(context, triangulasi)
+    return render(request, "surveilans/tentang.html", context)
 
 
 # ---------------------------------------------------------------- Mode data & sumber publik
