@@ -12,6 +12,13 @@ const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
+function formattedAnswer(text: string) {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <strong key={index}>{part.slice(2, -2)}</strong>
+      : part);
+}
+
 export default function AgentPanel({ state }: { state: FrontendState }) {
   const en = state.language === "en";
   const { pageContext } = useAgentPageContext();
@@ -144,7 +151,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
           <div className="agent-head-actions"><button type="button" title={en ? "New chat" : "Percakapan baru"} aria-label={en ? "New chat" : "Percakapan baru"} onClick={newChat}><Plus size={18}/></button><button type="button" title={en ? "Close" : "Tutup"} aria-label={en ? "Close" : "Tutup"} onClick={() => setOpen(false)}><X size={18}/></button></div></div>
         <div className="agent-chat" role="log" aria-live="polite">
           {!messages.length && <div className="agent-empty"><span className="agent-empty-icon"><MessageCircle size={23}/></span><h2>{en ? "Ask the SINYAL Agent" : "Tanyakan kepada Agen SINYAL"}</h2><p>{en ? "Ask about SINYAL data, images, or general topics. I can check current facts on the web." : "Tanyakan tentang data SINYAL, gambar, atau topik umum. Saya dapat memeriksa fakta terkini di web."}</p><div className="agent-suggestions">{suggestions.map(item => <button key={item} type="button" onClick={() => void send(item)}>{item}</button>)}</div></div>}
-          {messages.map((message, index) => <div key={index} className={`agent-message agent-${message.role}`}><span className="agent-message-label">{message.role === "user" ? en ? "You" : "Anda" : "SINYAL Agent"}</span><p>{message.segments?.length ? message.segments.map((part, partIndex) => part.url ? <a className="agent-inline-citation" key={partIndex} href={part.url} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a> : <span key={partIndex}>{part.text}</span>) : message.content}</p>{!!message.images?.length && <div className="agent-message-images">{message.images.map(item => <img key={item.url} src={item.url} alt={item.file.name}/>)}</div>}{!message.images?.length && !!message.imageNames?.length && <small className="agent-image-names">{message.imageNames.join(", ")}</small>}{!!message.sources?.length && <div className="agent-sources">{message.sources.filter(path => path.startsWith("/")).map(path => <a key={path} href={path}>{en ? "View source" : "Lihat sumber"} ↗</a>)}</div>}{!message.segments?.some(part => part.url) && !!message.citations?.length && <div className="agent-sources">{message.citations.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>)}</div>}</div>)}
+          {messages.map((message, index) => <div key={index} className={`agent-message agent-${message.role}`}><span className="agent-message-label">{message.role === "user" ? en ? "You" : "Anda" : "SINYAL Agent"}</span><p>{message.segments?.length ? message.segments.map((part, partIndex) => part.url ? <a className="agent-inline-citation" key={partIndex} href={part.url} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a> : <span key={partIndex}>{message.role === "assistant" ? formattedAnswer(part.text) : part.text}</span>) : message.role === "assistant" ? formattedAnswer(message.content) : message.content}</p>{!!message.images?.length && <div className="agent-message-images">{message.images.map(item => <img key={item.url} src={item.url} alt={item.file.name}/>)}</div>}{!message.images?.length && !!message.imageNames?.length && <small className="agent-image-names">{message.imageNames.join(", ")}</small>}{!!message.sources?.length && <div className="agent-sources">{message.sources.filter(path => path.startsWith("/")).map(path => <a key={path} href={path}>{en ? "View source" : "Lihat sumber"} ↗</a>)}</div>}{!message.segments?.some(part => part.url) && !!message.citations?.length && <div className="agent-sources">{message.citations.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>)}</div>}</div>)}
           {busy && <div className="agent-thinking" role="status">{en ? "Checking SINYAL data…" : "Memeriksa data SINYAL…"}</div>}
           {error && <div className="agent-error" role="alert">{error}</div>}
           <div ref={bottom}/>

@@ -49,6 +49,17 @@
     if (content) node.textContent = content;
     return node;
   }
+  function appendFormattedAnswer(parent, text) {
+    const bold = /\*\*([^*\n]+)\*\*/g;
+    let cursor = 0;
+    for (const match of text.matchAll(bold)) {
+      const start = match.index;
+      if (start > cursor) parent.append(document.createTextNode(text.slice(cursor, start)));
+      parent.append(element('strong', '', match[1]));
+      cursor = start + match[0].length;
+    }
+    if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+  }
   function imageRow(items, removable) {
     const row = element('div', removable ? 'sinyal-agent-pending-images' : 'sinyal-agent-msg-images');
     items.forEach(item => {
@@ -107,9 +118,11 @@
             const link = element('a', 'sinyal-agent-inline-citation', part.text);
             link.href = part.url; link.title = part.title || labels.source;
             link.target = '_blank'; link.rel = 'noopener noreferrer'; paragraph.append(link);
-          } else paragraph.append(document.createTextNode(part.text || ''));
+          } else if (message.role === 'assistant') appendFormattedAnswer(paragraph, part.text || '');
+          else paragraph.append(document.createTextNode(part.text || ''));
         });
-      } else paragraph.textContent = message.content;
+      } else if (message.role === 'assistant') appendFormattedAnswer(paragraph, message.content);
+      else paragraph.textContent = message.content;
       box.append(element('b', '', message.role === 'user' ? labels.you : 'SINYAL Agent'), paragraph);
       if (message.images && message.images.length) box.append(imageRow(message.images, false));
       else if (message.imageNames && message.imageNames.length) box.append(element('small', 'sinyal-agent-image-names', message.imageNames.join(', ')));
