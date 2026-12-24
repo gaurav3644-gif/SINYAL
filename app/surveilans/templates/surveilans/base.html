@@ -8,7 +8,7 @@
 {% block head %}{% endblock %}
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
-<link rel="stylesheet" href="{% static 'surveilans/agent.css' %}">
+<link rel="stylesheet" href="{% static 'surveilans/agent.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=8">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
@@ -114,7 +114,7 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
 </script>
-{% if user.is_authenticated %}<div id="sinyal-agent" class="sinyal-agent" hidden data-language="{{ language }}" data-page="{{ aktif }}" data-csrf="{{ csrf_token }}" data-user="{{ user.username }}">
+{% if user.is_authenticated %}<div id="sinyal-agent" class="sinyal-agent" hidden inert aria-hidden="true" data-language="{{ language }}" data-page="{{ aktif }}" data-csrf="{{ csrf_token }}" data-user="{{ user.username }}">
   <div class="sinyal-agent-shade" data-agent-close></div>
   <aside class="sinyal-agent-panel" aria-label="SINYAL Agent">
     <div class="sinyal-agent-head"><div><strong>SINYAL Agent</strong><small>{% if language == 'en' %}Your dashboard guide{% else %}Panduan dasbor Anda{% endif %}</small></div><div><button type="button" data-agent-new aria-label="New chat">＋</button><button type="button" data-agent-close aria-label="Close">×</button></div></div>
@@ -127,5 +127,5 @@ window.addEventListener('pageshow', event => {
       <small>{% if language == 'en' %}Your question, attached images, and relevant dashboard data are sent to OpenAI. General questions may use web search. Check original records before making decisions.{% else %}Pertanyaan, gambar terlampir, dan data dasbor terkait dikirim ke OpenAI. Pertanyaan umum dapat menggunakan pencarian web. Periksa catatan asli sebelum mengambil keputusan.{% endif %}</small>
     </form>
   </aside>
-</div><script src="{% static 'surveilans/agent.js' %}?v=2" defer></script>{% endif %}
+</div><script src="{% static 'surveilans/agent.js' %}?v=3" defer></script>{% endif %}
 </body></html>

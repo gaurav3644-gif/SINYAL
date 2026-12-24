@@ -2,3 +2,25 @@
 .agent-file-input{display:none}.agent-pending-images,.agent-message-images{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.agent-message-images{margin:10px 0 0}.agent-pending-images>div{position:relative;width:64px;height:64px}.agent-pending-images img,.agent-message-images img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #637273}.agent-pending-images button{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:20px;height:20px;border:1px solid #82918e;border-radius:50%;background:#253034;color:#fff;cursor:pointer}.agent-input-wrap .agent-attach{background:transparent;color:#c9d8d4;border-radius:5px}.agent-input-wrap .agent-attach:hover:not(:disabled){background:#384542}
 .agent-message p .agent-inline-citation{display:inline;color:#aee2d4;text-decoration:underline;text-underline-offset:2px;font-weight:700}
 .agent-image-names{display:block;margin-top:8px;color:#adbfbd;font-size:.75rem}
+
+/* Keep the panel mounted while it slides; hide it from interaction when closed. */
+.agent-scrim,
+.agent-panel {
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 280ms;
+}
+.agent-scrim { opacity: 0; }
+.agent-panel { transform: translateX(100%); }
+.agent-scrim.is-open,
+.agent-panel.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.agent-scrim.is-open { opacity: 1; }
+.agent-panel.is-open { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .agent-scrim,
+  .agent-panel { transition-duration: 0s; }
+}

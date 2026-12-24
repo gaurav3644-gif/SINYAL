@@ -21,7 +21,8 @@
     if (Array.isArray(saved)) messages.push(...saved.slice(-20).filter(item =>
       item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string'));
     if (sessionStorage.getItem(`${storageKey}:open`) === '1') {
-      root.hidden = false; launcher.setAttribute('aria-expanded', 'true');
+      root.hidden = false; root.inert = false; root.setAttribute('aria-hidden', 'false');
+      root.classList.add('is-open'); launcher.setAttribute('aria-expanded', 'true');
     }
   } catch { /* Ignore unavailable or invalid browser storage. */ }
   let busy = false;
@@ -162,11 +163,34 @@
         ['invalid_image', 'too_many_images'].includes(error.message) ? labels.imageError : labels.error;
     } finally { busy = false; renderPending(); render(); }
   }
-  launcher.addEventListener('click', () => {root.hidden = false; launcher.setAttribute('aria-expanded', 'true'); try { sessionStorage.setItem(`${storageKey}:open`, '1'); } catch {} render(); field.focus();});
-  root.querySelectorAll('[data-agent-close]').forEach(node => node.addEventListener('click', () => {root.hidden = true; launcher.setAttribute('aria-expanded', 'false'); try { sessionStorage.setItem(`${storageKey}:open`, '0'); } catch {} launcher.focus();}));
+  let closeTimer;
+  function openPanel() {
+    clearTimeout(closeTimer);
+    root.hidden = false;
+    root.inert = false;
+    root.setAttribute('aria-hidden', 'false');
+    // Give the hidden panel a starting position before triggering the transition.
+    void root.offsetWidth;
+    root.classList.add('is-open');
+    launcher.setAttribute('aria-expanded', 'true');
+    try { sessionStorage.setItem(`${storageKey}:open`, '1'); } catch {}
+    render(); field.focus();
+  }
+  function closePanel() {
+    root.classList.remove('is-open');
+    root.inert = true;
+    root.setAttribute('aria-hidden', 'true');
+    launcher.setAttribute('aria-expanded', 'false');
+    try { sessionStorage.setItem(`${storageKey}:open`, '0'); } catch {}
+    launcher.focus();
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => { if (!root.classList.contains('is-open')) root.hidden = true; }, 300);
+  }
+  launcher.addEventListener('click', openPanel);
+  root.querySelectorAll('[data-agent-close]').forEach(node => node.addEventListener('click', closePanel));
   root.querySelector('[data-agent-new]').addEventListener('click', () => {imageUrls.forEach(URL.revokeObjectURL); imageUrls.length = 0; pending.length = 0; messages.length = 0; errorMessage = ''; field.value = ''; renderPending(); render(); field.focus();});
   form.addEventListener('submit', event => {event.preventDefault(); send(field.value);});
   field.addEventListener('keydown', event => {if (event.key === 'Enter' && !event.shiftKey) {event.preventDefault(); send(field.value);}});
-  document.addEventListener('keydown', event => {if (event.key === 'Escape' && !root.hidden) {root.hidden = true; launcher.setAttribute('aria-expanded', 'false'); try { sessionStorage.setItem(`${storageKey}:open`, '0'); } catch {} launcher.focus();}});
+  document.addEventListener('keydown', event => {if (event.key === 'Escape' && root.classList.contains('is-open')) closePanel();});
   renderPending(); render();
 })();

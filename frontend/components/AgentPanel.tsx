@@ -30,6 +30,7 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const imageInput = useRef<HTMLInputElement>(null);
   const imageUrls = useRef<string[]>([]);
@@ -88,10 +89,10 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
   }
 
   useEffect(() => { if (open) field.current?.focus(); }, [open]);
-  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy]);
+  useEffect(() => { if (open) bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy, open]);
   useEffect(() => {
     if (!open) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); launcher.current?.focus(); } };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [open]);
@@ -143,12 +144,12 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
     : ["Apa arti peta minggu yang dipilih?", "Mengapa data bisa tidak tersedia?", "Apa perbedaan prakiraan dan sinyal?"];
 
   return <>
-    <button className="agent-launcher" type="button" aria-expanded={open} aria-controls="sinyal-agent-panel"
+    <button ref={launcher} className="agent-launcher" type="button" aria-expanded={open} aria-controls="sinyal-agent-panel"
       onClick={() => setOpen(value => !value)}><Bot size={17}/>{en ? "Agent" : "Agen"}</button>
-    {open && <><div className="agent-scrim" onClick={() => setOpen(false)}/>
-      <aside id="sinyal-agent-panel" className="agent-panel" aria-label={en ? "SINYAL agent" : "Agen SINYAL"}>
+    <div className={`agent-scrim${open ? " is-open" : ""}`} aria-hidden="true" onClick={() => { setOpen(false); launcher.current?.focus(); }}/>
+      <aside id="sinyal-agent-panel" className={`agent-panel${open ? " is-open" : ""}`} aria-label={en ? "SINYAL agent" : "Agen SINYAL"} aria-hidden={!open} inert={!open}>
         <div className="agent-head"><div className="agent-identity"><span className="agent-symbol"><Bot size={19}/></span><div><strong>SINYAL Agent</strong><small>{en ? "Your dashboard guide" : "Panduan dasbor Anda"}</small></div></div>
-          <div className="agent-head-actions"><button type="button" title={en ? "New chat" : "Percakapan baru"} aria-label={en ? "New chat" : "Percakapan baru"} onClick={newChat}><Plus size={18}/></button><button type="button" title={en ? "Close" : "Tutup"} aria-label={en ? "Close" : "Tutup"} onClick={() => setOpen(false)}><X size={18}/></button></div></div>
+          <div className="agent-head-actions"><button type="button" title={en ? "New chat" : "Percakapan baru"} aria-label={en ? "New chat" : "Percakapan baru"} onClick={newChat}><Plus size={18}/></button><button type="button" title={en ? "Close" : "Tutup"} aria-label={en ? "Close" : "Tutup"} onClick={() => { setOpen(false); launcher.current?.focus(); }}><X size={18}/></button></div></div>
         <div className="agent-chat" role="log" aria-live="polite">
           {!messages.length && <div className="agent-empty"><span className="agent-empty-icon"><MessageCircle size={23}/></span><h2>{en ? "Ask the SINYAL Agent" : "Tanyakan kepada Agen SINYAL"}</h2><p>{en ? "Ask about SINYAL data, images, or general topics. I can check current facts on the web." : "Tanyakan tentang data SINYAL, gambar, atau topik umum. Saya dapat memeriksa fakta terkini di web."}</p><div className="agent-suggestions">{suggestions.map(item => <button key={item} type="button" onClick={() => void send(item)}>{item}</button>)}</div></div>}
           {messages.map((message, index) => <div key={index} className={`agent-message agent-${message.role}`}><span className="agent-message-label">{message.role === "user" ? en ? "You" : "Anda" : "SINYAL Agent"}</span><p>{message.segments?.length ? message.segments.map((part, partIndex) => part.url ? <a className="agent-inline-citation" key={partIndex} href={part.url} title={part.title} target="_blank" rel="noopener noreferrer">{part.text}</a> : <span key={partIndex}>{message.role === "assistant" ? formattedAnswer(part.text) : part.text}</span>) : message.role === "assistant" ? formattedAnswer(message.content) : message.content}</p>{!!message.images?.length && <div className="agent-message-images">{message.images.map(item => <img key={item.url} src={item.url} alt={item.file.name}/>)}</div>}{!message.images?.length && !!message.imageNames?.length && <small className="agent-image-names">{message.imageNames.join(", ")}</small>}{!!message.sources?.length && <div className="agent-sources">{message.sources.filter(path => path.startsWith("/")).map(path => <a key={path} href={path}>{en ? "View source" : "Lihat sumber"} ↗</a>)}</div>}{!message.segments?.some(part => part.url) && !!message.citations?.length && <div className="agent-sources">{message.citations.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a>)}</div>}</div>)}
@@ -163,6 +164,6 @@ export default function AgentPanel({ state }: { state: FrontendState }) {
           <div className="agent-input-wrap"><textarea id="agent-question" ref={field} rows={3} maxLength={2000} value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void send(draft); } }} placeholder={en ? "What would you like to know?" : "Apa yang ingin Anda ketahui?"}/><button type="button" className="agent-attach" disabled={busy || images.length >= MAX_IMAGES} onClick={() => imageInput.current?.click()} aria-label={en ? "Attach images" : "Lampirkan gambar"} title={en ? "Attach images" : "Lampirkan gambar"}><ImagePlus size={19}/></button><button type="submit" disabled={(!draft.trim() && !images.length) || busy} aria-label={en ? "Send message" : "Kirim pesan"}><ArrowUp size={19}/></button></div>
           <small>{en ? "Your question, attached images, and relevant dashboard data are sent to OpenAI. General questions may use web search. Check original records before making decisions." : "Pertanyaan, gambar terlampir, dan data dasbor terkait dikirim ke OpenAI. Pertanyaan umum dapat menggunakan pencarian web. Periksa catatan asli sebelum mengambil keputusan."}</small>
         </form>
-      </aside></>}
+      </aside>
   </>;
 }

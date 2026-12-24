@@ -2,3 +2,13 @@
 .sinyal-agent-form>div.sinyal-agent-pending{display:block;padding:0;border:0;background:transparent}.sinyal-agent-pending-images,.sinyal-agent-msg-images{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.sinyal-agent-msg-images{margin:10px 0 0}.sinyal-agent-image-tile{position:relative;width:64px;height:64px}.sinyal-agent-image-tile img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #637273}.sinyal-agent-form .sinyal-agent-image-tile button{position:absolute;right:-5px;top:-5px;width:20px;height:20px;border:1px solid #82918e;border-radius:50%;background:#253034;color:#fff;font-size:14px}.sinyal-agent-form>div.sinyal-agent-input{display:flex}.sinyal-agent-form [data-agent-attach]{background:transparent;color:#c9d8d4;border-radius:5px}.sinyal-agent-form [data-agent-attach]:hover:not(:disabled){background:#384542}
 .sinyal-agent-msg p a.sinyal-agent-inline-citation{display:inline;margin:0;padding:0;border:0;color:#aee2d4;text-decoration:underline;text-underline-offset:2px;font-weight:700}
 .sinyal-agent-image-names{display:block;margin-top:8px;color:#adbfbd;font-size:.75rem}
+
+/* Fade the backdrop and slide the drawer in and out. */
+.sinyal-agent-shade { opacity: 0; transition: opacity 240ms ease; }
+.sinyal-agent-panel { transform: translateX(100%); transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
+.sinyal-agent.is-open .sinyal-agent-shade { opacity: 1; }
+.sinyal-agent.is-open .sinyal-agent-panel { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .sinyal-agent-shade,
+  .sinyal-agent-panel { transition-duration: 0s; }
+}
