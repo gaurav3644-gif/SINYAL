@@ -60,12 +60,12 @@ export default async function Home() {
       <HomeReveal delay={0.2}><p>{t.intro}</p></HomeReveal>
       <HomeReveal delay={0.3}><div className="hero-actions"><Link className="button button-primary" href="/peta/">{t.open}<ArrowRight size={19}/></Link><a className="button button-outline" href="#process">{t.how}</a></div></HomeReveal>
     </div></div></section>
-    <section className="home-section" id="sectors"><div className="wide"><span className="section-index">/0.1</span><h2>{t.sectors}</h2><div className="sector-cards">{t.sector.map((name, i) => {
-      const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className="sector-card-index">/0.{i + 1}</span><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
+    <section className="home-section" id="sectors"><div className="wide"><h2>{t.sectors}</h2><div className="sector-cards">{t.sector.map((name, i) => {
+      const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
     })}</div></div></section>
-    <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="section-index">/0.2</span><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-number">/0.{i + 1}</span><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
-    <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="section-index">/0.3</span><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary><span className="step-number">/0.{i + 1}</span>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
-    <section className="closing-cta"><div><span className="section-index">/0.4</span><span>{t.closing}</span></div><Link href={signedIn ? "/peta/" : "/masuk/"}>{t.closingAction}<ArrowRight size={28}/></Link></section>
+    <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
+    <section className="closing-cta"><div><span>{t.closing}</span></div><Link href={signedIn ? "/peta/" : "/masuk/"}>{t.closingAction}<ArrowRight size={28}/></Link></section>
     <footer className="home-footer"><div className="credit"><strong>{t.credit}</strong><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>
   </div>;
 }

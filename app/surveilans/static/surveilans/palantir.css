@@ -98,11 +98,9 @@ p { line-height: 1.5; }
 .home-section { padding: 105px 0; }
 .home-section h2 { font-size: clamp(34px, 3.5vw, 50px); font-weight: 400; letter-spacing: -1px; line-height: 1; }
 .home-section:not(.process-section)> .wide > h2 { text-align: left; margin-bottom: 42px; }
-.section-index { display: block; margin-bottom: 21px; color: var(--pal-muted); font-size: 13px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .sector-cards { gap: 0; border-top: 1px solid var(--pal-line); border-bottom: 1px solid var(--pal-line); }
 .sector-card { position: relative; border: 0; border-right: 1px solid var(--pal-line); border-radius: 0; box-shadow: none; padding: 34px 30px 38px; }
 .sector-card:last-child { border-right: 0; }
-.sector-card-index { display: block; color: var(--pal-muted); font-size: 12px; margin-bottom: 36px; }
 .sector-icon { width: 42px; height: 42px; border-radius: 3px; background: var(--pal-soft); color: var(--pal-ink); }
 .sector-card h3 { margin: 24px 0 10px; font-size: 1.55rem; font-weight: 400; letter-spacing: -.035em; }
 .sector-card p { color: var(--pal-muted); }
@@ -115,7 +113,6 @@ p { line-height: 1.5; }
 .accordion summary::after { color: var(--pal-ink); }
 .accordion p { color: var(--pal-muted); }
 .step-icon { color: var(--pal-ink); }
-.step-number { min-width: 42px; color: var(--pal-muted); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .accordion .step-icon + * { margin-left: 0; }
 .home-footer { background: #fff; border-color: var(--pal-line); }
 .language-options, .language-picker .language-options { border-color: var(--pal-line); }
@@ -124,7 +121,6 @@ p { line-height: 1.5; }
 .language-trigger:focus-visible, .language-menu summary:focus-visible { outline-color: var(--pal-ink); }
 .closing-cta { display: grid; grid-template-columns: 1fr 1fr; min-height: 120px; }
 .closing-cta > div, .closing-cta > a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 4vw; font-size: clamp(1.4rem, 2.1vw, 2rem); font-weight: 400; letter-spacing: -.04em; }
-.closing-cta .section-index { margin: 0; }
 .closing-cta > div { background: var(--pal-soft); color: var(--pal-ink); }
 .closing-cta > a { background: var(--pal-ink); color: #fff; }
 .closing-cta > a:hover { background: #343b3e; }
@@ -146,15 +142,11 @@ p { line-height: 1.5; }
 .dashboard-main { width: min(1480px, 92vw); padding-inline: 0; }
 .page-banner, .kepala-hal { background-color: var(--pal-soft); background-image: none; border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
 .page-banner { min-height: 145px; }
-.page-banner::after { content: "/0.1"; align-self: flex-start; margin-left: auto; color: var(--pal-muted); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .page-banner h1, .kepala-hal h1, main > h1 { font-size: clamp(34px, 3.5vw, 50px); font-weight: 400; line-height: 1; letter-spacing: -1px; }
 .page-banner small, .page-banner .eyebrow { color: var(--pal-muted); text-transform: uppercase; letter-spacing: .09em; font-size: 11px; }
 .banner-icon { background: var(--pal-ink); color: #fff; border-radius: 2px; box-shadow: none; }
 .card, .week-bar, .map-card, .kartu, .rekap-kartu, .temuan, .insight-card, .source-item { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
 .card, .kartu { background: #fff; }
-.province-picker::before, .national-trends::before { display: block; margin-bottom: 16px; color: var(--pal-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.province-picker::before { content: "/0.2"; }
-.national-trends::before { content: "/0.2"; }
 .card h2, .kartu h2, main h2 { color: var(--pal-ink); font-size: 26px; font-weight: 400; letter-spacing: -.26px; line-height: 1.08; }
 .card p, .intro-text, .kartu p { color: var(--pal-muted); }
 .map-side .card p, .map-side .card span { color: var(--pal-muted); }
@@ -292,7 +284,6 @@ div.breadcrumbs a { color: var(--pal-ink); }
   .home-section { padding: 72px 0; }
   .home-section h2 { font-size: clamp(2.7rem, 9vw, 4rem); }
   .sector-card { padding: 27px 0; }
-  .sector-card-index { margin-bottom: 18px; }
   .dashboard-header { padding: 10px 4vw; }
   .page-banner h1, .kepala-hal h1, main > h1 { font-size: clamp(2.5rem, 9vw, 4rem); }
   .closing-cta > div, .closing-cta > a { padding: 28px 5vw; }

@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const language = (await cookies()).get("sinyal_language")?.value === "en" ? "en" : "id";
-  return <html lang={language}><head><link rel="stylesheet" href="/static/surveilans/theme.css?v=4" /><link rel="stylesheet" href="/static/surveilans/palantir.css?v=4" /></head><body>{children}</body></html>;
+  return <html lang={language}><head><link rel="stylesheet" href="/static/surveilans/theme.css?v=4" /><link rel="stylesheet" href="/static/surveilans/palantir.css?v=5" /></head><body>{children}</body></html>;
 }
