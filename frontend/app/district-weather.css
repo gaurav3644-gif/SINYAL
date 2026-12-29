@@ -6,9 +6,11 @@
 .district-weather-heading h2{margin:8px 0 12px}
 .district-weather-heading>span{border:1px solid #d3d9d8;padding:7px 11px;color:#4c595a;font-size:.85rem;white-space:nowrap}
 .district-weather-visual{max-width:100%;overflow-x:auto}
-.district-weather-visual-inner{min-width:650px}
-.district-weather-graph{height:300px;width:100%}
-.district-weather-conditions{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0 48px 14px;border-top:1px solid #dce1df}
+.district-weather-visual-inner{min-width:650px;max-width:1100px;margin:0 auto}
+.district-weather-graph{display:block;width:100%;height:auto}
+.district-weather-chart-legend{font-family:Figtree,Arial,sans-serif;font-size:12px;fill:#455056}
+.district-weather-axis{font-family:Figtree,Arial,sans-serif;font-size:11px;fill:#596568}
+.district-weather-conditions{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0 5.714% 14px;border-top:1px solid #dce1df}
 .district-weather-conditions>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 8px;border-right:1px solid #e4e8e6}
 .district-weather-conditions>div:last-child{border-right:0}
 .district-weather-conditions strong{font-size:.76rem}

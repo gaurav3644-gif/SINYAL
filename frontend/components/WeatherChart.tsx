@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { Language } from "@/lib/types";
 
 export type WeatherDay = {
@@ -18,49 +17,55 @@ export function weatherDayLabel(value: string, language: Language) {
   }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+const WIDTH = 840;
+const HEIGHT = 290;
+const LEFT = 48;
+const RIGHT = 48;
+const TOP = 52;
+const BOTTOM = 40;
+const PLOT_HEIGHT = HEIGHT - TOP - BOTTOM;
+const PLOT_WIDTH = WIDTH - LEFT - RIGHT;
+
 export default function WeatherChart({ days, language }: { days: WeatherDay[]; language: Language }) {
-  const host = useRef<HTMLDivElement>(null);
   const en = language === "en";
+  const temperatures = days.flatMap(day => [day.high_c, day.low_c]).filter((value): value is number => value !== null && Number.isFinite(value));
+  const min = temperatures.length ? Math.floor(Math.min(...temperatures) - 2) : 0;
+  const max = temperatures.length ? Math.ceil(Math.max(...temperatures) + 2) : 40;
+  const range = Math.max(1, max - min);
+  const x = (index: number) => LEFT + PLOT_WIDTH * (index + 0.5) / days.length;
+  const temperatureY = (value: number) => TOP + PLOT_HEIGHT * (max - value) / range;
+  const rainY = (value: number) => TOP + PLOT_HEIGHT * (1 - Math.min(100, Math.max(0, value)) / 100);
 
-  useEffect(() => {
-    if (!host.current || !days.length) return;
-    let live = true;
-    let chart: import("echarts").ECharts | undefined;
-    const observer = new ResizeObserver(() => chart?.resize());
-    import("echarts").then(echarts => {
-      if (!live || !host.current) return;
-      chart = echarts.init(host.current, undefined, { renderer: "svg" });
-      chart.setOption({
-        animation: false,
-        textStyle: { fontFamily: "Figtree, Arial, sans-serif", color: "#343d42" },
-        legend: { top: 0, left: 0, itemWidth: 20, itemHeight: 9, textStyle: { color: "#455056", fontSize: 12 } },
-        tooltip: { trigger: "axis", backgroundColor: "#fff", borderColor: "#d6ddde", textStyle: { color: "#22282b" } },
-        grid: { left: 48, right: 48, top: 48, bottom: 42 },
-        xAxis: { type: "category", boundaryGap: true, data: days.map(day => weatherDayLabel(day.date, language)),
-          axisTick: { show: false }, axisLine: { lineStyle: { color: "#cbd3d5" } },
-          axisLabel: { color: "#596568", interval: 0, fontSize: 11 } },
-        yAxis: [
-          { type: "value", name: "°C", nameTextStyle: { color: "#596568" }, axisLabel: { formatter: "{value}°", color: "#596568" },
-            splitLine: { lineStyle: { color: "#e9eff0", type: "dashed" } }, scale: true },
-          { type: "value", name: "%", min: 0, max: 100, nameTextStyle: { color: "#376c83" },
-            axisLabel: { formatter: "{value}%", color: "#376c83" }, splitLine: { show: false } },
-        ],
-        series: [
-          { name: en ? "High °C" : "Maks °C", type: "line", data: days.map(day => day.high_c),
-            itemStyle: { color: "#bb5b36" }, lineStyle: { color: "#bb5b36", width: 2.5 }, symbolSize: 7,
-            connectNulls: false, z: 3 },
-          { name: en ? "Low °C" : "Min °C", type: "line", data: days.map(day => day.low_c),
-            itemStyle: { color: "#485c71" }, lineStyle: { color: "#485c71", width: 2.5 }, symbolSize: 7,
-            connectNulls: false, z: 3 },
-          { name: en ? "Daytime rain chance %" : "Peluang hujan siang %", type: "bar", yAxisIndex: 1,
-            data: days.map(day => day.rain_chance_pct), barMaxWidth: 26,
-            itemStyle: { color: "#92bbce", opacity: 0.8 }, z: 1 },
-        ],
-      });
-      observer.observe(host.current);
-    });
-    return () => { live = false; observer.disconnect(); chart?.dispose(); };
-  }, [days, language, en]);
+  function temperatureLine(field: "high_c" | "low_c", color: string) {
+    return <g stroke={color} fill={color}>
+      {days.slice(1).map((day, index) => {
+        const previous = days[index][field];
+        const current = day[field];
+        return previous == null || current == null ? null :
+          <line key={day.date} x1={x(index)} y1={temperatureY(previous)} x2={x(index + 1)} y2={temperatureY(current)} strokeWidth="2.5" vectorEffect="non-scaling-stroke"/>;
+      })}
+      {days.map((day, index) => day[field] == null ? null :
+        <circle key={day.date} cx={x(index)} cy={temperatureY(day[field])} r="3.5" stroke="white" strokeWidth="1.5" vectorEffect="non-scaling-stroke"><title>{weatherDayLabel(day.date, language)}: {day[field]}°C</title></circle>)}
+    </g>;
+  }
 
-  return <div className="district-weather-graph" role="img" aria-label={en ? "Seven-day chart of high and low temperatures and daytime chance of rain" : "Grafik tujuh hari suhu maksimum, minimum, dan peluang hujan siang"} ref={host}/>;
+  return <svg className="district-weather-graph" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={en ? "Seven-day chart of high and low temperatures and daytime chance of rain" : "Grafik tujuh hari suhu maksimum, minimum, dan peluang hujan siang"}>
+    <g className="district-weather-chart-legend">
+      <line x1="48" y1="17" x2="69" y2="17" stroke="#bb5b36" strokeWidth="2.5"/><text x="75" y="21">{en ? "High °C" : "Maks °C"}</text>
+      <line x1="178" y1="17" x2="199" y2="17" stroke="#485c71" strokeWidth="2.5"/><text x="205" y="21">{en ? "Low °C" : "Min °C"}</text>
+      <rect x="304" y="11" width="15" height="12" fill="#92bbce"/><text x="326" y="21">{en ? "Daytime rain chance %" : "Peluang hujan siang %"}</text>
+    </g>
+    {[0, 1, 2, 3].map(index => {
+      const value = min + range * (3 - index) / 3;
+      const y = TOP + PLOT_HEIGHT * index / 3;
+      return <g key={index}><line x1={LEFT} x2={WIDTH - RIGHT} y1={y} y2={y} stroke="#e9eff0" strokeDasharray="3 3"/>
+        <text x={LEFT - 8} y={y + 4} textAnchor="end" className="district-weather-axis">{Math.round(value)}°</text>
+        <text x={WIDTH - RIGHT + 8} y={y + 4} textAnchor="start" className="district-weather-axis">{Math.round((3 - index) * 100 / 3)}%</text></g>;
+    })}
+    {days.map((day, index) => day.rain_chance_pct == null ? null : <rect key={day.date} x={x(index) - 12} y={rainY(day.rain_chance_pct)} width="24" height={TOP + PLOT_HEIGHT - rainY(day.rain_chance_pct)} fill="#92bbce" opacity=".8"><title>{weatherDayLabel(day.date, language)}: {day.rain_chance_pct}%</title></rect>)}
+    {temperatureLine("high_c", "#bb5b36")}
+    {temperatureLine("low_c", "#485c71")}
+    <line x1={LEFT} x2={WIDTH - RIGHT} y1={TOP + PLOT_HEIGHT} y2={TOP + PLOT_HEIGHT} stroke="#cbd3d5"/>
+    {days.map((day, index) => <text key={day.date} x={x(index)} y={HEIGHT - 15} textAnchor="middle" className="district-weather-axis">{weatherDayLabel(day.date, language)}</text>)}
+  </svg>;
 }
