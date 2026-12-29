@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import "./styles.css";
 import "./map-layers.css";
 import "./map-insights-status.css";
+import "./district-weather.css";
 import "./whatsapp-footer.css";
 import "./agent.css";
 

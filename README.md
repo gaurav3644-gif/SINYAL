@@ -31,4 +31,10 @@ Signed-in dashboard pages include a SINYAL Agent panel. On the Signal map and Fo
 
 To enable it on Railway, add `OPENAI_API_KEY` as a private variable on the SINYAL service and redeploy. Keep the key out of Git and chat. `OPENAI_MODEL` is optional; the default is `gpt-4.1-mini`. The panel displays a setup message until the key is configured. Requests use the signed-in user's session and region access, and conversations are held in the browser rather than saved in the database.
 
+## District weather forecast
+
+The Signal map shows a current seven-day weather forecast after a signed-in user selects a district. It uses that district's stored representative coordinates and Google's Weather API. The weather dates start today and are independent of the selected historical signal-map week. Forecast weather does not change health signals or scores.
+
+To enable the panel on Railway, enable the Google Maps Platform Weather API for a Google Cloud project and set `GOOGLE_WEATHER_API_KEY` as a private variable on the SINYAL service. Keep this key out of Git. Google requires an API key and billing for production use. If the key is absent or the service is unavailable, the dashboard shows a clear status message. The forecast is fetched only when a district is selected and is not stored in SINYAL's database. Google currently limits Weather API use for Indonesian locations to internal usage, so this feature is available only to signed-in dashboard users.
+
 The first command supplies the national ILI/SARI series used by the trend and forecast pages. The second imports available district observations and recalculates signals. Some sources may report no recent observations or fail independently; review the Public sources page for their status. Historic private uploads and other local SQLite records require a separate migration if they are needed in production.

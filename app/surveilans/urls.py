@@ -2,7 +2,7 @@ from django.urls import include, path
 from django.views.generic import RedirectView
 from rest_framework.routers import DefaultRouter
 
-from . import api, views, views_akses, views_agent, views_kinerja, views_koordinasi, views_map_insights, views_map_layers, views_tinjauan
+from . import api, views, views_akses, views_agent, views_kinerja, views_koordinasi, views_map_insights, views_map_layers, views_tinjauan, views_weather
 
 router = DefaultRouter()
 router.register("wilayah", api.WilayahViewSet)
@@ -14,6 +14,7 @@ urlpatterns = [
     path("frontend/state/", views.frontend_state, name="frontend_state"),
     path("frontend/map-insights/", views_map_insights.map_insights, name="frontend_map_insights"),
     path("frontend/map-layers/", views_map_layers.map_layers, name="frontend_map_layers"),
+    path("frontend/weather-forecast/", views_weather.district_weather_forecast, name="frontend_weather_forecast"),
     path("frontend/agent/", views_agent.agent_chat, name="frontend_agent"),
     path("", RedirectView.as_view(pattern_name="peta", permanent=False)),
     path("peta/", views.peta, name="peta"),

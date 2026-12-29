@@ -7,6 +7,7 @@ import ProtectedPage from "./ProtectedPage";
 import IndonesiaMap from "./IndonesiaMap";
 import TimeChart, { type ChartLine } from "./TimeChart";
 import MapInsights from "./MapInsights";
+import DistrictWeatherForecast from "./DistrictWeatherForecast";
 import MapLayerPicker from "./MapLayerPicker";
 import { useAgentPageContext } from "./AgentContext";
 import type { FeatureCollection, FrontendState, MapData, MapInsights as Insights, MapLayers, MapOverlayKind } from "@/lib/types";
@@ -122,6 +123,7 @@ function MapContent({ state }: { state: FrontendState }) {
       {[3, 2, 1].map(score => <div className="count-row" key={score}><i className={`dot dot-${score}`}/><strong>{counts[String(score)] || 0}</strong><span>{score === 3 ? en ? "priority districts or cities" : "kabupaten atau kota prioritas" : score === 2 ? en ? "districts or cities to review" : "kabupaten atau kota perlu ditinjau" : en ? "districts or cities with one active sector" : "kabupaten atau kota dengan satu sektor aktif"}</span></div>)}
       </section><section className="card"><h2>{en ? "Needs attention" : "Perlu perhatian"}</h2><p>{(counts["2"] || 0) + (counts["3"] || 0) ? en ? "Review the highlighted districts on the map." : "Tinjau wilayah yang ditandai pada peta." : en ? "No district or city has signals in two or more sectors this week." : "Tidak ada kabupaten atau kota dengan sinyal di dua sektor atau lebih minggu ini."}</p></section>
       <section className="card"><h2>{feature?.properties.nama || (en ? "Select a district" : "Pilih kabupaten/kota")}</h2>{feature ? <><p className="muted">{feature.properties.provinsi} · {feature.properties.kode}</p><p className="score-band">{property?.skor ?? "—"} {en ? "active sectors" : "sektor aktif"}</p><div className="signal-tags"><span>{property?.manusia ? "●" : "○"} {en ? "Human" : "Manusia"}</span><span>{property?.hewan ? "●" : "○"} {en ? "Animal" : "Hewan"}</span><span>{property?.lingkungan ? "●" : "○"} {en ? "Environment" : "Lingkungan"}</span></div><a className="text-link" href={`/wilayah/${feature.properties.kode}/`}>{en ? "View district detail" : "Lihat detail wilayah"} →</a></> : <p>{en ? "Click a district or city on the map to inspect its signals." : "Klik kabupaten atau kota pada peta untuk melihat sinyalnya."}</p>}</section></aside></div>
+    <DistrictWeatherForecast code={selected} name={feature?.properties.nama} language={state.language}/>
     <div className="map-insights"><MapInsights data={insights} selected={selected} language={state.language} loading={insightsLoading}/></div>
     {national && <section className="card national-trends" style={{ marginTop: 22 }}><h2>{en ? "National ILI, SARI and influenza trends" : "Tren ILI, SARI, dan influenza nasional"}</h2>
       <p className="muted">{en ? "Observed national history from WHO FluID and FluNet. This context does not change with the selected map week or district." : "Riwayat amatan nasional dari WHO FluID dan FluNet. Konteks ini tidak berubah mengikuti minggu atau kabupaten/kota yang dipilih pada peta."}</p>
