@@ -52,7 +52,9 @@ p { line-height: 1.5; }
 /* Public homepage */
 .home-page { background: #fff; }
 .home-nav {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 2000;
   max-width: none;
   min-height: 64px;
   padding: 10px max(4vw, calc((100vw - 1480px) / 2));
@@ -137,7 +139,7 @@ p { line-height: 1.5; }
 
 /* Application shell and data surfaces */
 .dashboard-header, header.top, #header { background: var(--pal-ink); box-shadow: none; border-radius: 0; }
-.dashboard-header { padding: 15px max(4vw, calc((100vw - 1480px) / 2)); }
+.dashboard-header { position: sticky; top: 0; z-index: 2000; padding: 15px max(4vw, calc((100vw - 1480px) / 2)); }
 .dashboard-header .brand-icon { background: #3c4448; border-radius: 3px; }
 .dashboard-header .brand small { border-radius: 2px; }
 .dashboard-header .user-pill, .dashboard-header .logout { border-radius: 3px; }
