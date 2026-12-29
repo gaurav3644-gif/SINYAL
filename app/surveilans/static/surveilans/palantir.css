@@ -278,22 +278,22 @@ div.breadcrumbs a { color: var(--pal-ink); }
   border: 1px solid var(--pal-line);
   border-radius: 2px;
   box-shadow: none;
-  padding: clamp(28px, 4vw, 64px);
-  margin: 24px 0 70px;
+  padding: 28px 36px;
+  margin: 24px 0 36px;
 }
 .hal-tentang .kepala-teks h1 {
   display: block;
-  margin: 0 0 22px;
+  margin: 0 0 12px;
   padding: 0;
-  max-width: 12ch;
-  font-size: clamp(3.5rem, 7vw, 7rem);
+  max-width: none;
+  font-size: clamp(34px, 3.5vw, 50px);
   font-weight: 400;
-  line-height: .95;
-  letter-spacing: -.075em;
+  line-height: 1.05;
+  letter-spacing: -.04em;
   color: var(--pal-ink);
 }
 .hal-tentang .kepala-teks h1::before { display: none !important; }
-.hal-tentang .kepala-teks .sub { max-width: 68ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--pal-muted); }
+.hal-tentang .kepala-teks .sub { max-width: 80ch; font-size: 17px; line-height: 1.45; color: var(--pal-muted); }
 .hal-tentang .kepala-gambar { display: none; }
 .hal-tentang .metode-bagian, .hal-tentang main > .kartu, .hal-tentang main > .bagian-lipat {
   border-top: 1px solid var(--pal-line);
@@ -348,7 +348,7 @@ div.breadcrumbs a { color: var(--pal-ink); }
 .hal-tentang .tag, .hal-tentang .jenis, .hal-tentang .eksp { background: var(--pal-soft); border: 1px solid var(--pal-line); color: var(--pal-ink); border-radius: 2px; }
 .hal-tentang .bagian-lipat summary { color: var(--pal-ink); }
 @media (max-width: 900px) {
-  .hal-tentang .kepala-hal { margin-bottom: 42px; }
+  .hal-tentang .kepala-hal { padding: 22px; margin-bottom: 28px; }
   .hal-tentang .pub-grid3 { grid-template-columns: 1fr; }
   .hal-tentang .pub-grid3 .pub-kartu, .hal-tentang .pub-grid3 .pub-kartu:first-child, .hal-tentang .pub-grid3 .pub-kartu:last-child { padding: 0 0 26px; border-right: 0; border-bottom: 1px solid var(--pal-line); }
   .hal-tentang .pub-grid3 .pub-kartu:last-child { border-bottom: 0; }
