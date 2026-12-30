@@ -139,11 +139,12 @@ def api_geo(request):
 def api_peta(request):
     mode = mode_aktif(request)
     t, m = _parse_minggu(request)
-    sel = {s.wilayah_id: s for s in SelSkor.objects.filter(mode=mode, tahun=t, minggu=m)}
+    sel = {s.wilayah_id: s for s in SelSkor.objects.filter(mode=mode, tahun=t, minggu=m).select_related("wilayah")}
     status = {s.wilayah_id: s.get_status_display() for s in Sinyal.objects.filter(mode=mode, tahun=t, minggu=m)}
     props = {}
     for kode, s in sel.items():
         props[kode] = {
+            "nama": s.wilayah.nama, "provinsi": s.wilayah.provinsi,
             "skor": s.skor, "manusia": s.manusia_aktif, "hewan": s.hewan_aktif, "lingkungan": s.lingkungan_aktif,
             "ada": [s.ada_data_manusia, s.ada_data_hewan, s.ada_data_lingkungan],
             "alasan": s.alasan, "status": status.get(kode), "konteks": s.konteks_aktif,

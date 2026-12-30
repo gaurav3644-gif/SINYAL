@@ -17,6 +17,7 @@ const copy = {
     stepText: ["Public and agency data are arranged by region and reporting period.", "Reports are checked for valid columns, regions, dates, and values.", "SINYAL flags districts or cities where multiple sectors show signals in the same week.", "Analysts review evidence and coordinate follow-up."],
     aiLabel: "AI ASSISTANCE", aiTitle: "AI makes the data easier to understand.",
     aiIntro: "In the dashboard, ask the SINYAL Agent about a selected district or week. It explains the available evidence in plain language and links back to the data behind its answer.",
+    aiImageAlt: "Human, animal, and environmental data flowing into a shared map for review",
     aiItems: [
       ["Understand the signals", "Ask what human, animal, and environmental signals mean together."],
       ["See what is missing", "Find out which reports have arrived and which sources have no data for the selected week."],
@@ -38,6 +39,7 @@ const copy = {
     stepText: ["Data publik dan instansi disusun menurut wilayah dan periode pelaporan.", "Laporan diperiksa menurut kolom, wilayah, tanggal, dan nilai.", "SINYAL menandai kabupaten atau kota ketika beberapa sektor menunjukkan sinyal pada minggu yang sama.", "Analis memeriksa bukti dan mengoordinasikan tindak lanjut."],
     aiLabel: "BANTUAN AI", aiTitle: "AI membantu memahami data dengan lebih mudah.",
     aiIntro: "Di dasbor, tanyakan kepada Agen SINYAL tentang kabupaten, kota, atau minggu yang dipilih. Agen menjelaskan bukti yang tersedia dengan bahasa sederhana dan menautkan data di balik jawabannya.",
+    aiImageAlt: "Data manusia, hewan, dan lingkungan mengalir ke peta bersama untuk ditinjau",
     aiItems: [
       ["Pahami sinyal", "Tanyakan arti sinyal manusia, hewan, dan lingkungan jika dilihat bersama."],
       ["Lihat data yang belum ada", "Ketahui laporan yang sudah masuk dan sumber yang belum memiliki data untuk minggu terpilih."],
@@ -90,7 +92,7 @@ export default async function Home() {
       const Icon = icons[i]; return <HomeSectorCard index={i} key={name}><span className={`sector-icon sector-${i}`}><Icon size={28}/></span><h3>{name}</h3><p>{t.sectorText[i]}</p></HomeSectorCard>;
     })}</div></div></section>
     <section className="home-section process-section" id="process"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">{t.nav[2]}</span><h2>{t.process}</h2></div><div className="accordion">{t.steps.map((step, i) => <details key={step} open={i === 0}><summary><span className="step-icon">{i === 0 ? <Database/> : i === 1 ? <ShieldCheck/> : <Activity/>}</span>{step}</summary><p>{t.stepText[i]}</p></details>)}</div></HomeReveal></section>
-    <section className="home-section ai-section" id="ai"><div className="wide ai-layout"><div className="ai-intro"><span className="eyebrow">{t.aiLabel}</span><h2>{t.aiTitle}</h2><p>{t.aiIntro}</p></div><div className="ai-details"><div className="ai-benefits">{t.aiItems.map(([title, description]) => <div className="ai-benefit" key={title}><h3>{title}</h3><p>{description}</p></div>)}</div><p className="ai-limit">{t.aiLimit}</p></div></div></section>
+    <section className="home-section ai-section" id="ai"><div className="wide ai-layout"><div className="ai-intro"><span className="eyebrow">{t.aiLabel}</span><h2>{t.aiTitle}</h2><p>{t.aiIntro}</p><figure className="ai-visual"><img src="/static/surveilans/img/ai-surveillance.webp" width="1200" height="614" alt={t.aiImageAlt} loading="lazy" decoding="async"/></figure></div><div className="ai-details"><div className="ai-benefits">{t.aiItems.map(([title, description]) => <div className="ai-benefit" key={title}><h3>{title}</h3><p>{description}</p></div>)}</div><p className="ai-limit">{t.aiLimit}</p></div></div></section>
     <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
     <section className="closing-cta"><div><span>{t.closing}</span></div><Link href={signedIn ? "/peta/" : "/masuk/"}>{t.closingAction}<ArrowRight size={28}/></Link></section>
     <footer className="home-footer"><div className="credit"><strong>{t.credit}</strong><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>

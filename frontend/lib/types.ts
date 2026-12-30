@@ -1,5 +1,6 @@
 export type Language = "en" | "id";
 export type MapProperty = {
+  nama?: string; provinsi?: string;
   skor: number | null; manusia: boolean; hewan: boolean; lingkungan: boolean;
   ada: boolean[]; alasan: Record<string, string[]>; status?: string;
 };

@@ -69,6 +69,14 @@ class MapInsightsTests(TestCase):
                                        "hewan": [], "lingkungan": []})
         self.client.force_login(self.user)
 
+    def test_map_counts_include_district_names_for_category_lists(self):
+        response = self.client.get(reverse("api_peta"), {"tahun": 2026, "minggu": 48})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["ringkas"]["1"], 1)
+        self.assertEqual(data["props"][self.region.kode]["nama"], "Test District")
+        self.assertEqual(data["props"][self.region.kode]["provinsi"], "Aceh")
+
     def test_requires_login_and_valid_week(self):
         url = reverse("frontend_map_insights")
         self.assertEqual(self.client.get(url).status_code, 400)
