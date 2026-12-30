@@ -48,9 +48,11 @@ def _parse_minggu(request, default=None):
 # ---------------------------------------------------------------- Peta
 def frontend_auth(request):
     """Lightweight session status for the public React homepage."""
+    authenticated = request.user.is_authenticated
     response = JsonResponse({
-        "authenticated": request.user.is_authenticated,
-        "username": request.user.username if request.user.is_authenticated else None,
+        "authenticated": authenticated,
+        "username": request.user.username if authenticated else None,
+        "csrf_token": get_token(request) if authenticated else None,
     })
     response["Cache-Control"] = "private, no-store"
     return response

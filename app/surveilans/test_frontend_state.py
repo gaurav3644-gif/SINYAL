@@ -1,5 +1,5 @@
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from .models import (DataLingkungan, DataManusia, Notifikasi, PendudukWilayah,
                      PeriodeLaporan, SelSkor, Sinyal, SumberData,
@@ -10,14 +10,26 @@ class FrontendStateTests(TestCase):
     def test_homepage_auth_status_tracks_session(self):
         url = reverse("frontend_auth")
         response = self.client.get(url)
-        self.assertEqual(response.json(), {"authenticated": False, "username": None})
+        self.assertEqual(response.json(), {"authenticated": False, "username": None, "csrf_token": None})
         self.assertEqual(response["Cache-Control"], "private, no-store")
 
         user = get_user_model().objects.create_user("homepage_user", password="example-password-468")
         self.client.force_login(user)
-        self.assertEqual(self.client.get(url).json(), {"authenticated": True, "username": user.username})
+        auth = self.client.get(url).json()
+        self.assertTrue(auth["authenticated"])
+        self.assertEqual(auth["username"], user.username)
+        self.assertTrue(auth["csrf_token"])
         self.client.logout()
         self.assertFalse(self.client.get(url).json()["authenticated"])
+
+    def test_homepage_sign_out_uses_auth_token_and_returns_home(self):
+        user = get_user_model().objects.create_user("homepage_logout", password="example-password-468")
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(user)
+        token = client.get(reverse("frontend_auth")).json()["csrf_token"]
+        response = client.post(reverse("logout"), {"csrfmiddlewaretoken": token, "next": "/"})
+        self.assertRedirects(response, "/", fetch_redirect_response=False)
+        self.assertFalse(client.get(reverse("frontend_auth")).json()["authenticated"])
 
     def test_requires_active_account_and_keeps_language(self):
         url = reverse("frontend_state")
