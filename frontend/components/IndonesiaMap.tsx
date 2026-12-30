@@ -29,7 +29,9 @@ export default function IndonesiaMap({ geo, signals = {}, selected, provinceMode
     let mountedMap: import("leaflet").Map | null = null;
     import("leaflet").then(L => {
       if (!live || !host.current) return;
-      const map = L.map(host.current, { zoomSnap: 0.25, scrollWheelZoom: false }).setView([-2.5, 118], 5);
+      // Draw the 514 district polygons on one canvas instead of hundreds of SVG paths.
+      // Leaflet's canvas renderer still handles polygon clicks and tooltips.
+      const map = L.map(host.current, { zoomSnap: 0.25, scrollWheelZoom: false, preferCanvas: true }).setView([-2.5, 118], 5);
       mountedMap = map;
       mapRef.current = map;
       map.attributionControl.addAttribution('Boundaries: geoBoundaries (CC BY 3.0 IGO)');

@@ -60,6 +60,7 @@ p { line-height: 1.5; }
   padding: 10px max(4vw, calc((100vw - 1480px) / 2));
   background: #fff;
   color: var(--pal-ink);
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border-bottom: 1px solid var(--pal-line);
 }
@@ -138,7 +139,7 @@ p { line-height: 1.5; }
 .credit p { color: var(--pal-muted); }
 
 /* Application shell and data surfaces */
-.dashboard-header, header.top, #header { background: var(--pal-ink); box-shadow: none; border-radius: 0; }
+.dashboard-header, header.top, #header { background: var(--pal-ink); box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .dashboard-header { position: sticky; top: 0; z-index: 2000; padding: 15px max(4vw, calc((100vw - 1480px) / 2)); }
 .dashboard-header .brand-icon { background: #3c4448; border-radius: 3px; }
 .dashboard-header .brand small { border-radius: 2px; }
