@@ -24,3 +24,5 @@
   .agent-scrim,
   .agent-panel { transition-duration: 0s; }
 }
+
+.agent-openai-credit{display:inline-flex;align-items:center;gap:6px}.agent-openai-credit img{display:block;width:13px;height:13px;flex:none}

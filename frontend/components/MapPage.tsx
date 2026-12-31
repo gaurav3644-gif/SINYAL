@@ -124,8 +124,7 @@ function MapContent({ state }: { state: FrontendState }) {
     { name: en ? "Influenza positivity · FluNet" : "Positivitas influenza · FluNet", values: national.flu_pos || [], color: "#008d83", dotted: true, yAxisIndex: 1 },
   ] : [], [national, en]);
   return <>
-    <div className="page-banner map-banner"><span className="banner-icon"><MapPinned/></span><div><small>{en ? "ONE HEALTH SURVEILLANCE" : "SURVEILANS ONE HEALTH"}</small><h1>{en ? "Signal map" : "Peta sinyal"}</h1></div></div>
-    <p className="intro-text">{en ? "Each district or city shows how many sectors have signals in the selected ISO week. Choose any date to view its Monday–Sunday week." : "Tiap kabupaten atau kota menunjukkan jumlah sektor bersinyal pada minggu ISO yang dipilih. Pilih tanggal untuk melihat minggu Senin–Minggu yang memuatnya."}</p>
+    <div className="page-banner map-banner"><span className="banner-icon"><MapPinned/></span><div><small>{en ? "ONE HEALTH SURVEILLANCE" : "SURVEILANS ONE HEALTH"}</small><h1>{en ? "Signal map" : "Peta sinyal"}</h1><p className="banner-description">{en ? "Each district or city shows how many sectors have signals in the selected ISO week. Choose any date to view its Monday–Sunday week." : "Tiap kabupaten atau kota menunjukkan jumlah sektor bersinyal pada minggu ISO yang dipilih. Pilih tanggal untuk melihat minggu Senin–Minggu yang memuatnya."}</p></div></div>
     <section className="week-bar"><label htmlFor="map-date"><CalendarDays size={18}/>{en ? "Select a date" : "Pilih tanggal"}</label>
       <button aria-label={en ? "Previous week" : "Minggu sebelumnya"} disabled={index === 0 || !weeks.length} onClick={() => selectIndex(index - 1)}><ChevronLeft/></button>
       <input id="map-date" type="date" value={dateInput} min={weeks.length ? monday(weeks[0]) : undefined} max={weeks.length ? sunday(weeks[weeks.length - 1]) : undefined} onChange={e => changeDate(e.target.value)}/>

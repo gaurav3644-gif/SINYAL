@@ -8,7 +8,7 @@
 {% block head %}{% endblock %}
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
-<link rel="stylesheet" href="{% static 'surveilans/agent.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'surveilans/agent.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=20">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
@@ -112,7 +112,7 @@ window.addEventListener('pageshow', event => {
 {% if user.is_authenticated %}<div id="sinyal-agent" class="sinyal-agent" hidden inert aria-hidden="true" data-language="{{ language }}" data-page="{{ aktif }}" data-csrf="{{ csrf_token }}" data-user="{{ user.username }}">
   <div class="sinyal-agent-shade" data-agent-close></div>
   <aside class="sinyal-agent-panel" aria-label="SINYAL Agent">
-    <div class="sinyal-agent-head"><div><strong>SINYAL Agent</strong><small>{% if language == 'en' %}Your dashboard guide{% else %}Panduan dasbor Anda{% endif %}</small></div><div><button type="button" data-agent-new aria-label="New chat">＋</button><button type="button" data-agent-close aria-label="Close">×</button></div></div>
+    <div class="sinyal-agent-head"><div><strong>SINYAL Agent</strong><small class="sinyal-agent-openai-credit"><img src="{% static 'surveilans/img/openai-blossom-white.svg' %}" alt="">{% if language == 'en' %}Powered by OpenAI{% else %}Didukung oleh OpenAI{% endif %}</small></div><div><button type="button" data-agent-new aria-label="New chat">＋</button><button type="button" data-agent-close aria-label="Close">×</button></div></div>
     <div class="sinyal-agent-chat" data-agent-chat role="log" aria-live="polite"></div>
     <form class="sinyal-agent-form" data-agent-form>
       <label for="sinyal-agent-question">{% if language == 'en' %}Ask a question{% else %}Ajukan pertanyaan{% endif %}</label>

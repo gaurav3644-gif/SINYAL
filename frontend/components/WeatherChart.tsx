@@ -18,11 +18,11 @@ export function weatherDayLabel(value: string, language: Language) {
 }
 
 const WIDTH = 840;
-const HEIGHT = 290;
+const HEIGHT = 230;
 const LEFT = 48;
 const RIGHT = 48;
-const TOP = 52;
-const BOTTOM = 40;
+const TOP = 42;
+const BOTTOM = 34;
 const PLOT_HEIGHT = HEIGHT - TOP - BOTTOM;
 const PLOT_WIDTH = WIDTH - LEFT - RIGHT;
 

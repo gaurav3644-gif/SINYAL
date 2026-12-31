@@ -12,3 +12,5 @@
   .sinyal-agent-shade,
   .sinyal-agent-panel { transition-duration: 0s; }
 }
+
+.sinyal-agent-openai-credit{display:inline-flex;align-items:center;gap:6px}.sinyal-agent-openai-credit img{display:block;width:13px;height:13px;flex:none}
