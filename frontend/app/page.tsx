@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { Activity, ArrowRight, ChevronDown, Database, HeartPulse, Leaf, PawPrint, ShieldCheck } from "lucide-react";
+import { Activity, ArrowRight, Database, HeartPulse, Leaf, PawPrint, ShieldCheck } from "lucide-react";
 import LanguagePicker from "@/components/LanguagePicker";
+import HomeAccountMenu from "@/components/HomeAccountMenu";
 import { HomeReveal, HomeSectorCard } from "@/components/HomeMotion";
 import WhatsAppLinks from "@/components/WhatsAppLinks";
 import type { Language } from "@/lib/types";
@@ -74,10 +75,10 @@ export default async function Home() {
   const signedIn = username !== null;
   const icons = [HeartPulse, PawPrint, Leaf];
   return <div className="home-page" lang={language}>
-    <header className="home-nav"><Link className="brand" href="/"><span className="brand-icon"><Activity size={21}/></span><strong>SINYAL</strong></Link>
+    <header className="home-nav"><Link className="brand" href="/"><img className="brand-mark" src="/static/surveilans/img/sinyal-mark.svg" alt="" width="39" height="39"/><strong>SINYAL</strong></Link>
       <nav><a href="#top">{t.nav[0]}</a><a href="#sectors">{t.nav[1]}</a><a href="#process">{t.nav[2]}</a><a href="#faq">{t.nav[3]}</a></nav>
       <div className={`home-actions${signedIn ? " signed-in" : ""}`}><LanguagePicker language={language}/><Link className="button button-primary" href={signedIn ? "/peta/" : "/masuk/"}>{signedIn ? t.dashboard : t.login}<ArrowRight size={17}/></Link>
-        {username && csrfToken && <details className="home-account"><summary aria-label={`${t.accountMenu}: ${username}`}><span className="home-avatar" aria-hidden="true">{username.slice(0, 1).toUpperCase()}</span><span className="home-username" title={username}>{username}</span><ChevronDown size={16} aria-hidden="true"/></summary><div className="home-account-menu"><Link href="/profil/">{t.profile}</Link><form action="/keluar/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value={csrfToken}/><input type="hidden" name="next" value="/"/><button type="submit">{t.signOut}</button></form></div></details>}
+        {username && csrfToken && <HomeAccountMenu username={username} csrfToken={csrfToken} accountMenuLabel={t.accountMenu} profileLabel={t.profile} signOutLabel={t.signOut}/>}
       </div>
     </header>
     <section className="hero" id="top"><div className="hero-shade"><div className="hero-inner">

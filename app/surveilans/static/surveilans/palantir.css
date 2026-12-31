@@ -65,6 +65,10 @@ p { line-height: 1.5; }
   border-bottom: 1px solid var(--pal-line);
 }
 .home-nav .brand { color: var(--pal-ink); font-size: 1.35rem; }
+.brand-mark { display: block; width: 39px; height: 39px; flex: none; border-radius: 3px; }
+.dashboard-header .brand-mark, header.top .brand-mark, .account-brand .brand-mark { outline: 1px solid #ffffff40; }
+.account-brand .brand-mark { width: 42px; height: 42px; }
+@media (max-width: 560px) { header.top .brand-mark { width: 30px; height: 30px; } .account-brand .brand-mark { width: 35px; height: 35px; } }
 .home-nav .brand-icon { background: var(--pal-ink); color: #fff; border-radius: 3px; }
 .home-nav nav a { color: var(--pal-ink); font-weight: 500; opacity: 1; }
 .home-nav nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
@@ -81,6 +85,14 @@ p { line-height: 1.5; }
 .home-account-menu { position: absolute; top: calc(100% + 7px); right: 0; z-index: 2100; min-width: 180px; padding: 5px; background: #fff; border: 1px solid var(--pal-line); box-shadow: 0 8px 20px #1e21241c; }
 .home-account-menu a, .home-account-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; background: transparent; color: var(--pal-ink); text-align: left; font: inherit; font-size: 14px; cursor: pointer; }
 .home-account-menu a:hover, .home-account-menu button:hover { background: var(--pal-soft); }
+.dashboard-header .home-account, header.top .home-account { color: #fff; }
+.dashboard-header .home-account summary, header.top .home-account summary { border-color: #ffffff50; background: transparent; color: #fff; }
+.dashboard-header .home-account summary:hover, .dashboard-header .home-account[open] summary, header.top .home-account summary:hover, header.top .home-account[open] summary { background: #ffffff20; }
+.dashboard-header .home-account .home-avatar, header.top .home-account .home-avatar { background: #3c4448; }
+header.top .home-account-menu { color: var(--pal-ink); }
+header.top .home-account-menu form { margin: 0; }
+header.top .home-account-menu button { border: 0; border-radius: 0; padding: 10px 12px; color: var(--pal-ink); font-size: 14px; font-weight: 400; }
+header.top .home-account-menu button:hover { background: var(--pal-soft); }
 .hero { min-height: 680px; background: #fff; isolation: isolate; }
 .hero::before { display: none; }
 .hero::after { content: ""; position: absolute; z-index: 0; top: 0; right: 0; width: 42%; height: 100%; background: url('/static/surveilans/img/beranda.webp') center / cover no-repeat; filter: grayscale(.45); }
@@ -181,7 +193,11 @@ p { line-height: 1.5; }
 .profile-fields dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .profile-fields > div { grid-template-columns: 1fr; gap: 4px; } }
 .dashboard-header, header.top, #header { background: var(--pal-ink); box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.dashboard-header { position: sticky; top: 0; z-index: 2000; padding: 15px max(4vw, calc((100vw - 1480px) / 2)); }
+.dashboard-header { position: sticky; top: 0; z-index: 2000; padding: 10px max(4vw, calc((100vw - 1480px) / 2)); }
+.dashboard-header .header-top { padding-bottom: 7px; }
+.dashboard-header .main-nav { gap: 4px; padding-top: 6px; }
+.dashboard-header .main-nav > a, .dashboard-header .main-nav > details > summary { padding: 7px 10px; }
+.dashboard-header .header-actions { gap: 9px; }
 .dashboard-header .brand-icon { background: #3c4448; border-radius: 3px; }
 .dashboard-header .brand small { border-radius: 2px; }
 .dashboard-header .user-pill, .dashboard-header .logout { border-radius: 3px; }
@@ -191,15 +207,39 @@ p { line-height: 1.5; }
 .main-nav > a:hover, .main-nav summary:hover, header.top nav a:hover { color: #fff; }
 .main-nav .nav-menu { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
 .dashboard-main, main { max-width: 1480px; }
-.dashboard-main { width: min(1480px, 92vw); padding-inline: 0; }
+.dashboard-main { width: min(1480px, 92vw); margin: 20px auto 44px; padding-inline: 0; }
 .page-banner, .kepala-hal { background-color: var(--pal-soft); background-image: none; border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
-.page-banner { min-height: 145px; }
+.page-banner { min-height: 96px; padding: 16px 20px; gap: 14px; }
+.page-banner .banner-icon { width: 42px; height: 42px; }
+.page-banner .banner-icon svg { width: 22px; height: 22px; }
+.page-banner h1 { margin-top: 2px; }
 .page-banner h1, .kepala-hal h1, main > h1 { font-size: clamp(34px, 3.5vw, 50px); font-weight: 400; line-height: 1; letter-spacing: -1px; }
+.dashboard-main .page-banner h1 { font-size: clamp(30px, 2.8vw, 38px); }
 .page-banner small, .page-banner .eyebrow { color: var(--pal-muted); text-transform: uppercase; letter-spacing: .09em; font-size: 11px; }
 .banner-icon { background: var(--pal-ink); color: #fff; border-radius: 2px; box-shadow: none; }
 .card, .week-bar, .map-card, .kartu, .rekap-kartu, .temuan, .insight-card, .source-item { border: 1px solid var(--pal-line); border-radius: 2px; box-shadow: none; }
 .card, .kartu { background: #fff; }
-.card h2, .kartu h2, main h2 { color: var(--pal-ink); font-size: 26px; font-weight: 400; letter-spacing: -.26px; line-height: 1.08; }
+.dashboard-main > .card, .dashboard-main > .province-picker { margin-bottom: 14px; }
+.dashboard-main .card { padding: 20px; }
+.dashboard-main .card h2 { margin-bottom: 10px; }
+.dashboard-main .intro-text { margin: 12px 0 16px; }
+.dashboard-main .week-bar { padding: 10px 14px; margin-bottom: 14px; }
+.dashboard-main .week-bar button { width: 38px; height: 38px; }
+.dashboard-main .map-layer-panel { padding: 12px 16px; margin-bottom: 14px; }
+.dashboard-main .map-layer-panel h2 { margin: 3px 0 8px; }
+.dashboard-main .map-layer-panel .layer-options button { min-height: 34px; padding: 6px 9px; }
+.dashboard-main .map-layer-panel p { margin-top: 8px; }
+.dashboard-main .map-layer-panel .layer-source { margin-top: 4px; }
+.dashboard-main .map-layout { gap: 14px; }
+.dashboard-main .map-layout > .map-card, .dashboard-main .map-layout > .map-side { min-height: 500px; }
+.dashboard-main .map-layout > .map-side { gap: 12px; }
+.dashboard-main .map-layout > .map-side > .card { padding: 16px 18px; }
+.dashboard-main .map-side .card h2 { font-size: 21px; }
+.dashboard-main .count-row { padding: 8px 0; }
+.dashboard-main .map-insights { margin-top: 14px; }
+.dashboard-main .national-trends, .dashboard-main .note-card { margin-top: 14px; }
+.dashboard-main .province-map { height: 300px; }
+.card h2, .kartu h2, main h2 { color: var(--pal-ink); font-size: 24px; font-weight: 400; letter-spacing: -.26px; line-height: 1.08; }
 .card p, .intro-text, .kartu p { color: var(--pal-muted); }
 .map-side .card p, .map-side .card span { color: var(--pal-muted); }
 .tab-row, .tab-halaman, .accordion details { border-color: var(--pal-line); }
@@ -230,12 +270,12 @@ select, input[type=text], input[type=password], input[type=email], input[type=fi
 .ec-tooltip { border-radius: 2px !important; }
 
 /* Django operational pages and accounts */
-header.top { top: 0; width: 100%; margin: 0; padding: 15px max(4vw, calc((100vw - 1480px) / 2)); gap: 0 13px; }
+header.top { top: 0; width: 100%; margin: 0; padding: 10px max(4vw, calc((100vw - 1480px) / 2)); gap: 0 13px; }
 header.top .brand { margin-right: auto; padding: 0; }
 header.top .user { margin-left: 0; }
-header.top nav.main-nav { order: 10; flex: 1 0 100%; flex-wrap: nowrap; gap: 10px; margin-top: 10px; padding: 9px 0 0; border-top: 1px solid #ffffff25; overflow: visible; }
+header.top nav.main-nav { order: 10; flex: 1 0 100%; flex-wrap: nowrap; gap: 6px; margin-top: 7px; padding: 6px 0 0; border-top: 1px solid #ffffff25; overflow: visible; }
 header.top nav.main-nav::-webkit-scrollbar { display: none; }
-header.top nav.main-nav > a, header.top nav.main-nav > details > summary { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 10px 13px; border-radius: 2px; font-size: .94rem; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+header.top nav.main-nav > a, header.top nav.main-nav > details > summary { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 7px 10px; border-radius: 2px; font-size: .94rem; font-weight: 500; line-height: 1.25; white-space: nowrap; }
 header.top nav.main-nav > a svg, header.top nav.main-nav > details > summary svg:first-child { width: 16px; height: 16px; flex: none; }
 header.top nav.main-nav > a.on, header.top nav.main-nav > details.on > summary { background: #ffffff22; box-shadow: none; }
 header.top nav.main-nav .menu-lain-isi { min-width: 280px; }
@@ -250,6 +290,7 @@ header.top nav a.on svg, .menu-lain-isi a svg { color: currentColor; }
 .mode-data, .mode-data button, .user button, .user .avatar { border-radius: 3px; }
 .mode-data button.on.m-sintetis, .mode-data button.on.m-gabungan { background: #fff; color: var(--pal-ink); }
 main { padding-inline: 4vw; }
+header.top + main { padding-top: 20px; }
 .kartu.tint, .strip-angka.aksen { background: var(--pal-soft); border-color: var(--pal-line); }
 .hal-peta, .hal-prakiraan, .hal-akses, .hal-tinjauan, .hal-kinerja { --ik: var(--pal-ink); --ik-bayang: transparent; --tint1: #f1f2f2; --tint2: #f7f7f7; }
 .pub-cta, .btn, .account .submit-account { background: var(--pal-ink); border-radius: 3px; box-shadow: none; }
@@ -400,6 +441,8 @@ div.breadcrumbs a { color: var(--pal-ink); }
 }
 
 @media (max-width: 900px) {
+  .dashboard-main .map-layout > .map-card { height: 460px; min-height: 0; }
+  .dashboard-main .map-layout > .map-side { min-height: 0; }
   .home-nav { padding-inline: 5vw; }
   .hero::after { width: 100%; height: 33%; top: auto; bottom: 0; }
   .hero-inner { padding: 72px 0 270px; }
@@ -411,6 +454,12 @@ div.breadcrumbs a { color: var(--pal-ink); }
   .closing-cta { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .dashboard-main { margin-top: 14px; }
+  .dashboard-main .map-layout > .map-card { height: 350px; }
+  .dashboard-main .card { padding: 16px; }
+  .dashboard-main .map-layer-panel { padding: 12px; }
+  .page-banner { min-height: 80px; padding: 12px 14px; }
+  .page-banner .banner-icon { width: 36px; height: 36px; }
   .home-nav { min-height: 68px; }
   .hero, .hero-shade { min-height: 0; }
   .hero-inner { width: 90vw; padding: 68px 0 260px; }
@@ -420,6 +469,7 @@ div.breadcrumbs a { color: var(--pal-ink); }
   .home-section h2 { font-size: clamp(2.7rem, 9vw, 4rem); }
   .sector-card { padding: 27px 0; }
   .dashboard-header { padding: 10px 4vw; }
-  .page-banner h1, .kepala-hal h1, main > h1 { font-size: clamp(2.5rem, 9vw, 4rem); }
+  .dashboard-main .page-banner h1 { font-size: clamp(28px, 7vw, 36px); }
+  .kepala-hal h1, main > h1 { font-size: clamp(2.5rem, 9vw, 4rem); }
   .closing-cta > div, .closing-cta > a { padding: 28px 5vw; }
 }

@@ -3,23 +3,17 @@
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#1e2124">
 <title>{% block judul %}SINYAL{% endblock %} · SINYAL</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23333c43'/%3E%3Cpath d='M16 7 7 24h18z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='7' r='3.3' fill='%23cad1d0'/%3E%3Ccircle cx='7' cy='24' r='3.3' fill='%23cad1d0'/%3E%3Ccircle cx='25' cy='24' r='3.3' fill='%23cad1d0'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="{% static 'surveilans/img/sinyal-mark.svg' %}">
 <link rel="stylesheet" href="{% static 'surveilans/app.css' %}?v=72">
 {% block head %}{% endblock %}
 <link rel="stylesheet" href="{% static 'surveilans/language.css' %}">
 <link rel="stylesheet" href="{% static 'surveilans/theme.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'surveilans/agent.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=17">
+<link rel="stylesheet" href="{% static 'surveilans/palantir.css' %}?v=20">
 <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
 </head>
 <body class="hal-{{ aktif }}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="g-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#343a3e"/><stop offset="1" stop-color="#1e2124"/></linearGradient>
-  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="url(#g-logo)"/>
-    <path d="M16 7.5 7.5 23.5h17z" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-    <circle cx="16" cy="7.5" r="3.4" fill="#aaaaaa" stroke="#fff" stroke-width="1.4"/>
-    <circle cx="7.5" cy="23.5" r="3.4" fill="#aaaaaa" stroke="#fff" stroke-width="1.4"/>
-    <circle cx="24.5" cy="23.5" r="3.4" fill="#2b5945" stroke="#fff" stroke-width="1.4"/></symbol>
   <symbol id="i-peta" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4zM8 2v16M16 6v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-tren" viewBox="0 0 24 24"><path d="M2 12h4l3-8 4 16 3-8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-review" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -37,7 +31,7 @@
 {% if user.is_authenticated %}
 <header class="top">
   <a class="brand" href="/" title="{% translate "Beranda" %}">
-    <svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>
+    <img class="brand-mark" src="{% static 'surveilans/img/sinyal-mark.svg' %}" width="39" height="39" alt="">
     <span class="teks"><span class="nama">SINYAL</span></span></a>
   <nav class="main-nav" aria-label="{% translate "Menu utama" %}">
     <a class="menu-langsung{% if aktif == 'peta' %} on{% endif %}" href="{% url 'peta' %}"><svg aria-hidden="true"><use href="#i-peta"/></svg>{% translate "Peta sinyal" %}</a>
@@ -65,9 +59,10 @@
   </form>{% endif %}
   {% include "surveilans/_language.html" %}
   <button type="button" class="sinyal-agent-open" data-agent-open aria-controls="sinyal-agent" aria-expanded="false">✦ <span>{% if language == 'en' %}Agent{% else %}Agen{% endif %}</span></button>
-  <div class="user" title="{% translate "Peran:" %} {% translate nama_peran %}">
-    <span class="avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span><span class="nama">{{ user.username }}</span>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% translate "Keluar" %}</button></form></div>
+  <details class="user home-account" title="{% translate "Peran:" %} {% translate nama_peran %}">
+    <summary aria-label="{% if language == 'en' %}Account menu{% else %}Menu akun{% endif %}: {{ user.username }}"><span class="home-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span><span class="home-username" title="{{ user.username }}">{{ user.username }}</span><svg class="account-chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="home-account-menu"><a href="{% url 'profile' %}">{% if language == 'en' %}My profile{% else %}Profil saya{% endif %}</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% if language == 'en' %}Sign out{% else %}Keluar{% endif %}</button></form></div>
+  </details>
 </header>
 {% endif %}
 {% gambar_header aktif as g_header %}<main{% if g_header %} data-gambar="{{ g_header }}"{% endif %}>
@@ -85,10 +80,10 @@
 </div>
 <script>
 // Menu kelompok: satu terbuka sekali; klik di luar atau Esc menutupnya
-(function(){const g=[...document.querySelectorAll('.menu-grup')];
+(function(){const g=[...document.querySelectorAll('.menu-grup')], account=document.querySelector('header.top .home-account');
  g.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)g.forEach(o=>{if(o!==d)o.open=false;});}));
- document.addEventListener('click',e=>{if(!e.target.closest('.menu-grup'))g.forEach(o=>o.open=false);});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')g.forEach(o=>o.open=false);});})();
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu-grup'))g.forEach(o=>o.open=false);if(account&&!account.contains(e.target))account.open=false;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){g.forEach(o=>o.open=false);if(account&&account.open){account.open=false;account.querySelector('summary').focus();}}});})();
 </script>
 {% block skrip %}{% endblock %}
 <script>

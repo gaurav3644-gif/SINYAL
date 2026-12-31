@@ -142,12 +142,12 @@ function MapContent({ state }: { state: FrontendState }) {
     <SignalDistrictDialog score={categoryScore} title={categoryScore ? scoreLabels[categoryScore] : ""} week={formatWeek(currentData?.minggu || weeks[index], state.language)} districts={categoryDistricts} language={state.language} onSelect={setSelected} onClose={() => setCategoryScore(null)}/>
     <DistrictWeatherForecast code={selected} name={feature?.properties.nama} language={state.language}/>
     <div className="map-insights"><MapInsights data={insights} selected={selected} language={state.language} loading={insightsLoading}/></div>
-    {national && <section className="card national-trends" style={{ marginTop: 22 }}><h2>{en ? "National ILI, SARI and influenza trends" : "Tren ILI, SARI, dan influenza nasional"}</h2>
+    {national && <section className="card national-trends"><h2>{en ? "National ILI, SARI and influenza trends" : "Tren ILI, SARI, dan influenza nasional"}</h2>
       <p className="muted">{en ? "Observed national history from WHO FluID and FluNet. This context does not change with the selected map week or district." : "Riwayat amatan nasional dari WHO FluID dan FluNet. Konteks ini tidak berubah mengikuti minggu atau kabupaten/kota yang dipilih pada peta."}</p>
-      <TimeChart dates={national.x} lines={trendLines} primaryAxisName={en ? "Cases / week" : "Kasus / minggu"} secondaryAxisName={en ? "Positive (%)" : "Positif (%)"} language={state.language} controls height={390}/>
+      <TimeChart dates={national.x} lines={trendLines} primaryAxisName={en ? "Cases / week" : "Kasus / minggu"} secondaryAxisName={en ? "Positive (%)" : "Positif (%)"} language={state.language} controls height={330}/>
       <p className="small muted">{en ? "Latest influenza positivity" : "Positivitas influenza terakhir"}: {national.pos_terakhir == null ? "—" : `${national.pos_terakhir}%`}{national.terakhir?.flunet ? ` · FluNet ${formatWeek(national.terakhir.flunet, state.language)}` : ""}{national.terakhir?.fluid ? ` · FluID ${formatWeek(national.terakhir.fluid, state.language)}` : ""}. <Link className="text-link" href="/prakiraan/">{en ? "Explore forecasts" : "Lihat prakiraan"} →</Link></p>
     </section>}
-    {currentData?.kualitas?.pesan?.length ? <details className="card note-card" style={{ marginTop: 22 }}><summary>{en ? "Data quality notes" : "Catatan kualitas data"} ({currentData.kualitas.pesan.length})</summary><ul>{currentData.kualitas.pesan.map((message, i) => <li key={i}>{formatWeeksInText(message, state.language)}</li>)}</ul></details> : null}
+    {currentData?.kualitas?.pesan?.length ? <details className="card note-card"><summary>{en ? "Data quality notes" : "Catatan kualitas data"} ({currentData.kualitas.pesan.length})</summary><ul>{currentData.kualitas.pesan.map((message, i) => <li key={i}>{formatWeeksInText(message, state.language)}</li>)}</ul></details> : null}
   </>;
 }
 
