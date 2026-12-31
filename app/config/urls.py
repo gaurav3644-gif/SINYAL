@@ -12,6 +12,7 @@ urlpatterns = [
     path("admin/language/", switch_language, name="admin_language"),
     path("admin/", admin.site.urls),
     path("masuk/", views_auth.Masuk.as_view(), name="login"),
+    path("profil/", views_auth.profile, name="profile"),
     path("daftar/", views_auth.Daftar.as_view(), name="daftar"),
     path("masuk/google/", views_auth.google_start, name="google_start"),
     path("masuk/google/callback/", views_auth.google_callback, name="google_callback"),

@@ -1,0 +1,19 @@
+{% extends "surveilans/base.html" %}{% load i18n %}
+{% get_current_language as language %}
+{% block judul %}{% if language == 'en' %}My profile{% else %}Profil saya{% endif %}{% endblock %}
+{% block isi %}
+<section class="profile-page">
+  <span class="eyebrow">{% if language == 'en' %}ACCOUNT{% else %}AKUN{% endif %}</span>
+  <h1>{% if language == 'en' %}My profile{% else %}Profil saya{% endif %}</h1>
+  <p class="sub">{% if language == 'en' %}Your SINYAL account details.{% else %}Detail akun SINYAL Anda.{% endif %}</p>
+  <div class="profile-card">
+    <div class="profile-identity"><span class="profile-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span><div><strong>{{ user.username }}</strong><small>{% if language == 'en' %}Signed-in account{% else %}Akun yang sedang masuk{% endif %}</small></div></div>
+    <dl class="profile-fields">
+      <div><dt>{% if language == 'en' %}Username{% else %}Nama pengguna{% endif %}</dt><dd>{{ user.username }}</dd></div>
+      <div><dt>{% if language == 'en' %}Full name{% else %}Nama lengkap{% endif %}</dt><dd>{{ user.get_full_name|default:"—" }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email|default:"—" }}</dd></div>
+      <div><dt>{% if language == 'en' %}Access role{% else %}Peran akses{% endif %}</dt><dd>{% translate nama_peran %}</dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

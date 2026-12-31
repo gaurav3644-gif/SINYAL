@@ -8,7 +8,7 @@ import type { Language } from "@/lib/types";
 
 const copy = {
   en: {
-    nav: ["Home", "Sectors", "How it works", "FAQ"], login: "Sign in", dashboard: "Dashboard", signOut: "Sign out", accountMenu: "Account menu", badge: "One Health Early Warning System",
+    nav: ["Home", "Sectors", "How it works", "FAQ"], login: "Sign in", dashboard: "Dashboard", profile: "My profile", signOut: "Sign out", accountMenu: "Account menu", badge: "One Health Early Warning System",
     title: "Early detection.", title2: "Integrated response.", intro: "SINYAL connects human, animal, and environmental health data to identify risks early and coordinate cross-sector follow-up.",
     open: "Open the dashboard", how: "See how it works", sectors: "Three monitoring sectors",
     sector: ["Human health", "Animal health", "Environment"],
@@ -25,11 +25,11 @@ const copy = {
     aiLimit: "AI supports review. It does not confirm an outbreak or replace the people who verify reports and make decisions.",
     faq: "Frequently asked questions", questions: ["Does a signal mean an outbreak has occurred?", "How often is data updated?", "Does SINYAL display personal data?", "How do I get access?"],
     answers: ["A signal means an indicator crossed a monitoring threshold. Analysts verify findings before action.", "The map uses ISO weeks. Each data source has its own reporting schedule.", "No. SINYAL shows aggregate district or city data, without patient identities.", "Create an account on the sign-in page. An administrator must activate it before dashboard access."],
-    credit: "Created and managed by", creditText: "Design, development and operation of SINYAL",
+    creditText: "Design, development and operation of SINYAL",
     closing: "Ready to explore the signals?", closingAction: "Open SINYAL",
   },
   id: {
-    nav: ["Beranda", "Sektor", "Cara kerja", "FAQ"], login: "Masuk", dashboard: "Dasbor", signOut: "Keluar", accountMenu: "Menu akun", badge: "Sistem Kewaspadaan Dini One Health",
+    nav: ["Beranda", "Sektor", "Cara kerja", "FAQ"], login: "Masuk", dashboard: "Dasbor", profile: "Profil saya", signOut: "Keluar", accountMenu: "Menu akun", badge: "Sistem Kewaspadaan Dini One Health",
     title: "Deteksi dini.", title2: "Respons terpadu.", intro: "SINYAL menghubungkan data kesehatan manusia, hewan, dan lingkungan untuk mengenali risiko lebih awal dan mengoordinasikan tindak lanjut lintas sektor.",
     open: "Buka dasbor", how: "Lihat cara kerja", sectors: "Tiga sektor pemantauan",
     sector: ["Kesehatan manusia", "Kesehatan hewan", "Lingkungan"],
@@ -46,7 +46,7 @@ const copy = {
     aiLimit: "AI membantu peninjauan. AI tidak memastikan adanya wabah atau menggantikan petugas yang memverifikasi laporan dan mengambil keputusan.",
     faq: "Pertanyaan umum", questions: ["Apakah sinyal berarti sudah terjadi wabah?", "Seberapa sering data diperbarui?", "Apakah SINYAL menampilkan data pribadi?", "Bagaimana cara mendapatkan akses?"],
     answers: ["Sinyal berarti indikator melewati ambang pemantauan. Analis memverifikasi temuan sebelum bertindak.", "Peta memakai minggu ISO. Setiap sumber memiliki jadwal pelaporan sendiri.", "Tidak. SINYAL menyajikan data agregat kabupaten atau kota tanpa identitas pasien.", "Buat akun di halaman masuk. Administrator harus mengaktifkannya sebelum Anda dapat membuka dasbor."],
-    credit: "Dibuat dan dikelola oleh", creditText: "Perancangan, pengembangan, dan pengelolaan SINYAL",
+    creditText: "Perancangan, pengembangan, dan pengelolaan SINYAL",
     closing: "Siap menjelajahi sinyal?", closingAction: "Buka SINYAL",
   },
 };
@@ -77,7 +77,7 @@ export default async function Home() {
     <header className="home-nav"><Link className="brand" href="/"><span className="brand-icon"><Activity size={21}/></span><strong>SINYAL</strong></Link>
       <nav><a href="#top">{t.nav[0]}</a><a href="#sectors">{t.nav[1]}</a><a href="#process">{t.nav[2]}</a><a href="#faq">{t.nav[3]}</a></nav>
       <div className={`home-actions${signedIn ? " signed-in" : ""}`}><LanguagePicker language={language}/><Link className="button button-primary" href={signedIn ? "/peta/" : "/masuk/"}>{signedIn ? t.dashboard : t.login}<ArrowRight size={17}/></Link>
-        {username && csrfToken && <details className="home-account"><summary aria-label={`${t.accountMenu}: ${username}`}><span className="home-avatar" aria-hidden="true">{username.slice(0, 1).toUpperCase()}</span><span className="home-username" title={username}>{username}</span><ChevronDown size={16} aria-hidden="true"/></summary><div className="home-account-menu"><Link href="/peta/">{t.dashboard}</Link><form action="/keluar/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value={csrfToken}/><input type="hidden" name="next" value="/"/><button type="submit">{t.signOut}</button></form></div></details>}
+        {username && csrfToken && <details className="home-account"><summary aria-label={`${t.accountMenu}: ${username}`}><span className="home-avatar" aria-hidden="true">{username.slice(0, 1).toUpperCase()}</span><span className="home-username" title={username}>{username}</span><ChevronDown size={16} aria-hidden="true"/></summary><div className="home-account-menu"><Link href="/profil/">{t.profile}</Link><form action="/keluar/" method="post"><input type="hidden" name="csrfmiddlewaretoken" value={csrfToken}/><input type="hidden" name="next" value="/"/><button type="submit">{t.signOut}</button></form></div></details>}
       </div>
     </header>
     <section className="hero" id="top"><div className="hero-shade"><div className="hero-inner">
@@ -93,6 +93,6 @@ export default async function Home() {
     <section className="home-section ai-section" id="ai"><div className="wide ai-layout"><div className="ai-intro"><span className="eyebrow">{t.aiLabel}</span><h2>{t.aiTitle}</h2><p>{t.aiIntro}</p></div><div className="ai-details"><div className="ai-benefits">{t.aiItems.map(([title, description]) => <div className="ai-benefit" key={title}><h3>{title}</h3><p>{description}</p></div>)}</div><p className="ai-limit">{t.aiLimit}</p></div></div></section>
     <section className="home-section" id="faq"><HomeReveal className="wide split" onScroll><div><span className="eyebrow">FAQ</span><h2>{t.faq}</h2></div><div className="accordion">{t.questions.map((q, i) => <details key={q}><summary>{q}</summary><p>{t.answers[i]}</p></details>)}</div></HomeReveal></section>
     <section className="closing-cta"><div><span>{t.closing}</span></div><Link href={signedIn ? "/peta/" : "/masuk/"}>{t.closingAction}<ArrowRight size={28}/></Link></section>
-    <footer className="home-footer"><div className="credit"><strong>{t.credit}</strong><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>
+    <footer className="home-footer"><div className="credit"><img src="/static/surveilans/img/pitensor_logo_green.svg" alt="PiTensor" width="125" height="34"/><p>{t.creditText}</p></div><WhatsAppLinks /></footer>
   </div>;
 }

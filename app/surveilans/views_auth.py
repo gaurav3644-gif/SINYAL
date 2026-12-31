@@ -8,12 +8,13 @@ from authlib.integrations.django_client import OAuth
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LoginView, RedirectURLMixin
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import IntegrityError, transaction
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -70,6 +71,11 @@ class AccountPage:
 
 class Masuk(AccountPage, LoginView):
     pass
+
+
+@login_required
+def profile(request):
+    return render(request, "surveilans/profile.html", {"aktif": "profil"})
 
 
 @method_decorator([sensitive_post_parameters(), never_cache], name="dispatch")

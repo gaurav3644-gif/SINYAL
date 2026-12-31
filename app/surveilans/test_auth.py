@@ -16,6 +16,17 @@ class AccountTests(TestCase):
     username = "contoh"
     password = "Contoh!68487-lokal"
 
+    def test_profile_shows_only_signed_in_account(self):
+        url = reverse("profile")
+        self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}", fetch_redirect_response=False)
+        user = User.objects.create_user(username="profile_user", email="profile@example.org")
+        User.objects.create_user(username="another_user", email="other@example.org")
+        self.client.force_login(user)
+        response = self.client.get(url)
+        self.assertContains(response, "profile_user")
+        self.assertContains(response, "profile@example.org")
+        self.assertNotContains(response, "other@example.org")
+
     def test_public_pages_and_disabled_google(self):
         for page in ("login", "daftar"):
             response = self.client.get(reverse(page))
